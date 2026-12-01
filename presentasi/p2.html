@@ -213,6 +213,34 @@ table.cmp{width:100%;min-width:640px;border-collapse:separate;border-spacing:0;f
 .hrow{display:flex;align-items:center;gap:12px;padding:12px 16px;font-weight:700;border-left:8px solid var(--c)}
 .hrow span{color:var(--muted);font-weight:500;font-size:.9em}
 @media (max-width:820px){.hero2,.photos2,.duo,.rtl{grid-template-columns:1fr}}
+
+/* interaksi presentasi 2 */
+.roots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.rbtn{background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:12px;font-weight:800;box-shadow:0 4px 0 var(--line);display:flex;flex-direction:column;align-items:center;gap:6px;transition:transform .15s}
+.rbtn svg{width:40px;height:40px}
+.rbtn:hover{transform:translateY(-2px)}
+.rbtn[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:#fff;box-shadow:0 4px 0 var(--d)}
+.rbtn[aria-pressed="true"] svg *{stroke:#fff}
+.rnote{background:var(--soft);border-radius:14px;padding:14px 16px;min-height:5.2em;line-height:1.55}
+.rnote b{color:var(--teal-d)}
+.rapor svg{width:100%;max-width:340px;justify-self:center;filter:drop-shadow(0 14px 14px rgba(30,42,56,.18))}
+.flip{perspective:1200px;background:none;border:0;padding:0;text-align:left;cursor:pointer}
+.flip .in{display:grid;transition:transform .6s;transform-style:preserve-3d;height:100%}
+.flip.on .in{transform:rotateY(180deg)}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;padding:24px 22px;display:flex;flex-direction:column;gap:12px;border-top:8px solid var(--c)}
+.face svg{width:100%;max-width:220px;align-self:center}
+.face.back{transform:rotateY(180deg);justify-content:center}
+.face.back p{color:var(--muted);font-size:1.02em}
+.hint{font-size:.78em;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--d)}
+.zoom{cursor:zoom-in;border:0;padding:0;background:none;display:block;width:100%}
+.hrow{cursor:pointer;width:100%;text-align:left;font:inherit;color:inherit;transition:transform .15s}
+.hrow:hover{transform:translateX(4px)}
+.hrow[aria-pressed="true"]{background:var(--c);color:#fff;border-left-color:var(--d)}
+.hrow[aria-pressed="true"] span{color:#fff}
+.hrow[aria-pressed="true"] .ball{background:#fff;color:var(--d);text-shadow:none}
+.soal{background:var(--ink);color:#E9EEF4;border-radius:18px;padding:18px 20px;line-height:1.7;box-shadow:0 6px 0 #0E151E;min-height:8em}
+.soal .k2{display:block;font-size:.75em;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--yellow);margin-bottom:6px}
+@media (max-width:820px){.roots{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -239,41 +267,54 @@ table.cmp{width:100%;min-width:640px;border-collapse:separate;border-spacing:0;f
 <section class="slide" aria-label="Masalah Literasi dan Numerasi">
   <div class="head"><span class="pill">Masalah</span><h2>Masalah <span class="k">Literasi dan Numerasi</span></h2><p class="lead">Berdasarkan Rapor Pendidikan dan hasil TKA</p></div>
   <div class="hero2">
-    <div class="big card3d" style="--c:var(--red);--d:var(--red-d)">
+    <div class="big rapor card3d" style="--c:var(--red);--d:var(--red-d)">
       <span class="lab">Capaian rendah</span>
       <span class="val">Numerasi</span>
+      <svg viewBox="0 0 260 170" aria-hidden="true"><rect x="20" y="10" width="220" height="150" rx="14" fill="var(--soft)"/><rect x="44" y="26" width="172" height="118" rx="8" class="i-w"/><path class="i-ln" d="M62 46h70"/><text x="62" y="78" font-size="12" font-weight="800" fill="var(--ink)" font-family="inherit">Literasi</text><text x="62" y="112" font-size="12" font-weight="800" fill="var(--red)" font-family="inherit">Numerasi</text><rect x="124" y="68" width="74" height="12" rx="4" fill="var(--line)"/><rect x="124" y="102" width="74" height="12" rx="4" fill="var(--line)"/><rect x="124" y="102" width="22" height="12" rx="4" fill="var(--red)"/><path d="M204 96l8 8m0-8l-8 8" stroke="var(--red)" stroke-width="3" stroke-linecap="round"/></svg>
       <p>Capaian rendah dalam Rapor Pendidikan SMKS Sentosa ada pada kemampuan numerasi.</p>
     </div>
     <div class="big root card3d" style="--c:var(--teal);--d:var(--teal-d)">
       <span class="lab">Akar masalah</span>
       <p>Kemampuan peserta didik dalam berpikir menggunakan <b>konsep, prosedur, fakta, dan alat matematika</b> pada konten <b>aljabar</b> untuk menyelesaikan masalah sehari-hari.</p>
-      <div class="chips cyc"><span class="chip on">Konsep</span><span class="chip on">Prosedur</span><span class="chip on">Fakta</span><span class="chip on">Alat matematika</span></div>
+      <div class="roots cyc" id="roots">
+        <button class="rbtn" data-i="0"><svg viewBox="0 0 40 40" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6a10 10 0 0 1 6 18v4H14v-4A10 10 0 0 1 20 6zM15 33h10"/></svg>Konsep</button>
+        <button class="rbtn" data-i="1"><svg viewBox="0 0 40 40" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10h6M8 20h12M8 30h18M30 8l4 4-4 4"/></svg>Prosedur</button>
+        <button class="rbtn" data-i="2"><svg viewBox="0 0 40 40" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="6" width="26" height="28" rx="3"/><path d="M13 14h14M13 20h14M13 26h8"/></svg>Fakta</button>
+        <button class="rbtn" data-i="3"><svg viewBox="0 0 40 40" fill="none" stroke="var(--ink)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="5" width="22" height="30" rx="3"/><path d="M14 11h12M14 19h2M20 19h2M26 19h0M14 25h2M20 25h2M14 30h2M20 30h2"/></svg>Alat matematika</button>
+      </div>
+      <div class="rnote" id="rnote" aria-live="polite"></div>
     </div>
   </div>
 </section>
 
 <section class="slide" aria-label="Aktivitas Penguatan">
   <div class="head"><span class="pill">Aktivitas</span><h2>Aktivitas Penguatan <span class="hl">Literasi dan Numerasi</span> Pasca Bimtek</h2></div>
-  <div class="trio cyc">
-    <div class="point card3d"><span class="ball">1</span><h3>Sosialisasi Rapor Pendidikan dan hasil TKA</h3><p>Guru-guru mendapat sosialisasi mengenai Rapor Pendidikan dan hasil TKA sekolah, sehingga memahami capaian serta masalah literasi dan numerasi yang perlu diperbaiki bersama.</p></div>
-    <div class="point card3d"><span class="ball">2</span><h3>GELINUM</h3><p>Gerakan Literasi Numerasi (GELINUM) diterapkan sebelum pembelajaran dimulai, sebagai kebiasaan rutin untuk melatih kemampuan literasi dan numerasi siswa.</p></div>
-    <div class="point card3d"><span class="ball">3</span><h3>Metode kombinasi pada SAS 1</h3><p>Metode kombinasi diterapkan pada Sumatif Akhir Semester (SAS) 1 Tahun Pelajaran 2026/2027.</p></div>
-  </div>
+  <div class="track" id="track"><div class="bar"><div class="fill" id="fill"></div></div></div>
+  <div class="stagebox card3d" id="stagebox"></div>
+  <template id="art0"><svg viewBox="0 0 240 170" aria-hidden="true"><rect class="i-bg" x="34" y="10" width="172" height="150" rx="26"/><rect class="i-w" x="54" y="26" width="132" height="80" rx="6"/><rect x="70" y="70" width="16" height="26" rx="2" class="i-g"/><rect x="94" y="56" width="16" height="40" rx="2" class="i-s"/><rect x="118" y="44" width="16" height="52" rx="2" class="i-g"/><path class="i-ln" d="M150 50h22M150 62h16M120 106v16M96 140l24-18 24 18"/><rect x="52" y="124" width="22" height="22" rx="6" class="i-s"/><rect x="166" y="124" width="22" height="22" rx="6" class="i-g"/></svg></template>
+  <template id="art1"><svg viewBox="0 0 240 170" aria-hidden="true"><rect class="i-bg" x="34" y="10" width="172" height="150" rx="26"/><path class="i-w" d="M60 40h56v96H60zM124 40h56v96h-56z"/><path class="i-ln" d="M70 58h36M70 72h30M70 86h36M134 58h36M134 72h30"/><text x="136" y="112" font-size="20" font-weight="800" fill="var(--teal-d)" font-family="inherit">2x+3</text><rect x="168" y="14" width="40" height="40" rx="10" class="i-s"/><path class="i-ln" d="M188 24v10l7 5"/></svg></template>
+  <template id="art2"><svg viewBox="0 0 240 170" aria-hidden="true"><rect class="i-bg" x="34" y="10" width="172" height="150" rx="26"/><rect class="i-w" x="46" y="30" width="70" height="96" rx="6"/><path class="i-ln" d="M58 50h46M58 64h40M58 78h46M58 92h30"/><path class="i-gl" d="M60 110l6 6 10-12"/><rect class="i-w" x="128" y="44" width="76" height="52" rx="5"/><rect x="136" y="52" width="60" height="36" rx="2" class="i-g"/><path class="i-w" d="M120 102h92l-8 8h-76z"/><text x="112" y="80" font-size="22" font-weight="800" fill="var(--orange)" font-family="inherit">+</text></svg></template>
 </section>
 
 <section class="slide" aria-label="Hasil yang Dicapai">
-  <div class="head"><span class="pill">Hasil</span><h2>Hasil yang <span class="k">Dicapai</span></h2></div>
+  <div class="head"><span class="pill">Hasil</span><h2>Hasil yang <span class="k">Dicapai</span></h2><p class="lead">Ketuk foto untuk memperbesar</p></div>
   <div class="photos2">
-    <figure class="photo ptall" style="--c:var(--yellow)"><img src="img/litnum1.jpg" alt="Siswa membaca buku bersama di selasar sekolah" loading="lazy"><figcaption><span class="ball" style="width:30px;height:30px;font-size:.8em;--c:var(--yellow);--d:var(--yellow-d)">1</span>Siswa membaca buku bersama</figcaption></figure>
-    <figure class="photo pwide" style="--c:var(--teal)"><img src="img/litnum2.jpg" alt="Siswa mengerjakan kegiatan menggunakan ponsel di kelas" loading="lazy"><figcaption><span class="ball" style="width:30px;height:30px;font-size:.8em">2</span>Siswa mengerjakan kegiatan menggunakan ponsel di kelas</figcaption></figure>
+    <figure class="photo ptall" style="--c:var(--yellow)"><button class="zoom" data-img="img/litnum1.jpg" data-cap="Siswa membaca buku bersama"><img src="img/litnum1.jpg" alt="Siswa membaca buku bersama di selasar sekolah" loading="lazy"></button><figcaption>Siswa membaca buku bersama</figcaption></figure>
+    <figure class="photo pwide" style="--c:var(--teal)"><button class="zoom" data-img="img/litnum2.jpg" data-cap="Siswa mengerjakan kegiatan menggunakan ponsel di kelas"><img src="img/litnum2.jpg" alt="Siswa mengerjakan kegiatan menggunakan ponsel di kelas" loading="lazy"></button><figcaption>Siswa mengerjakan kegiatan menggunakan ponsel di kelas</figcaption></figure>
   </div>
 </section>
 
 <section class="slide" aria-label="Kendala yang Dihadapi">
-  <div class="head"><span class="pill">Kendala</span><h2>Kendala yang <span class="hl">Dihadapi</span></h2></div>
+  <div class="head"><span class="pill">Kendala</span><h2>Kendala yang <span class="hl">Dihadapi</span></h2><p class="lead">Ketuk kartu untuk membalik</p></div>
   <div class="duo">
-    <div class="point card3d" style="--c:var(--orange);--d:var(--orange-d)"><span class="ball">1</span><h3>Kurangnya minat siswa dalam berliterasi</h3><p>Siswa belum terbiasa membaca dan memahami teks secara mandiri, sehingga kegiatan literasi masih perlu terus didorong.</p></div>
-    <div class="point card3d" style="--c:var(--red);--d:var(--red-d)"><span class="ball">2</span><h3>Kurangnya daya pikir kritis siswa</h3><p>Siswa masih kesulitan menganalisis informasi dan menerapkan konsep untuk menyelesaikan masalah.</p></div>
+    <button class="flip" style="--c:var(--orange);--d:var(--orange-d)"><span class="in">
+      <span class="face card3d"><svg viewBox="0 0 240 170" aria-hidden="true"><rect class="i-bg" x="34" y="10" width="172" height="150" rx="26"/><path class="i-w" d="M64 44h50v88H64zM126 44h50v88h-50z"/><path class="i-ln" d="M74 62h30M74 76h24M136 62h30M136 76h24"/><rect x="150" y="96" width="44" height="44" rx="10" fill="var(--orange)"/><path d="M164 110l16 16m0-16l-16 16" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg><span class="ball">1</span><h3>Kurangnya minat siswa dalam berliterasi</h3><span class="hint">Ketuk untuk penjelasan ↻</span></span>
+      <span class="face back card3d"><h3>Kurangnya minat siswa dalam berliterasi</h3><p>Siswa belum terbiasa membaca dan memahami teks secara mandiri, sehingga kegiatan literasi masih perlu terus didorong.</p><span class="hint">Ketuk untuk kembali ↻</span></span>
+    </span></button>
+    <button class="flip" style="--c:var(--red);--d:var(--red-d)"><span class="in">
+      <span class="face card3d"><svg viewBox="0 0 240 170" aria-hidden="true"><rect class="i-bg" x="34" y="10" width="172" height="150" rx="26"/><rect class="i-w" x="70" y="30" width="100" height="70" rx="20"/><path class="i-ln" d="M92 56h56M92 72h36"/><path class="i-ln" d="M100 100l-10 22"/><text x="150" y="146" font-size="44" font-weight="800" fill="var(--red)" font-family="inherit">?</text><text x="56" y="146" font-size="30" font-weight="800" fill="var(--blue)" font-family="inherit">?</text></svg><span class="ball">2</span><h3>Kurangnya daya pikir kritis siswa</h3><span class="hint">Ketuk untuk penjelasan ↻</span></span>
+      <span class="face back card3d"><h3>Kurangnya daya pikir kritis siswa</h3><p>Siswa masih kesulitan menganalisis informasi dan menerapkan konsep untuk menyelesaikan masalah.</p><span class="hint">Ketuk untuk kembali ↻</span></span>
+    </span></button>
   </div>
 </section>
 
@@ -282,13 +323,14 @@ table.cmp{width:100%;min-width:640px;border-collapse:separate;border-spacing:0;f
   <div class="rtl">
     <div class="big card3d" style="--c:var(--teal);--d:var(--teal-d)">
       <span class="lab">Rencana tindak lanjut</span>
-      <h3 style="font-size:1.6em">Penguatan materi berbasis literasi dan numerasi</h3>
+      <h3 style="font-size:1.5em">Penguatan materi berbasis literasi dan numerasi</h3>
       <p>Materi pembelajaran diperkuat dengan soal-soal HOTS (Higher Order Thinking Skills) yang melatih siswa berpikir tingkat tinggi melalui konteks literasi dan numerasi.</p>
+      <div class="soal" id="soal" aria-live="polite"></div>
     </div>
-    <div class="hots cyc">
-      <div class="hrow card3d"><span class="ball" style="width:34px;height:34px;font-size:.85em">1</span><div>Menganalisis<br><span>Menguraikan informasi dan hubungan</span></div></div>
-      <div class="hrow card3d"><span class="ball" style="width:34px;height:34px;font-size:.85em">2</span><div>Mengevaluasi<br><span>Menilai dan memberi alasan</span></div></div>
-      <div class="hrow card3d"><span class="ball" style="width:34px;height:34px;font-size:.85em">3</span><div>Mencipta<br><span>Menyusun solusi atau gagasan baru</span></div></div>
+    <div class="hots cyc" id="hots">
+      <button class="hrow card3d"><span class="ball" style="width:34px;height:34px;font-size:.85em">1</span><div>Menganalisis<br><span>Menguraikan informasi dan hubungan</span></div></button>
+      <button class="hrow card3d"><span class="ball" style="width:34px;height:34px;font-size:.85em">2</span><div>Mengevaluasi<br><span>Menilai dan memberi alasan</span></div></button>
+      <button class="hrow card3d"><span class="ball" style="width:34px;height:34px;font-size:.85em">3</span><div>Mencipta<br><span>Menyusun solusi atau gagasan baru</span></div></button>
     </div>
   </div>
   <p class="thanks">Terima kasih</p>
@@ -304,16 +346,56 @@ table.cmp{width:100%;min-width:640px;border-collapse:separate;border-spacing:0;f
   <button class="nav" id="fs" aria-label="Layar penuh">⛶</button>
 </nav>
 
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mtitle">
+  <div class="mbox"><div class="mhead"><h3 id="mtitle">Foto</h3><button class="mclose" id="mclose" aria-label="Tutup">✕</button></div><div class="mgal" id="mgal"></div></div>
+</div>
+
 <script>
 (function(){
   const $=s=>document.querySelector(s);
+
+  /* akar masalah */
+  const ROOT=['<b>Konsep:</b> memahami arti variabel, persamaan, dan pertidaksamaan, bukan sekadar menghafal rumus.',
+    '<b>Prosedur:</b> menjalankan langkah penyelesaian aljabar secara runtut, misalnya memindahkan suku dan menyederhanakan bentuk.',
+    '<b>Fakta:</b> mengenali informasi yang diketahui dalam soal cerita dan mengubahnya menjadi besaran yang bisa dihitung.',
+    '<b>Alat matematika:</b> memakai tabel, grafik, atau kalkulator dengan tepat untuk membantu menyelesaikan masalah.'];
+  const rb=[...document.querySelectorAll('#roots .rbtn')];
+  const showRoot=i=>{rb.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));$('#rnote').innerHTML=ROOT[i]};
+  rb.forEach((b,i)=>b.onclick=()=>showRoot(i));showRoot(0);
+  /* aktivitas */
+  const COL=['teal','blue','green'];
+  const ACT=[['Sosialisasi','Sosialisasi Rapor Pendidikan dan hasil TKA','Guru-guru mendapat sosialisasi mengenai Rapor Pendidikan dan hasil TKA sekolah, sehingga memahami capaian serta masalah literasi dan numerasi yang perlu diperbaiki bersama.'],
+    ['GELINUM','Gerakan Literasi Numerasi','GELINUM diterapkan sebelum pembelajaran dimulai, sebagai kebiasaan rutin untuk melatih kemampuan literasi dan numerasi siswa.'],
+    ['SAS 1','Metode kombinasi pada SAS 1','Metode kombinasi diterapkan pada Sumatif Akhir Semester (SAS) 1 Tahun Pelajaran 2026/2027.']];
+  const track=$('#track'),sbox=$('#stagebox'),st=[];
+  track.style.gridTemplateColumns='repeat(3,minmax(0,1fr))';
+  ACT.forEach((a,i)=>{const b=document.createElement('button');b.className='stage';b.innerHTML='<span class="ball">'+(i+1)+'</span><span class="t">'+a[0]+'</span>';b.style.setProperty('--c','var(--'+COL[i]+')');b.style.setProperty('--d','var(--'+COL[i]+'-d)');b.onclick=()=>showAct(i);track.append(b);st.push(b)});
+  function showAct(i){st.forEach((b,j)=>{b.setAttribute('aria-pressed',i===j);b.classList.toggle('done',j<i)});$('#fill').style.width=(i/2*100)+'%';
+    sbox.style.setProperty('--sc','var(--'+COL[i]+')');
+    sbox.innerHTML=$('#art'+i).innerHTML+'<div class="txt"><span class="sub">Aktivitas '+(i+1)+'</span><h3 style="font-size:1.5em">'+ACT[i][1]+'</h3><p>'+ACT[i][2]+'</p></div>';
+    sbox.classList.remove('fade');void sbox.offsetWidth;sbox.classList.add('fade')}
+  showAct(0);
+  /* kendala */
+  document.querySelectorAll('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('on'));
+  /* HOTS */
+  const SOAL=[['Contoh soal · Menganalisis','Biaya cetak brosur kesehatan dinyatakan B = 2.000x + 50.000, dengan x jumlah lembar. Apa arti angka 2.000 dan 50.000 dalam situasi ini?'],
+    ['Contoh soal · Mengevaluasi','Rina menulis: jika 3x + 5 = 20, maka x = 25/3. Apakah jawaban Rina benar? Jelaskan alasanmu.'],
+    ['Contoh soal · Mencipta','Susunlah satu soal cerita tentang stok obat di klinik sekolah yang dapat diselesaikan dengan persamaan linear, lalu selesaikan.']];
+  const hb=[...document.querySelectorAll('#hots .hrow')];
+  const showH=i=>{hb.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));$('#soal').innerHTML='<span class="k2">'+SOAL[i][0]+'</span>'+SOAL[i][1]};
+  hb.forEach((b,i)=>b.onclick=()=>showH(i));showH(0);
+  /* foto */
+  const modal=$('#modal');let last=null;
+  document.querySelectorAll('.zoom').forEach(b=>b.onclick=()=>{last=b;$('#mtitle').textContent=b.dataset.cap;$('#mgal').innerHTML='<figure><img src="'+b.dataset.img+'" alt="'+b.dataset.cap+'" style="aspect-ratio:auto;max-height:70vh;object-fit:contain"></figure>';modal.hidden=false;$('#mclose').focus()});
+  const closeM=()=>{modal.hidden=true;if(last)last.focus()};
+  $('#mclose').onclick=closeM;modal.addEventListener('click',e=>{if(e.target===modal)closeM()});
   const deck=$('#deck'),slides=[...deck.children],dots=$('#dots');let cur=0;
   slides.forEach((s,i)=>{const d=document.createElement('button');d.setAttribute('aria-label','Ke slide '+(i+1));d.onclick=()=>go(i);dots.append(d)});
   function go(i){i=Math.max(0,Math.min(slides.length-1,i));slides[i].scrollIntoView({block:'nearest',inline:'start'})}
   function mark(){cur=Math.round(deck.scrollLeft/deck.clientWidth);[...dots.children].forEach((d,i)=>d.setAttribute('aria-current',i===cur));$('#count').textContent=(cur+1)+'/'+slides.length}
   deck.addEventListener('scroll',()=>requestAnimationFrame(mark));mark();
   $('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
-  addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}});
+  addEventListener('keydown',e=>{if(!modal.hidden){if(e.key==='Escape')closeM();return}if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}});
   $('#fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
 })();
 </script>
