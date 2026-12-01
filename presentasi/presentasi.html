@@ -1,93 +1,102 @@
 <title>Digitalisasi SMKS Sentosa</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
 <style>
-/* Layout: deck horizontal ala panel IDE — satu slide per layar, bilah status di bawah. Satu tampilan gelap (untuk PID). */
+/* Layout: deck horizontal, satu gagasan per slide; label kecil di atas, judul besar, isi di grid bersih; bilah navigasi tipis di bawah. */
 :root{
-  --bg:#0B1220; --panel:#111A2E; --line:#22304D; --fg:#E2E8F0; --muted:#94A3B8;
-  --amber:#FBBF24; --teal:#2DD4BF; --rose:#F87171; --violet:#A78BFA;
-  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace; --sans:'Inter',system-ui,sans-serif;
-  color-scheme:dark;
+  --bg:#F6F7F9; --surface:#FFFFFF; --line:#E3E6EB; --fg:#14181F; --muted:#5E6673;
+  --accent:#0B6E5F; --accent-soft:#E3F1EE;
+  --sans:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101317;--surface:#171B21;--line:#262C35;--fg:#ECEFF3;--muted:#9AA3AF;--accent:#4CC2AC;--accent-soft:#16302B;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101317;--surface:#171B21;--line:#262C35;--fg:#ECEFF3;--muted:#9AA3AF;--accent:#4CC2AC;--accent-soft:#16302B;color-scheme:dark}
 html,body{height:100%}
-body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:clamp(14px,1.15vw,18px);overflow:hidden}
-.deck{display:flex;height:calc(100% - 44px);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:clamp(15px,1.2vw,19px);overflow:hidden;-webkit-font-smoothing:antialiased}
+.deck{display:flex;height:calc(100% - 56px);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
 .deck::-webkit-scrollbar{display:none}
-.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;overflow-y:auto;padding-block:clamp(20px,4vh,48px);padding-left:max(16px,env(safe-area-inset-left,0px),5vw);padding-right:max(16px,env(safe-area-inset-right,0px),5vw);display:flex;flex-direction:column;gap:clamp(14px,2.4vh,28px)}
-.tag{font-family:var(--mono);font-size:.8em;color:var(--teal);letter-spacing:.04em}
-.tag b{color:var(--muted);font-weight:500}
-h1,h2{font-family:var(--mono);font-weight:800;line-height:1.15;text-wrap:balance;margin:0}
-h2{font-size:clamp(22px,2.6vw,40px)}
-h2 .k{color:var(--amber)}
-p{margin:0;line-height:1.6;max-width:70ch}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;overflow-y:auto;padding-block:clamp(28px,6vh,72px);padding-left:max(16px,env(safe-area-inset-left,0px),7vw);padding-right:max(16px,env(safe-area-inset-right,0px),7vw);display:flex;flex-direction:column;gap:clamp(16px,3vh,32px)}
+.tag{font-size:.72em;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.tag b{display:none}
+h1,h2{font-weight:800;line-height:1.12;letter-spacing:-.02em;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,3vw,46px);max-width:22ch}
+h2 .k{color:var(--accent)}
+p{margin:0;line-height:1.65;max-width:62ch}
 .muted{color:var(--muted)}
-.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0}
-.card h3{margin:0;font-size:1em;font-family:var(--mono);color:var(--amber)}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.88em;background:var(--accent-soft);color:var(--accent);padding:1px 6px;border-radius:4px}
+.grid{display:grid;gap:clamp(16px,2.5vw,32px);grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.card{display:flex;flex-direction:column;gap:8px;min-width:0;padding-top:16px;border-top:2px solid var(--fg)}
+.card h3{margin:0;font-size:1.05em;font-weight:700}
+.card p{color:var(--muted)}
 button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
 /* Judul */
-.title{justify-content:center}
-.title .logo{width:72px;height:72px;border-radius:14px;background:#fff;padding:6px}
-.title h1{font-size:clamp(24px,3.4vw,52px);max-width:24ch}
-.title h1 em{font-style:normal;color:var(--amber)}
-.title h1 i{font-style:normal;color:var(--teal)}
-.code{font-family:var(--mono);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 18px;font-size:.9em;line-height:1.7;overflow-x:auto;white-space:pre}
-.code .c{color:#64748B}.code .s{color:var(--teal)}.code .f{color:var(--amber)}
+.title{justify-content:center;gap:28px}
+.title .logo{width:64px;height:64px}
+.title h1{font-size:clamp(28px,3.8vw,60px);max-width:20ch}
+.title h1 em,.title h1 i{font-style:normal;color:var(--accent)}
+.title .muted{font-weight:600}
 
-/* Alur (slide 2) */
-.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.node{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-family:var(--mono);font-weight:700;font-size:.9em}
-.node[aria-pressed="true"]{background:var(--amber);color:#0B1220;border-color:var(--amber)}
-.arrow{color:var(--muted);font-family:var(--mono)}
-.detail{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:6px;padding:16px 18px;min-height:5.5em}
+/* Alur */
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.node{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:10px 20px;font-weight:600}
+.node:hover{border-color:var(--accent)}
+.node[aria-pressed="true"]{background:var(--accent);color:var(--surface);border-color:var(--accent)}
+.arrow{color:var(--line);font-weight:700}
+.detail{font-size:1.25em;line-height:1.5;max-width:40ch;font-weight:500;min-height:4.5em}
 
-/* Langkah (slide 3) */
-.steps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px}
-.steps ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-.step{width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:flex;gap:12px;align-items:center}
-.step span{font-family:var(--mono);color:var(--muted);font-size:.85em}
-.step[aria-pressed="true"]{border-color:var(--teal);box-shadow:inset 3px 0 0 var(--teal)}
-.step[aria-pressed="true"] span{color:var(--teal)}
+/* Langkah */
+.steps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:start}
+.steps ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.step{width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:16px 0;display:flex;gap:16px;align-items:baseline;font-weight:600;color:var(--muted)}
+.step span{font-size:.8em;font-variant-numeric:tabular-nums}
+.step:hover{color:var(--fg)}
+.step[aria-pressed="true"]{color:var(--fg)}
+.step[aria-pressed="true"] span{color:var(--accent)}
+#stepDetail{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,36px);border-top:1px solid var(--line)}
+#stepDetail h3{font-size:1.3em}
 @media (max-width:760px){.steps{grid-template-columns:1fr}}
 
-/* Tab (slide 4) */
-.tabs{display:flex;flex-wrap:wrap;gap:0;border-bottom:1px solid var(--line)}
-.tab{background:none;border:0;border-bottom:2px solid transparent;padding:10px 16px;font-family:var(--mono);font-size:.88em;color:var(--muted)}
-.tab[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--amber);background:var(--panel)}
-.pane{display:flex;flex-direction:column;gap:12px}
+/* Tab */
+.tabs{display:inline-flex;flex-wrap:wrap;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px;align-self:flex-start;max-width:100%}
+.tab{background:none;border:0;border-radius:999px;padding:8px 18px;font-weight:600;color:var(--muted)}
+.tab[aria-selected="true"]{background:var(--fg);color:var(--bg)}
+.pane{display:flex;flex-direction:column;gap:14px;font-size:1.1em}
+.code{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px 24px;line-height:1.7;white-space:pre-wrap;max-width:68ch;font-size:.92em}
+.code .c{display:block;font-size:.72em;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-top:6px}
+.code .s{font-weight:700}
 
-/* Demo (slide 5) */
-.demo{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;flex:1;min-height:0}
-.frame{border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;min-height:360px;background:var(--panel)}
-.frame .bar{display:flex;gap:6px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:.78em;color:var(--muted)}
-.frame .bar i{width:10px;height:10px;border-radius:50%;background:var(--line);display:inline-block}
-.frame .bar a{margin-left:auto;color:var(--amber)}
+/* Demo */
+.demo{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);flex:1;min-height:0}
+.frame{border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;min-height:380px;background:var(--surface);box-shadow:0 20px 50px -30px rgba(20,24,31,.35)}
+.frame .bar{display:flex;align-items:center;padding:10px 16px;border-bottom:1px solid var(--line);font-size:.8em;color:var(--muted);font-weight:600}
+.frame .bar i{display:none}
+.frame .bar a{margin-left:auto;color:var(--accent);text-decoration:none}
 .frame iframe{flex:1;border:0;width:100%;background:#fff}
 .levels{display:flex;flex-wrap:wrap;gap:6px}
-.lv{font-family:var(--mono);font-size:.78em;border:1px solid var(--line);border-radius:6px;padding:4px 8px}
-.lv b{color:var(--amber)}
-.feat{display:flex;flex-direction:column;gap:10px;min-width:0;overflow-y:auto}
-@media (max-width:900px){.demo{grid-template-columns:1fr}.frame{min-height:420px}}
+.lv{font-size:.8em;font-weight:600;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.lv b{color:var(--accent);margin-right:2px}
+.feat{display:flex;flex-direction:column;gap:22px;min-width:0;overflow-y:auto}
+@media (max-width:900px){.demo{grid-template-columns:1fr}.frame{min-height:440px}}
 
-/* Foto */
+/* Foto & agenda */
 .photos{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
-.ph{aspect-ratio:4/3;max-width:100%;border:1.5px dashed var(--line);border-radius:10px;display:grid;place-items:center;text-align:center;color:var(--muted);font-family:var(--mono);font-size:.8em;padding:10px}
-.agenda{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
-.agenda li{display:flex;gap:12px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line)}
-.agenda li span{font-family:var(--mono);color:var(--teal);font-size:.85em;min-width:2.5em}
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px}
+.ph{aspect-ratio:4/3;max-width:100%;background:var(--surface);border:1px solid var(--line);border-radius:14px;display:grid;place-items:center;text-align:center;color:var(--muted);font-size:.82em;font-weight:600;padding:12px}
+.agenda{list-style:none;padding:0;margin:0;display:flex;flex-direction:column}
+.agenda li{display:flex;gap:16px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line);font-weight:600}
+.agenda li span{color:var(--accent);font-size:.8em;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px)}
 @media (max-width:820px){.two{grid-template-columns:1fr}}
-.end{font-family:var(--mono);font-size:clamp(20px,2.4vw,34px);color:var(--teal)}
+.thanks{font-size:clamp(30px,4vw,64px);font-weight:800;letter-spacing:-.02em;margin-top:auto}
 
-/* Bilah status */
-.status{position:fixed;left:0;right:0;bottom:0;height:44px;background:var(--panel);border-top:1px solid var(--line);display:flex;align-items:center;gap:10px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px));font-family:var(--mono);font-size:13px}
-.status .nav{background:none;border:1px solid var(--line);border-radius:6px;padding:4px 12px}
+/* Navigasi */
+.status{position:fixed;left:0;right:0;bottom:0;height:56px;background:var(--bg);border-top:1px solid var(--line);display:flex;align-items:center;gap:12px;padding-left:max(16px,env(safe-area-inset-left,0px),7vw);padding-right:max(16px,env(safe-area-inset-right,0px),7vw);font-size:14px;font-weight:600}
+.status .nav{background:var(--surface);border:1px solid var(--line);border-radius:999px;width:38px;height:38px;display:grid;place-items:center}
+.status .nav:hover{border-color:var(--accent);color:var(--accent)}
 .dots{display:flex;gap:6px;flex:1;justify-content:center;flex-wrap:wrap}
-.dot{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:var(--line)}
-.dot[aria-current="true"]{background:var(--amber)}
-#count{color:var(--muted);min-width:3.5em;text-align:right}
+.dot{width:22px;height:4px;border-radius:2px;border:0;padding:0;background:var(--line)}
+.dot[aria-current="true"]{background:var(--accent)}
+#count{color:var(--muted);min-width:3.5em;text-align:right;font-variant-numeric:tabular-nums}
 @media (prefers-reduced-motion:reduce){.deck{scroll-behavior:auto}}
 </style>
 
@@ -96,14 +105,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 <!-- 1 -->
 <section class="slide title" aria-label="Judul">
   <img class="logo" src="mpi/icons/logo-96.png" alt="Logo SMKS Sentosa">
-  <div class="tag">// laporan tindak lanjut Bimtek Digitalisasi</div>
+  <div class="tag">Laporan Tindak Lanjut Bimtek Digitalisasi</div>
   <h1>Pelaksanaan Digitalisasi di SMKS Sentosa melalui Pengembangan <em>Media Pembelajaran Interaktif (MPI)</em> dan Penggunaan <i>Papan Interaktif Digital (PID)</i></h1>
   <p class="muted">SMKS Sentosa · Cilawu, Garut</p>
 </section>
 
 <!-- 2 -->
 <section class="slide" aria-label="Latar Belakang">
-  <div class="tag">02 <b>/ latar_belakang</b></div>
+  <div class="tag">02 · Latar Belakang</div>
   <h2>Dari Bimtek ke <span class="k">kelas</span></h2>
   <p>Setelah mengikuti Bimbingan Teknis (Bimtek) Digitalisasi, sekolah melaksanakan tindak lanjut untuk menerapkan pengetahuan dan keterampilan yang diperoleh. Ketuk setiap tahap di bawah.</p>
   <div class="flow" id="flow"></div>
@@ -112,7 +121,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 <!-- 3 -->
 <section class="slide" aria-label="Perencanaan Pengembangan MPI">
-  <div class="tag">03 <b>/ perencanaan</b></div>
+  <div class="tag">03 · Perencanaan</div>
   <h2>Perencanaan <span class="k">Pengembangan MPI</span></h2>
   <div class="steps">
     <ol id="steps"></ol>
@@ -122,7 +131,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 <!-- 4 -->
 <section class="slide" aria-label="Proses Pembuatan MPI dengan AI">
-  <div class="tag">04 <b>/ proses_ai</b></div>
+  <div class="tag">04 · Proses</div>
   <h2>Proses Pembuatan MPI dengan <span class="k">AI Claude</span></h2>
   <div class="tabs" role="tablist" id="tabs"></div>
   <div class="pane" id="pane" role="tabpanel"></div>
@@ -130,15 +139,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 <!-- 5 -->
 <section class="slide" aria-label="Hasil Pengembangan MPI">
-  <div class="tag">05 <b>/ hasil_mpi</b></div>
+  <div class="tag">05 · Hasil</div>
   <h2>Hasil: <span class="k">MPI Berpikir Komputasional</span></h2>
   <div class="demo">
     <div class="frame">
-      <div class="bar"><i></i><i></i><i></i>&nbsp; mpi-kka/index.html <a href="mpi/index.html" target="_blank" rel="noopener">Buka layar penuh ↗</a></div>
+      <div class="bar">Demo langsung MPI <a href="mpi/index.html" target="_blank" rel="noopener">Buka layar penuh ↗</a></div>
       <iframe src="mpi/index.html" title="Demo MPI Berpikir Komputasional" loading="lazy"></iframe>
     </div>
     <div class="feat">
-      <div class="card"><h3>Tampilan</h3><p>Tema "Code Editor": panel gelap ala IDE dan huruf JetBrains Mono, nyaman di PID maupun ponsel.</p></div>
+      <div class="card"><h3>Tampilan</h3><p>Tema bergaya editor kode yang dekat dengan dunia koding, nyaman di PID maupun ponsel.</p></div>
       <div class="card"><h3>9 level pembelajaran</h3><div class="levels" id="levels"></div></div>
       <div class="card"><h3>Latihan &amp; evaluasi</h3><p>Robot Medibot: siswa menyusun <code>maju()</code>, <code>belok_kiri()</code>, <code>belok_kanan()</code> untuk mengantar obat (3 denah). Rubrik sesuai KKTP, tuntas jika nilai ≥ 61, remedial/pengayaan otomatis.</p></div>
       <div class="card"><h3>Mode Guru &amp; offline</h3><p>Rekap nilai (CSV), kunci &amp; pembahasan, keselarasan KKTP. Tetap jalan tanpa internet setelah dibuka sekali.</p></div>
@@ -148,7 +157,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 <!-- 6 -->
 <section class="slide" aria-label="Sosialisasi kepada Guru">
-  <div class="tag">06 <b>/ sosialisasi_guru</b></div>
+  <div class="tag">06 · Sosialisasi</div>
   <h2>Sosialisasi Penggunaan PID dan Pembuatan MPI kepada <span class="k">Guru</span></h2>
   <div class="two">
     <ol class="agenda">
@@ -169,7 +178,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 <!-- 7 -->
 <section class="slide" aria-label="Uji Coba MPI kepada Siswa">
-  <div class="tag">07 <b>/ uji_coba_siswa</b></div>
+  <div class="tag">07 · Uji Coba</div>
   <h2>Uji Coba MPI kepada <span class="k">Siswa</span></h2>
   <p>MPI diterapkan dalam pembelajaran KKA Kelas X (Fase E), elemen Berpikir Komputasional, 2 JP dengan model Problem Based Learning.</p>
   <div class="grid">
@@ -186,15 +195,14 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 <!-- 8 -->
 <section class="slide" aria-label="Kesimpulan dan Rencana Tindak Lanjut">
-  <div class="tag">08 <b>/ tindak_lanjut</b></div>
+  <div class="tag">08 · Tindak Lanjut</div>
   <h2>Kesimpulan dan <span class="k">Rencana Tindak Lanjut</span></h2>
   <div class="grid">
     <div class="card"><h3>Pemanfaatan MPI</h3><p>MPI dipakai rutin dalam pembelajaran KKA dan ditampilkan melalui PID di kelas.</p></div>
     <div class="card"><h3>Pengembangan</h3><p>Penyempurnaan MPI berdasarkan hasil uji coba dan masukan guru serta siswa, lalu perluasan ke materi lain.</p></div>
     <div class="card"><h3>Keberlanjutan</h3><p>Guru lain didampingi membuat MPI sendiri dengan bantuan AI, sebagai bagian program digitalisasi sekolah.</p></div>
   </div>
-  <div class="code"><span class="c">// selesai</span>
-<span class="f">print</span>(<span class="s">"Terima kasih"</span>)</div>
+  <div class="thanks">Terima kasih.</div>
 </section>
 
 </main>
@@ -242,7 +250,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   /* Slide 4: tab */
   const tabs=[
     ['Pengenalan AI','<p>Claude adalah asisten AI yang bisa diajak berdialog dalam Bahasa Indonesia: menyusun materi, membuat soal, dan menulis kode aplikasi web.</p><p class="muted">Guru cukup menjelaskan kebutuhan; AI menyiapkan draf yang kemudian diperiksa dan diperbaiki guru.</p>'],
-    ['Penyusunan prompt','<p>Contoh pola instruksi (prompt) yang dipakai:</p><div class="code"><span class="c">// konteks</span>\nBuatkan Media Pembelajaran Interaktif berbentuk web app\nuntuk mapel <span class="s">KKA Kelas X Fase E</span>, elemen <span class="s">Berpikir Komputasional</span>.\n<span class="c">// isi</span>\nGunakan model PBL 2 JP, konteks robot pengantar obat.\nSertakan materi, latihan, LKPD, evaluasi sesuai KKTP (KKM 61).\n<span class="c">// tampilan</span>\nTema code editor, bisa dipakai di Papan Interaktif Digital.</div>'],
+    ['Penyusunan prompt','<p>Contoh pola instruksi (prompt) yang dipakai:</p><div class="code"><span class="c">Konteks</span>Buatkan Media Pembelajaran Interaktif berbentuk web app\nuntuk mapel <span class="s">KKA Kelas X Fase E</span>, elemen <span class="s">Berpikir Komputasional</span>.<span class="c">Isi</span>Gunakan model PBL 2 JP, konteks robot pengantar obat.\nSertakan materi, latihan, LKPD, evaluasi sesuai KKTP (KKM 61).<span class="c">Tampilan</span>Tema code editor, bisa dipakai di Papan Interaktif Digital.</div>'],
     ['Pengembangan fitur','<p>Fitur dibangun bertahap: materi dan level, permainan Robot Medibot, bank soal dan rubrik KKTP, mode guru dengan rekap nilai, serta dukungan offline.</p>'],
     ['Uji &amp; revisi','<p>Setiap versi dicoba di peramban dan PID. Kesalahan tampilan, isi materi, dan kunci jawaban dicatat, lalu diperbaiki dengan instruksi lanjutan ke AI hingga MPI siap dipakai.</p>']];
   const tb=$('#tabs');
