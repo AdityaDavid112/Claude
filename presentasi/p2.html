@@ -200,13 +200,16 @@ table.cmp{width:100%;min-width:640px;border-collapse:separate;border-spacing:0;f
 .mbar i{display:block;height:100%;border-radius:6px;background:var(--c);box-shadow:inset 0 -4px 0 var(--d)}
 .root p{font-size:1.15em;line-height:1.6;color:var(--ink)}
 .root .tags{margin-top:4px}
-.photos2{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(20px,3vw,40px);max-width:1100px;align-self:center;width:100%;align-items:start}
+.photos2{display:grid;grid-template-columns:minmax(0,.5625fr) minmax(0,1.3333fr);gap:clamp(20px,3vw,40px);width:min(1100px,100%,100vh);align-self:center;align-items:start}
 .photo{position:relative;margin:0 12px 12px 0;max-width:100%}
-.photo::before{content:"";position:absolute;inset:12px -12px -12px 12px;border-radius:18px;background:var(--c);z-index:0}
+.photo::before{content:none}
+.photo .zoom{position:relative}
+.photo .zoom::before{content:"";position:absolute;inset:12px -12px -12px 12px;border-radius:18px;background:var(--c);z-index:0}
+.photos2 .photo img{height:min(50vh,440px);width:100%;aspect-ratio:auto!important}
 .photo img{position:relative;z-index:1;display:block;width:100%;object-fit:cover;border-radius:18px}
-.photo.ptall img{aspect-ratio:3/4}.photo.pwide img{aspect-ratio:4/3}
+.photo.ptall img{aspect-ratio:9/16}.photo.pwide img{aspect-ratio:4/3}
 .stack i.lbl{display:grid;place-items:center;color:#fff;font-weight:800;font-size:2.4vw;letter-spacing:.06em;text-transform:uppercase;text-shadow:0 2px 0 rgba(0,0,0,.18)}
-.photo figcaption{position:relative;z-index:1;margin-top:20px;font-weight:700;font-size:.9em;display:flex;gap:10px;align-items:center}
+.photo figcaption{position:relative;z-index:1;margin-top:24px;font-weight:700;font-size:.9em;display:flex;gap:10px;align-items:center}
 .duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,28px);max-width:1000px;align-self:center;width:100%}
 .rtl{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;max-width:1100px;align-self:center;width:100%}
 .hots{display:flex;flex-direction:column;gap:10px}
@@ -340,10 +343,10 @@ table.cmp{width:100%;min-width:640px;border-collapse:separate;border-spacing:0;f
 </section>
 
 <section class="slide" aria-label="Hasil yang Dicapai">
-  <div class="head"><span class="pill">Hasil</span><h2>Hasil yang <span class="k">Dicapai</span></h2><p class="lead">Ketuk foto untuk memperbesar</p></div>
+  <div class="head"><span class="pill">Hasil</span><h2>Hasil yang <span class="k">Dicapai</span></h2><p class="lead">Kegiatan literasi sebelum pembelajaran dimulai · ketuk foto untuk memperbesar</p></div>
   <div class="photos2">
-    <figure class="photo ptall" style="--c:var(--yellow)"><button class="zoom" data-img="img/litnum1.jpg" data-cap="Siswa membaca buku bersama"><img src="img/litnum1.jpg" alt="Siswa membaca buku bersama di selasar sekolah" loading="lazy"></button><figcaption>Siswa membaca buku bersama</figcaption></figure>
-    <figure class="photo pwide" style="--c:var(--teal)"><button class="zoom" data-img="img/litnum2.jpg" data-cap="Siswa mengerjakan kegiatan menggunakan ponsel di kelas"><img src="img/litnum2.jpg" alt="Siswa mengerjakan kegiatan menggunakan ponsel di kelas" loading="lazy"></button><figcaption>Siswa mengerjakan kegiatan menggunakan ponsel di kelas</figcaption></figure>
+    <figure class="photo ptall" style="--c:var(--yellow)"><button class="zoom" data-img="img/litnum1.jpg" data-cap="Literasi sebelum pembelajaran: membaca buku bersama"><img src="img/litnum1.jpg" alt="Siswa membaca buku bersama di selasar sekolah sebelum pembelajaran" loading="lazy"></button><figcaption>Literasi sebelum pembelajaran: membaca buku bersama</figcaption></figure>
+    <figure class="photo pwide" style="--c:var(--teal)"><button class="zoom" data-img="img/litnum2.jpg" data-cap="Literasi sebelum pembelajaran: membaca melalui ponsel di kelas"><img src="img/litnum2.jpg" alt="Siswa membaca melalui ponsel di kelas sebelum pembelajaran" loading="lazy"></button><figcaption>Literasi sebelum pembelajaran: membaca melalui ponsel di kelas</figcaption></figure>
   </div>
 </section>
 
