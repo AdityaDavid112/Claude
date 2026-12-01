@@ -110,7 +110,7 @@ footer{text-align:center;color:var(--muted);font-weight:600;font-size:.85em}
     }
   }
   document.querySelectorAll('[data-open]').forEach(b=>b.addEventListener('click',()=>{location.hash=b.dataset.open}));
-  home.addEventListener('click',()=>{history.replaceState(null,'',location.pathname+location.search);show()});
+  home.addEventListener('click',()=>{location.hash='';show()});
   addEventListener('hashchange',show);show();
 })();
 </script>
