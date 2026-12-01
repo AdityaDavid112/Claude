@@ -1,0 +1,268 @@
+<title>Digitalisasi SMKS Sentosa</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&display=swap">
+<style>
+/* Layout: deck horizontal ala panel IDE — satu slide per layar, bilah status di bawah. Satu tampilan gelap (untuk PID). */
+:root{
+  --bg:#0B1220; --panel:#111A2E; --line:#22304D; --fg:#E2E8F0; --muted:#94A3B8;
+  --amber:#FBBF24; --teal:#2DD4BF; --rose:#F87171; --violet:#A78BFA;
+  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace; --sans:'Inter',system-ui,sans-serif;
+  color-scheme:dark;
+}
+html,body{height:100%}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:clamp(14px,1.15vw,18px);overflow:hidden}
+.deck{display:flex;height:calc(100% - 44px);overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;overflow-y:auto;padding-block:clamp(20px,4vh,48px);padding-left:max(16px,env(safe-area-inset-left,0px),5vw);padding-right:max(16px,env(safe-area-inset-right,0px),5vw);display:flex;flex-direction:column;gap:clamp(14px,2.4vh,28px)}
+.tag{font-family:var(--mono);font-size:.8em;color:var(--teal);letter-spacing:.04em}
+.tag b{color:var(--muted);font-weight:500}
+h1,h2{font-family:var(--mono);font-weight:800;line-height:1.15;text-wrap:balance;margin:0}
+h2{font-size:clamp(22px,2.6vw,40px)}
+h2 .k{color:var(--amber)}
+p{margin:0;line-height:1.6;max-width:70ch}
+.muted{color:var(--muted)}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card h3{margin:0;font-size:1em;font-family:var(--mono);color:var(--amber)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+
+/* Judul */
+.title{justify-content:center}
+.title .logo{width:72px;height:72px;border-radius:14px;background:#fff;padding:6px}
+.title h1{font-size:clamp(24px,3.4vw,52px);max-width:24ch}
+.title h1 em{font-style:normal;color:var(--amber)}
+.title h1 i{font-style:normal;color:var(--teal)}
+.code{font-family:var(--mono);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 18px;font-size:.9em;line-height:1.7;overflow-x:auto;white-space:pre}
+.code .c{color:#64748B}.code .s{color:var(--teal)}.code .f{color:var(--amber)}
+
+/* Alur (slide 2) */
+.flow{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.node{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-family:var(--mono);font-weight:700;font-size:.9em}
+.node[aria-pressed="true"]{background:var(--amber);color:#0B1220;border-color:var(--amber)}
+.arrow{color:var(--muted);font-family:var(--mono)}
+.detail{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:6px;padding:16px 18px;min-height:5.5em}
+
+/* Langkah (slide 3) */
+.steps{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:18px}
+.steps ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.step{width:100%;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:flex;gap:12px;align-items:center}
+.step span{font-family:var(--mono);color:var(--muted);font-size:.85em}
+.step[aria-pressed="true"]{border-color:var(--teal);box-shadow:inset 3px 0 0 var(--teal)}
+.step[aria-pressed="true"] span{color:var(--teal)}
+@media (max-width:760px){.steps{grid-template-columns:1fr}}
+
+/* Tab (slide 4) */
+.tabs{display:flex;flex-wrap:wrap;gap:0;border-bottom:1px solid var(--line)}
+.tab{background:none;border:0;border-bottom:2px solid transparent;padding:10px 16px;font-family:var(--mono);font-size:.88em;color:var(--muted)}
+.tab[aria-selected="true"]{color:var(--fg);border-bottom-color:var(--amber);background:var(--panel)}
+.pane{display:flex;flex-direction:column;gap:12px}
+
+/* Demo (slide 5) */
+.demo{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;flex:1;min-height:0}
+.frame{border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column;min-height:360px;background:var(--panel)}
+.frame .bar{display:flex;gap:6px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:.78em;color:var(--muted)}
+.frame .bar i{width:10px;height:10px;border-radius:50%;background:var(--line);display:inline-block}
+.frame .bar a{margin-left:auto;color:var(--amber)}
+.frame iframe{flex:1;border:0;width:100%;background:#fff}
+.levels{display:flex;flex-wrap:wrap;gap:6px}
+.lv{font-family:var(--mono);font-size:.78em;border:1px solid var(--line);border-radius:6px;padding:4px 8px}
+.lv b{color:var(--amber)}
+.feat{display:flex;flex-direction:column;gap:10px;min-width:0;overflow-y:auto}
+@media (max-width:900px){.demo{grid-template-columns:1fr}.frame{min-height:420px}}
+
+/* Foto */
+.photos{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.ph{aspect-ratio:4/3;max-width:100%;border:1.5px dashed var(--line);border-radius:10px;display:grid;place-items:center;text-align:center;color:var(--muted);font-family:var(--mono);font-size:.8em;padding:10px}
+.agenda{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:6px}
+.agenda li{display:flex;gap:12px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line)}
+.agenda li span{font-family:var(--mono);color:var(--teal);font-size:.85em;min-width:2.5em}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:20px}
+@media (max-width:820px){.two{grid-template-columns:1fr}}
+.end{font-family:var(--mono);font-size:clamp(20px,2.4vw,34px);color:var(--teal)}
+
+/* Bilah status */
+.status{position:fixed;left:0;right:0;bottom:0;height:44px;background:var(--panel);border-top:1px solid var(--line);display:flex;align-items:center;gap:10px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px));font-family:var(--mono);font-size:13px}
+.status .nav{background:none;border:1px solid var(--line);border-radius:6px;padding:4px 12px}
+.dots{display:flex;gap:6px;flex:1;justify-content:center;flex-wrap:wrap}
+.dot{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:var(--line)}
+.dot[aria-current="true"]{background:var(--amber)}
+#count{color:var(--muted);min-width:3.5em;text-align:right}
+@media (prefers-reduced-motion:reduce){.deck{scroll-behavior:auto}}
+</style>
+
+<main class="deck" id="deck">
+
+<!-- 1 -->
+<section class="slide title" aria-label="Judul">
+  <img class="logo" src="mpi/icons/logo-96.png" alt="Logo SMKS Sentosa">
+  <div class="tag">// laporan tindak lanjut Bimtek Digitalisasi</div>
+  <h1>Pelaksanaan Digitalisasi di SMKS Sentosa melalui Pengembangan <em>Media Pembelajaran Interaktif (MPI)</em> dan Penggunaan <i>Papan Interaktif Digital (PID)</i></h1>
+  <p class="muted">SMKS Sentosa · Cilawu, Garut</p>
+</section>
+
+<!-- 2 -->
+<section class="slide" aria-label="Latar Belakang">
+  <div class="tag">02 <b>/ latar_belakang</b></div>
+  <h2>Dari Bimtek ke <span class="k">kelas</span></h2>
+  <p>Setelah mengikuti Bimbingan Teknis (Bimtek) Digitalisasi, sekolah melaksanakan tindak lanjut untuk menerapkan pengetahuan dan keterampilan yang diperoleh. Ketuk setiap tahap di bawah.</p>
+  <div class="flow" id="flow"></div>
+  <div class="detail" id="flowDetail" aria-live="polite"></div>
+</section>
+
+<!-- 3 -->
+<section class="slide" aria-label="Perencanaan Pengembangan MPI">
+  <div class="tag">03 <b>/ perencanaan</b></div>
+  <h2>Perencanaan <span class="k">Pengembangan MPI</span></h2>
+  <div class="steps">
+    <ol id="steps"></ol>
+    <div class="card" id="stepDetail" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="slide" aria-label="Proses Pembuatan MPI dengan AI">
+  <div class="tag">04 <b>/ proses_ai</b></div>
+  <h2>Proses Pembuatan MPI dengan <span class="k">AI Claude</span></h2>
+  <div class="tabs" role="tablist" id="tabs"></div>
+  <div class="pane" id="pane" role="tabpanel"></div>
+</section>
+
+<!-- 5 -->
+<section class="slide" aria-label="Hasil Pengembangan MPI">
+  <div class="tag">05 <b>/ hasil_mpi</b></div>
+  <h2>Hasil: <span class="k">MPI Berpikir Komputasional</span></h2>
+  <div class="demo">
+    <div class="frame">
+      <div class="bar"><i></i><i></i><i></i>&nbsp; mpi-kka/index.html <a href="mpi/index.html" target="_blank" rel="noopener">Buka layar penuh ↗</a></div>
+      <iframe src="mpi/index.html" title="Demo MPI Berpikir Komputasional" loading="lazy"></iframe>
+    </div>
+    <div class="feat">
+      <div class="card"><h3>Tampilan</h3><p>Tema "Code Editor": panel gelap ala IDE dan huruf JetBrains Mono, nyaman di PID maupun ponsel.</p></div>
+      <div class="card"><h3>9 level pembelajaran</h3><div class="levels" id="levels"></div></div>
+      <div class="card"><h3>Latihan &amp; evaluasi</h3><p>Robot Medibot: siswa menyusun <code>maju()</code>, <code>belok_kiri()</code>, <code>belok_kanan()</code> untuk mengantar obat (3 denah). Rubrik sesuai KKTP, tuntas jika nilai ≥ 61, remedial/pengayaan otomatis.</p></div>
+      <div class="card"><h3>Mode Guru &amp; offline</h3><p>Rekap nilai (CSV), kunci &amp; pembahasan, keselarasan KKTP. Tetap jalan tanpa internet setelah dibuka sekali.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="slide" aria-label="Sosialisasi kepada Guru">
+  <div class="tag">06 <b>/ sosialisasi_guru</b></div>
+  <h2>Sosialisasi Penggunaan PID dan Pembuatan MPI kepada <span class="k">Guru</span></h2>
+  <div class="two">
+    <ol class="agenda">
+      <li><span>01</span>Pembukaan kegiatan sosialisasi</li>
+      <li><span>02</span>Pengenalan PID dan pembuatan MPI kepada guru</li>
+      <li><span>03</span>Demonstrasi fitur dan cara penggunaan MPI</li>
+      <li><span>04</span>Praktik penggunaan MPI oleh guru</li>
+      <li><span>05</span>Diskusi dan tanya jawab</li>
+    </ol>
+    <div class="photos">
+      <div class="ph">Foto: pengenalan PID</div>
+      <div class="ph">Foto: demonstrasi MPI</div>
+      <div class="ph">Foto: praktik guru</div>
+      <div class="ph">Foto: diskusi</div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="slide" aria-label="Uji Coba MPI kepada Siswa">
+  <div class="tag">07 <b>/ uji_coba_siswa</b></div>
+  <h2>Uji Coba MPI kepada <span class="k">Siswa</span></h2>
+  <p>MPI diterapkan dalam pembelajaran KKA Kelas X (Fase E), elemen Berpikir Komputasional, 2 JP dengan model Problem Based Learning.</p>
+  <div class="grid">
+    <div class="card"><h3>Awal</h3><p>Cek Kesiapan dan Misi Robot Obat sebagai pemantik masalah.</p></div>
+    <div class="card"><h3>Inti</h3><p>Materi, praktik dekomposisi, pola &amp; abstraksi, susun algoritma, LKPD kelompok.</p></div>
+    <div class="card"><h3>Penutup</h3><p>Evaluasi otomatis, refleksi, dan tindak lanjut.</p></div>
+  </div>
+  <div class="photos">
+    <div class="ph">Foto: siswa menggunakan MPI</div>
+    <div class="ph">Foto: kerja kelompok LKPD</div>
+    <div class="ph">Foto: MPI di PID</div>
+  </div>
+</section>
+
+<!-- 8 -->
+<section class="slide" aria-label="Kesimpulan dan Rencana Tindak Lanjut">
+  <div class="tag">08 <b>/ tindak_lanjut</b></div>
+  <h2>Kesimpulan dan <span class="k">Rencana Tindak Lanjut</span></h2>
+  <div class="grid">
+    <div class="card"><h3>Pemanfaatan MPI</h3><p>MPI dipakai rutin dalam pembelajaran KKA dan ditampilkan melalui PID di kelas.</p></div>
+    <div class="card"><h3>Pengembangan</h3><p>Penyempurnaan MPI berdasarkan hasil uji coba dan masukan guru serta siswa, lalu perluasan ke materi lain.</p></div>
+    <div class="card"><h3>Keberlanjutan</h3><p>Guru lain didampingi membuat MPI sendiri dengan bantuan AI, sebagai bagian program digitalisasi sekolah.</p></div>
+  </div>
+  <div class="code"><span class="c">// selesai</span>
+<span class="f">print</span>(<span class="s">"Terima kasih"</span>)</div>
+</section>
+
+</main>
+
+<nav class="status" aria-label="Navigasi slide">
+  <button class="nav" id="prev" aria-label="Slide sebelumnya">←</button>
+  <div class="dots" id="dots"></div>
+  <span id="count">1/8</span>
+  <button class="nav" id="next" aria-label="Slide berikutnya">→</button>
+  <button class="nav" id="fs" aria-label="Layar penuh">⛶</button>
+</nav>
+
+<script>
+(function(){
+  const $=s=>document.querySelector(s);
+  const el=(t,a={},h='')=>{const e=document.createElement(t);Object.assign(e,a);if(h)e.innerHTML=h;return e};
+
+  /* Slide 2: alur */
+  const flow=[
+    ['Bimtek','Sekolah mengikuti Bimbingan Teknis (Bimtek) Digitalisasi sebagai bekal pengetahuan dan keterampilan.'],
+    ['PID','Papan Interaktif Digital (PID) dimanfaatkan sebagai sarana pendukung pembelajaran di kelas.'],
+    ['MPI + AI','Media Pembelajaran Interaktif (MPI) dikembangkan dengan memanfaatkan teknologi kecerdasan buatan (AI).'],
+    ['Sosialisasi','Guru mendapat sosialisasi tentang pemanfaatan PID dan pembuatan MPI.'],
+    ['Uji coba','MPI diujicobakan langsung kepada siswa dalam kegiatan pembelajaran.']];
+  const fw=$('#flow');
+  flow.forEach(([n,d],i)=>{
+    const b=el('button',{className:'node',textContent:n});b.setAttribute('aria-pressed',i===0);
+    b.onclick=()=>{fw.querySelectorAll('.node').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');$('#flowDetail').textContent=d};
+    fw.append(b);if(i<flow.length-1)fw.append(el('span',{className:'arrow',textContent:'→'}));
+  });
+  $('#flowDetail').textContent=flow[0][1];
+
+  /* Slide 3: langkah */
+  const steps=[
+    ['Penentuan mata pelajaran dan materi','<p>Mapel <b>Koding dan Kecerdasan Artifisial (KKA)</b>, Kelas X Fase E.</p><p>Elemen <b>Berpikir Komputasional</b>: dekomposisi, pengenalan pola, abstraksi, algoritma. Alokasi 2 JP, model PBL.</p>'],
+    ['Perancangan konsep dan fitur MPI','<p>Konteks layanan kesehatan: robot <b>Medibot</b> mengantar obat. Fitur: cek kesiapan, materi, praktik, LKPD kelompok, evaluasi otomatis, refleksi, mode guru.</p>'],
+    ['Penyusunan struktur materi dan desain tampilan','<p>Materi disusun menjadi 9 level berurutan, mengikuti TP 1.1–1.6. Tampilan bertema "Code Editor" agar dekat dengan dunia koding.</p>'],
+    ['Pemilihan AI Claude','<p>Claude dipilih sebagai alat bantu untuk menyusun materi, soal, dan kode web app MPI dari instruksi berbahasa Indonesia.</p>'],
+    ['Jadwal dan tahapan pengerjaan','<p>Perencanaan → pembuatan dengan AI → pengujian &amp; revisi → sosialisasi guru → uji coba siswa.</p>']];
+  const so=$('#steps');
+  const showStep=i=>{so.querySelectorAll('.step').forEach((x,j)=>x.setAttribute('aria-pressed',i===j));$('#stepDetail').innerHTML='<h3>'+steps[i][0]+'</h3>'+steps[i][1]};
+  steps.forEach(([t],i)=>{const li=el('li');const b=el('button',{className:'step'},'<span>'+String(i+1).padStart(2,'0')+'</span>'+t);b.onclick=()=>showStep(i);li.append(b);so.append(li)});
+  showStep(0);
+
+  /* Slide 4: tab */
+  const tabs=[
+    ['Pengenalan AI','<p>Claude adalah asisten AI yang bisa diajak berdialog dalam Bahasa Indonesia: menyusun materi, membuat soal, dan menulis kode aplikasi web.</p><p class="muted">Guru cukup menjelaskan kebutuhan; AI menyiapkan draf yang kemudian diperiksa dan diperbaiki guru.</p>'],
+    ['Penyusunan prompt','<p>Contoh pola instruksi (prompt) yang dipakai:</p><div class="code"><span class="c">// konteks</span>\nBuatkan Media Pembelajaran Interaktif berbentuk web app\nuntuk mapel <span class="s">KKA Kelas X Fase E</span>, elemen <span class="s">Berpikir Komputasional</span>.\n<span class="c">// isi</span>\nGunakan model PBL 2 JP, konteks robot pengantar obat.\nSertakan materi, latihan, LKPD, evaluasi sesuai KKTP (KKM 61).\n<span class="c">// tampilan</span>\nTema code editor, bisa dipakai di Papan Interaktif Digital.</div>'],
+    ['Pengembangan fitur','<p>Fitur dibangun bertahap: materi dan level, permainan Robot Medibot, bank soal dan rubrik KKTP, mode guru dengan rekap nilai, serta dukungan offline.</p>'],
+    ['Uji &amp; revisi','<p>Setiap versi dicoba di peramban dan PID. Kesalahan tampilan, isi materi, dan kunci jawaban dicatat, lalu diperbaiki dengan instruksi lanjutan ke AI hingga MPI siap dipakai.</p>']];
+  const tb=$('#tabs');
+  const showTab=i=>{tb.querySelectorAll('.tab').forEach((x,j)=>x.setAttribute('aria-selected',i===j));$('#pane').innerHTML=tabs[i][1]};
+  tabs.forEach(([t],i)=>{const b=el('button',{className:'tab'},t);b.setAttribute('role','tab');b.onclick=()=>showTab(i);tb.append(b)});
+  showTab(0);
+
+  /* Slide 5: level */
+  ['Cek Kesiapan','Misi Robot Obat','Materi','Pecah Masalah','Pola & Abstraksi','Susun Algoritma','LKPD Kelompok','Evaluasi','Refleksi']
+    .forEach((n,i)=>$('#levels').append(el('span',{className:'lv'},'<b>'+(i+1)+'</b> '+n)));
+
+  /* Navigasi deck */
+  const deck=$('#deck'),slides=[...deck.children],dots=$('#dots');
+  let cur=0;
+  slides.forEach((s,i)=>{const d=el('button',{className:'dot'});d.setAttribute('aria-label','Ke slide '+(i+1));d.onclick=()=>go(i);dots.append(d)});
+  function go(i){i=Math.max(0,Math.min(slides.length-1,i));slides[i].scrollIntoView({block:'nearest',inline:'start'})}
+  function mark(){cur=Math.round(deck.scrollLeft/deck.clientWidth);[...dots.children].forEach((d,i)=>d.setAttribute('aria-current',i===cur));$('#count').textContent=(cur+1)+'/'+slides.length}
+  deck.addEventListener('scroll',()=>requestAnimationFrame(mark));mark();
+  $('#prev').onclick=()=>go(cur-1);$('#next').onclick=()=>go(cur+1);
+  addEventListener('keydown',e=>{if(e.target.closest('iframe'))return;if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}});
+  $('#fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+})();
+</script>
