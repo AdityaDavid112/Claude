@@ -23,9 +23,11 @@ Satu web untuk **guru dan siswa** (tampilan menyesuaikan setelah login).
 - **Harus gratis.** Utamakan tampilan HP (absensi diisi dari HP di kelas).
 - Data siswa adalah data pribadi (UU PDP): wajib login, jangan terbuka publik, ada backup.
 
-**Status:** masih tahap gambaran umum. Teknologi belum diputuskan:
-1. Lanjutkan pola yang sudah ada: GitHub Pages + Google Apps Script + Google Sheets (sudah dikuasai guru).
-2. Supabase (free) + Vercel/Netlify: lebih kuat untuk login dan relasi data.
+**Status:** tahap gambaran umum selesai. **Teknologi diputuskan: Supabase (paket Free)** untuk database, login, dan file kecil. Rencana hosting halaman: GitHub Pages (sudah familiar, gratis).
+- Siswa umumnya tidak punya email: login siswa memakai NIS + kata sandi, akun dibuat massal oleh guru.
+- Keamanan data memakai Row Level Security (RLS): siswa hanya bisa membaca datanya sendiri.
+- Kunci `service_role` Supabase **tidak boleh** masuk repo atau chat; yang boleh dipakai di halaman web hanya URL proyek dan kunci publik (anon/publishable).
+- Proyek Supabase Free tertidur setelah 7 hari tidak dipakai (misalnya saat libur), dan bisa diaktifkan lagi dari dashboard.
 
 Prinsip: **integrasikan aplikasi yang sudah ada**, jangan bangun ulang dari nol. File besar MPI (video/PPT) disimpan lewat tautan YouTube/Drive.
 
