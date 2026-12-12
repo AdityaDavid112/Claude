@@ -82,24 +82,29 @@
 
 **Pemantik:** "Bagaimana apotek tahu obat apa yang hampir habis, padahal ada ratusan jenis obat?"
 
-**Materi (acuan MPI)**
-- **Data** = fakta mentah (angka, teks, gambar). Contoh: "Paracetamol, 25, 12-03-2027".
-- **Informasi** = data yang sudah diolah dan bermakna. Contoh: "Stok Paracetamol tinggal 25 strip, perlu dipesan".
-- **Basis data** = kumpulan data yang saling berhubungan, disimpan teratur agar mudah dicari, diubah, dan diolah.
-- Masalah tanpa basis data: data ganda, tidak konsisten, sulit dicari, mudah hilang.
-- Contoh basis data di kesehatan: rekam medis elektronik, stok obat apotek, SatuSehat, BPJS, aplikasi antrean.
-- **DBMS** (sistem pengelola basis data): contohnya spreadsheet (sederhana), MySQL, dan Microsoft Access.
+**Materi (acuan MPI)** — 9 layar materi
+1. **Data** = fakta mentah yang belum diolah. Jenis: angka, teks, tanggal/waktu, gambar/suara.
+2. **Informasi** = data yang sudah diolah dan bermakna. Ciri informasi yang baik: akurat, tepat waktu, relevan, lengkap.
+3. **Pengolahan data:** input → proses → output → keputusan (contoh: suhu tubuh satu kelas).
+4. **Basis data** = kumpulan data yang saling berhubungan, disimpan teratur (analogi kardus vs lemari arsip).
+5. **Susunan data:** karakter → field → record → tabel → basis data.
+6. Tantangan: mencari stok obat di catatan acak vs tabel urut A–Z.
+7. Masalah tanpa basis data (data ganda, tidak konsisten, sulit dicari, mudah hilang) beserta solusinya; data bisa dipakai bersama.
+8. **DBMS** dan **CRUD** (tambah, baca/cari, ubah, hapus). Contoh: spreadsheet, MySQL, PostgreSQL, Microsoft Access, SQLite di HP.
+9. Basis data dalam perjalanan pasien puskesmas (pendaftaran → pemeriksaan → resep → apotek → laporan); data kesehatan dilindungi UU PDP.
 
-**Memahami (25')** — Siswa membuka MPI. Guru menunjukkan dua catatan stok obat: satu berupa tulisan acak, satu berupa tabel rapi. Siswa diminta membandingkan keduanya.
+**Memahami (25')** — Siswa membaca materi di MPI (guru menayangkan lewat proyektor dan membahas tiap layar). Tantangan mencari obat dikerjakan bersama.
 
-**Mengaplikasi (35')** — Berpasangan, siswa memilah 12 pernyataan di MPI ke dalam kelompok "data" atau "informasi". Lalu tiap pasangan menulis di buku 3 contoh basis data di sekitar mereka (sekolah, apotek, klinik) beserta contoh datanya.
+**Cek pemahaman (5')** — 5 soal pilihan ganda di MPI, langsung ada pembahasan.
 
-**Merefleksi (10')** — "Data apa tentang diri saya yang tersimpan di basis data orang lain? Siapa yang boleh melihatnya?"
+**Mengaplikasi (30')** — Berpasangan: (1) memilah 12 pernyataan "data" atau "informasi" di MPI; (2) menulis di buku tabel 3 tempat di sekitar mereka (tempat, data yang disimpan, informasi yang dihasilkan), lalu satu foto per pasangan dikirim ke Tugas.
+
+**Merefleksi (10')** — Diskusi lisan berpasangan: "Data apa tentang diri saya yang tersimpan di basis data orang lain? Siapa yang boleh melihatnya?" 2–3 siswa berbagi. Siswa memilih tingkat paham di MPI.
 
 **Asesmen**
-- Awal: 3 soal kuis MPI.
-- Proses: hasil pemilahan di MPI dan catatan di buku.
-- Akhir: tiket keluar, "Tulis 1 contoh data dan informasi dari data itu."
+- Awal: pemantik (dugaan siswa).
+- Proses: 5 soal cek pemahaman, hasil pemilahan, foto tabel di buku.
+- Akhir: tiket keluar di MPI (ketuk jawaban): mana informasi dari data "Suhu tubuh Rani 38,5 °C".
 
 #### Pertemuan 2 — Struktur Tabel Basis Data
 **TP:** AD.2

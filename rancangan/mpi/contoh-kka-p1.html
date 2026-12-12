@@ -113,6 +113,27 @@ label.lb{display:block;font-size:13px;font-weight:700;color:var(--mute);margin:1
 .sort.ok{border-color:var(--ok)}.sort.no{border-color:var(--no)}
 .sort small{display:block;font-weight:700;font-size:12px;margin-top:6px}
 .sort.ok small{color:var(--ok)}.sort.no small{color:var(--no)}
+/* materi */
+.ex{background:#eaf7f9;border-left:4px solid var(--sea);border-radius:0 16px 16px 0;padding:12px 14px;margin:12px 0;font-weight:500;font-size:14.5px;color:#22363f}
+.ex>b:first-child{display:block;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--sea2);margin-bottom:4px}
+.tip{background:#fff7e6;border-radius:16px;padding:12px 14px;margin:12px 0;font-weight:500;font-size:14px;color:#4a3a1a}
+.tip>b:first-child{display:block;font-weight:800;color:#b86e00;margin-bottom:2px}
+.tip.warn{background:#fdecea;color:#5a2620}.tip.warn>b:first-child{color:var(--no)}
+ol.steps2{list-style:none;padding:0;margin:8px 0 0;counter-reset:s}
+ol.steps2 li{display:grid;grid-template-columns:92px 1fr;gap:10px;align-items:start;padding:7px 0;border-top:1px dashed #bfe0e6}
+ol.steps2 li:first-child{border:0}
+ol.steps2 li span{background:var(--sea);color:#fff;font-weight:800;font-size:12px;border-radius:99px;padding:3px 0;text-align:center}
+ol.steps2 li:nth-child(2) span{background:#5463d8}ol.steps2 li:nth-child(3) span{background:#e99a2c}ol.steps2 li:nth-child(4) span{background:#2f9e6d}
+code{font-family:ui-monospace,Menlo,monospace;font-size:.88em;background:#e3eef1;border-radius:6px;padding:1px 6px;color:#0a5568;font-weight:700}
+.card.lv .goal span b{color:var(--sea2)}
+.tline{position:relative;margin:12px 0;padding-left:4px}
+.tl-it{display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:start;position:relative;padding-bottom:14px;font-weight:500;font-size:14px;color:#33464f}
+.tl-it svg{width:44px;height:44px;position:relative;z-index:1}
+.tl-it b{display:block;font-weight:800;color:var(--ink);font-size:15px}
+.tl-it:not(:last-child)::before{content:"";position:absolute;left:21px;top:44px;bottom:0;width:2px;background:repeating-linear-gradient(var(--sea) 0 4px,transparent 4px 8px)}
+.tbl.ex2 td{padding:8px 12px;font-weight:500;font-size:13px;vertical-align:top}
+.tbl.ex2 td:first-child{font-weight:800}
+.tile.flip .bk b{margin-bottom:4px}
 /* tayang */
 .only-t{display:none}
 body.tayang{--s:1.28;background:#0d1a21}
@@ -167,7 +188,7 @@ body.tayang .scr>.ill~*{grid-column:2}
 <main id="main">
 
 <!-- 0 · Awal: pembuka -->
-<section class="scr" data-t="0" data-m="2">
+<section class="scr" data-t="0">
  <div class="ill" id="heroIll"></div>
  <h2>Hari ini kita jadi detektif data apotek</h2>
  <p class="lead">Sebelum mulai, berdoa bersama dan pastikan guru sudah mengisi absensi. Siapkan HP dan buku tulis. Hari ini kamu akan bekerja berpasangan.</p>
@@ -175,56 +196,103 @@ body.tayang .scr>.ill~*{grid-column:2}
 </section>
 
 <!-- 1 · Awal: pemantik -->
-<section class="scr" data-t="0" data-m="4">
+<section class="scr" data-t="0">
  <div class="eb"><span class="dot"></span>Pertanyaan pemantik</div>
  <h2>Apotek punya ratusan jenis obat. Bagaimana mereka tahu obat mana yang hampir habis?</h2>
- <div class="only-s">
-  <div id="poll"></div>
-  <label class="lb" for="pollWhy">Alasanmu (boleh singkat)</label>
-  <input type="text" id="pollWhy" placeholder="Menurutku karena…">
- </div>
+ <div class="only-s" id="poll"></div>
  <div class="tally only-t"><h4>Jawaban kelas · 26 dari 30 siswa (contoh)</h4><div id="pollT"></div></div>
- <div class="coach only-s"><div class="face"></div><div class="bub">Tidak ada jawaban salah di sini. Tulis saja dugaanmu, nanti kita buktikan bersama.</div></div>
+ <div class="coach only-s"><div class="face"></div><div class="bub">Tidak ada jawaban salah di sini. Pilih dugaanmu, nanti kita buktikan bersama.</div></div>
 </section>
 
 <!-- 2 · Awal: tujuan -->
-<section class="scr" data-t="0" data-m="2">
+<section class="scr" data-t="0">
  <div class="eb"><span class="dot"></span>Tujuan hari ini</div>
  <h2>Setelah pertemuan ini, kamu bisa…</h2>
  <div class="card">
   <div class="goal"><span class="n">1</span><span>Membedakan <b>data</b> dan <b>informasi</b>, lengkap dengan contohnya.</span></div>
-  <div class="goal"><span class="n">2</span><span>Menjelaskan apa itu <b>basis data</b> dan masalah yang terjadi tanpanya.</span></div>
-  <div class="goal"><span class="n">3</span><span>Menyebutkan contoh basis data di <b>layanan kesehatan</b> di sekitarmu.</span></div>
+  <div class="goal"><span class="n">2</span><span>Menjelaskan bagaimana data <b>diolah</b> menjadi informasi.</span></div>
+  <div class="goal"><span class="n">3</span><span>Menjelaskan apa itu <b>basis data</b>, susunannya, dan masalah yang terjadi tanpanya.</span></div>
+  <div class="goal"><span class="n">4</span><span>Menyebutkan contoh basis data di <b>layanan kesehatan</b>.</span></div>
  </div>
 </section>
 
-<!-- 3 · Memahami: data vs informasi -->
-<section class="scr" data-t="1" data-m="6">
+<!-- 3 · Memahami 1: data -->
+<section class="scr" data-t="1">
+ <div class="ill" id="dataIll"></div>
+ <div class="eb"><span class="dot"></span>Materi 1 dari 9</div>
+ <h2>Apa itu data?</h2>
+ <p class="lead"><b>Data</b> adalah kumpulan fakta mentah tentang suatu benda, orang, atau kejadian yang <b>belum diolah</b>. Data bisa berupa angka, huruf, tanggal, gambar, bahkan suara.</p>
+ <h3>Jenis data yang sering kamu temui</h3>
+ <div class="grid2" id="jenis"></div>
+ <div class="ex"><b>Contoh di apotek</b>Saat obat dijual, petugas mencatat: <i>nama obat</i> (teks), <i>jumlah</i> (angka), <i>tanggal</i> (tanggal), dan kadang <i>foto resep</i> (gambar). Semua catatan itu adalah data.</div>
+</section>
+
+<!-- 4 · Memahami 2: informasi -->
+<section class="scr" data-t="1">
  <div class="ill" id="dviWrap"></div>
- <div class="eb"><span class="dot"></span>Materi 1 dari 4</div>
- <h2>Data dan informasi</h2>
+ <div class="eb"><span class="dot"></span>Materi 2 dari 9</div>
+ <h2>Dari data menjadi informasi</h2>
  <div class="seg" id="dviSeg"><button class="on" data-v="0">Data mentah</button><button data-v="1">Setelah diolah</button></div>
  <div class="card" id="dviTxt"></div>
+ <h3>Ciri informasi yang baik</h3>
+ <div class="card">
+  <div class="goal"><span class="n">A</span><span><b>Akurat</b>: sesuai kenyataan. Stok tertulis 8, di rak memang ada 8.</span></div>
+  <div class="goal"><span class="n">B</span><span><b>Tepat waktu</b>: tersedia saat dibutuhkan. Info stok habis datang <i>sebelum</i> obatnya benar-benar habis.</span></div>
+  <div class="goal"><span class="n">C</span><span><b>Relevan</b>: sesuai kebutuhan pemakainya. Apoteker butuh stok obat, bukan data cuaca.</span></div>
+  <div class="goal"><span class="n">D</span><span><b>Lengkap</b>: tidak ada bagian penting yang hilang, misalnya tanggal kedaluwarsa.</span></div>
+ </div>
  <div class="coach only-s"><div class="face"></div><div class="bub">Geser tombol di atas. Lihat bagaimana catatan acak berubah menjadi sesuatu yang bisa langsung dipakai.</div></div>
 </section>
 
-<!-- 4 · Memahami: basis data -->
-<section class="scr" data-t="1" data-m="5">
- <div class="ill" id="dbIll"></div>
- <div class="eb"><span class="dot"></span>Materi 2 dari 4</div>
- <h2>Apa itu basis data?</h2>
- <p class="lead"><b>Basis data</b> adalah kumpulan data yang saling berhubungan dan disimpan secara teratur, sehingga mudah dicari, diubah, dan diolah.</p>
- <div class="card">
-  <div class="goal"><span class="n">A</span><span><b>Teratur</b>: data disimpan dalam tabel berkolom yang sama.</span></div>
-  <div class="goal"><span class="n">B</span><span><b>Berhubungan</b>: tabel Obat terhubung dengan tabel Penjualan.</span></div>
-  <div class="goal"><span class="n">C</span><span><b>Mudah diolah</b>: dicari, diurutkan, dan dihitung dalam hitungan detik.</span></div>
- </div>
- <p class="note">Program pengelolanya disebut <b>DBMS</b>. Contohnya: spreadsheet (sederhana, bisa di HP), MySQL, dan Microsoft Access.</p>
+<!-- 5 · Memahami 3: proses -->
+<section class="scr" data-t="1">
+ <div class="ill" id="flowIll"></div>
+ <div class="eb"><span class="dot"></span>Materi 3 dari 9</div>
+ <h2>Bagaimana data diolah?</h2>
+ <p class="lead">Pengolahan data selalu melewati empat langkah: data <b>dimasukkan</b> (input), <b>diproses</b> (dihitung, diurutkan, dibandingkan), <b>dihasilkan</b> informasi (output), lalu dipakai untuk <b>mengambil keputusan</b>.</p>
+ <div class="ex"><b>Contoh: suhu tubuh satu kelas</b>
+  <ol class="steps2">
+   <li><span>Input</span><div>30 siswa mengukur suhu tubuh pagi ini dan mencatatnya.</div></li>
+   <li><span>Proses</span><div>Komputer menghitung rata-rata (36,7 °C) dan mencari suhu ≥ 37,5 °C.</div></li>
+   <li><span>Output</span><div>Informasi: <i>3 siswa kemungkinan demam.</i></div></li>
+   <li><span>Keputusan</span><div>Ketiganya diantar ke UKS dan orang tuanya dihubungi.</div></li>
+  </ol></div>
+ <div class="tip"><b>Ingat</b>Data yang sama bisa menghasilkan informasi yang berbeda, tergantung cara mengolahnya. Data penjualan bisa menjawab "obat apa yang terlaris?" sekaligus "kapan apotek paling ramai?".</div>
 </section>
 
-<!-- 5 · Memahami: tantangan cari -->
-<section class="scr" data-t="1" data-m="7">
- <div class="eb"><span class="dot"></span>Materi 3 dari 4 · Tantangan</div>
+<!-- 6 · Memahami 4: basis data -->
+<section class="scr" data-t="1">
+ <div class="ill" id="arsipIll"></div>
+ <div class="eb"><span class="dot"></span>Materi 4 dari 9</div>
+ <h2>Apa itu basis data?</h2>
+ <p class="lead"><b>Basis data</b> (<i>database</i>) adalah kumpulan data yang saling berhubungan dan disimpan secara teratur, sehingga mudah dicari, diubah, dan diolah.</p>
+ <div class="ex"><b>Bayangkan dua cara menyimpan kertas resep</b>Cara pertama: semua resep dimasukkan ke <b>kardus</b>. Mencari satu resep berarti membongkar semuanya. Cara kedua: resep disimpan di <b>lemari arsip</b> yang lacinya berlabel abjad. Satu resep bisa ditemukan dalam hitungan detik. Basis data bekerja seperti lemari arsip itu, tetapi di dalam komputer atau HP.</div>
+ <div class="card">
+  <div class="goal"><span class="n">A</span><span><b>Teratur</b>: data disimpan dalam tabel dengan kolom yang sama untuk setiap baris.</span></div>
+  <div class="goal"><span class="n">B</span><span><b>Saling berhubungan</b>: tabel Obat terhubung dengan tabel Penjualan, jadi stok berkurang otomatis saat obat terjual.</span></div>
+  <div class="goal"><span class="n">C</span><span><b>Mudah diolah</b>: dicari, diurutkan, dan dihitung dalam hitungan detik.</span></div>
+ </div>
+</section>
+
+<!-- 7 · Memahami 5: susunan -->
+<section class="scr" data-t="1">
+ <div class="ill" id="hierIll"></div>
+ <div class="eb"><span class="dot"></span>Materi 5 dari 9</div>
+ <h2>Susunan data di dalam basis data</h2>
+ <p class="lead">Data di basis data tersusun bertingkat, dari yang paling kecil sampai yang paling besar.</p>
+ <div class="card lv">
+  <div class="goal"><span class="n">1</span><span><b>Karakter</b>: satu huruf, angka, atau simbol. Contoh: <code>A</code>, <code>8</code>.</span></div>
+  <div class="goal"><span class="n">2</span><span><b>Field</b> (kolom): kumpulan karakter yang punya arti. Contoh: <code>Amoxicillin</code> di kolom <i>nama_obat</i>.</span></div>
+  <div class="goal"><span class="n">3</span><span><b>Record</b> (baris): kumpulan field tentang satu hal. Contoh: <code>A01 · Amoxicillin · 8</code>.</span></div>
+  <div class="goal"><span class="n">4</span><span><b>Tabel</b>: kumpulan record sejenis. Contoh: tabel <i>Obat</i> berisi semua obat.</span></div>
+  <div class="goal"><span class="n">5</span><span><b>Basis data</b>: kumpulan tabel yang saling berhubungan. Contoh: tabel Obat, Penjualan, dan Pemasok milik Apotek Sehat.</span></div>
+ </div>
+ <div class="tip"><b>Pertemuan berikutnya</b>Kita akan membuat tabel sendiri dan menentukan field, record, serta tipe datanya.</div>
+</section>
+
+<!-- 8 · Memahami 6: tantangan -->
+<section class="scr" data-t="1">
+ <div class="eb"><span class="dot"></span>Materi 6 dari 9 · Tantangan</div>
  <h2>Temukan stok <span style="color:var(--sea)">Amoxicillin</span>, secepatnya!</h2>
  <p class="lead" id="gameMsg">Babak 1: catatan stok yang ditulis acak. Ketuk tulisan yang menunjukkan stok Amoxicillin.</p>
  <div class="timer"><div>Catatan acak<b id="t1">–</b></div><div>Tabel rapi<b id="t2">–</b></div></div>
@@ -233,19 +301,39 @@ body.tayang .scr>.ill~*{grid-column:2}
  <div class="coach only-s"><div class="face"></div><div class="bub" id="gameCoach">Siap? Waktu berjalan saat kamu membuka layar ini.</div></div>
 </section>
 
-<!-- 6 · Memahami: masalah & contoh -->
-<section class="scr" data-t="1" data-m="7">
- <div class="eb"><span class="dot"></span>Materi 4 dari 4</div>
+<!-- 9 · Memahami 7: masalah vs keuntungan -->
+<section class="scr" data-t="1">
+ <div class="eb"><span class="dot"></span>Materi 7 dari 9</div>
  <h2>Tanpa basis data, apa yang bisa salah?</h2>
- <p class="note only-s">Ketuk tiap kartu untuk melihat contohnya.</p>
+ <p class="lead">Data yang dicatat tanpa aturan, misalnya di buku yang berbeda-beda atau di banyak file terpisah, sering menimbulkan empat masalah. Basis data dirancang untuk mengatasi semuanya.</p>
+ <p class="note only-s">Ketuk tiap kartu untuk melihat solusinya.</p>
  <div class="grid2" id="probs"></div>
- <h3>Basis data di layanan kesehatan</h3>
- <div class="grid2" id="health"></div>
+ <div class="tip"><b>Satu lagi keuntungan</b>Basis data bisa dipakai <b>bersama</b>. Petugas pendaftaran, dokter, dan apoteker melihat data pasien yang sama pada saat yang sama, dari tempat berbeda.</div>
 </section>
 
-<!-- 7 · Cek pemahaman -->
-<section class="scr" data-t="2" data-m="6">
- <div class="eb"><span class="dot"></span>Cek pemahaman · <span id="qNo">Soal 1 dari 3</span></div>
+<!-- 10 · Memahami 8: DBMS -->
+<section class="scr" data-t="1">
+ <div class="ill" id="dbIll"></div>
+ <div class="eb"><span class="dot"></span>Materi 8 dari 9</div>
+ <h2>DBMS: program pengelola basis data</h2>
+ <p class="lead">Basis data dikelola dengan program yang disebut <b>DBMS</b> (<i>Database Management System</i>). Empat pekerjaan dasarnya sering disingkat <b>CRUD</b>:</p>
+ <div class="grid2" id="crud"></div>
+ <div class="ex"><b>Contoh DBMS</b><b style="display:inline">Spreadsheet</b> seperti Google Sheets (sederhana, bisa di HP: kita pakai di bab ini), <b style="display:inline">MySQL</b> dan <b style="display:inline">PostgreSQL</b> (untuk situs dan aplikasi besar), <b style="display:inline">Microsoft Access</b> (di kantor), dan <b style="display:inline">SQLite</b> (di dalam aplikasi HP).</div>
+ <div class="tip"><b>Tahukah kamu?</b>Daftar kontak dan riwayat pesan di HP-mu juga disimpan di basis data kecil (SQLite) di dalam HP. Itulah sebabnya pencarian kontak bisa secepat itu.</div>
+</section>
+
+<!-- 11 · Memahami 9: kesehatan -->
+<section class="scr" data-t="1">
+ <div class="eb"><span class="dot"></span>Materi 9 dari 9</div>
+ <h2>Basis data dalam perjalanan pasien</h2>
+ <p class="lead">Saat seseorang berobat ke puskesmas, datanya berpindah dari satu bagian ke bagian lain melalui basis data yang sama.</p>
+ <div class="tline" id="tline"></div>
+ <div class="tip warn"><b>Data kesehatan adalah data pribadi</b>Menurut UU Pelindungan Data Pribadi (UU No. 27 Tahun 2022), data kesehatan termasuk data yang wajib dijaga ketat. Hanya petugas yang berwenang boleh membukanya, dan tidak boleh disebarkan, termasuk lewat foto di media sosial.</div>
+</section>
+
+<!-- 12 · Cek pemahaman -->
+<section class="scr" data-t="2">
+ <div class="eb"><span class="dot"></span>Cek pemahaman · <span id="qNo">Soal 1 dari 5</span></div>
  <h2 id="qText"></h2>
  <div id="qOpts"></div>
  <div class="fb" id="qFb"></div>
@@ -254,9 +342,9 @@ body.tayang .scr>.ill~*{grid-column:2}
  <div class="coach only-s"><div class="face"></div><div class="bub" id="qCoach">Pilih satu jawaban. Pembahasannya langsung muncul.</div></div>
 </section>
 
-<!-- 8 · Mengaplikasi: pilah -->
-<section class="scr" data-t="3" data-m="15">
- <div class="eb"><span class="dot"></span>Kegiatan berpasangan · ±15 menit</div>
+<!-- 13 · Mengaplikasi: pilah -->
+<section class="scr" data-t="3">
+ <div class="eb"><span class="dot"></span>Kegiatan berpasangan · ±12 menit</div>
  <h2>Pilah: data atau informasi?</h2>
  <p class="lead">Diskusikan dengan pasanganmu, lalu pilih untuk setiap pernyataan.</p>
  <div id="sortList"></div>
@@ -265,56 +353,60 @@ body.tayang .scr>.ill~*{grid-column:2}
  <div class="tally only-t"><h4>Rata-rata kelas (contoh)</h4><div class="tl"><span>Jawaban benar</span><span>9,6 / 12</span><i><b style="width:80%"></b></i></div></div>
 </section>
 
-<!-- 9 · Mengaplikasi: tugas -->
-<section class="scr" data-t="3" data-m="20">
- <div class="eb"><span class="dot"></span>Tugas berpasangan · ±20 menit</div>
+<!-- 14 · Mengaplikasi: tugas di buku -->
+<section class="scr" data-t="3">
+ <div class="eb"><span class="dot"></span>Kegiatan berpasangan · ±18 menit</div>
  <h2>Basis data di sekitarmu</h2>
- <p class="lead">Tulis 3 contoh basis data yang ada di sekolah, apotek, klinik, atau tempat lain di sekitarmu, beserta contoh data yang disimpan.</p>
- <div class="only-s" id="taskRows"></div>
- <div class="only-s" style="display:flex;gap:8px;flex-wrap:wrap">
-  <button class="sbtn" id="taskSend">Kirim ke Tugas</button>
-  <button class="sbtn l" id="taskPhoto">Atau unggah foto catatan</button>
+ <p class="lead">Kerjakan di <b>buku tulis</b> bersama pasanganmu.</p>
+ <div class="card">
+  <div class="goal"><span class="n">1</span><span>Cari <b>3 tempat</b> di sekitarmu yang menyimpan data: sekolah, apotek, puskesmas, minimarket, atau aplikasi di HP.</span></div>
+  <div class="goal"><span class="n">2</span><span>Untuk tiap tempat, tulis <b>data apa</b> yang disimpan dan <b>informasi apa</b> yang bisa dihasilkan.</span></div>
+  <div class="goal"><span class="n">3</span><span>Buat dalam bentuk tabel seperti contoh di bawah.</span></div>
  </div>
- <div class="card only-t"><b>Contoh:</b> Perpustakaan sekolah — judul buku, nama peminjam, tanggal pinjam.</div>
- <div class="coach only-s"><div class="face"></div><div class="bub">Contoh: <b>Perpustakaan</b> menyimpan judul buku, nama peminjam, dan tanggal pinjam.</div></div>
+ <table class="tbl ex2"><tr><th>Tempat</th><th>Data yang disimpan</th><th>Informasi yang dihasilkan</th></tr>
+  <tr><td>Perpustakaan sekolah</td><td>Judul buku, nama peminjam, tanggal pinjam</td><td>Buku yang paling sering dipinjam; siapa yang terlambat mengembalikan</td></tr></table>
+ <button class="sbtn l only-s" id="taskPhoto" style="width:100%">Foto catatan dan kirim ke Tugas</button>
+ <div class="coach only-s"><div class="face"></div><div class="bub">Satu foto untuk satu pasangan sudah cukup.</div></div>
 </section>
 
-<!-- 10 · Refleksi -->
-<section class="scr" data-t="4" data-m="10">
+<!-- 15 · Refleksi -->
+<section class="scr" data-t="4">
  <div class="eb"><span class="dot"></span>Refleksi</div>
  <h2>Data apa tentang dirimu yang tersimpan di basis data orang lain? Siapa yang boleh melihatnya?</h2>
- <textarea class="only-s" placeholder="Contoh: data rapor saya disimpan sekolah, yang boleh melihat…"></textarea>
+ <p class="lead">Pikirkan sejenak, lalu ceritakan kepada pasanganmu. Guru akan meminta 2–3 siswa berbagi.</p>
+ <div class="ex"><b>Petunjuk</b>Ingat data di sekolah (rapor, absensi), di puskesmas atau rumah sakit, di aplikasi HP, dan di kartu identitas.</div>
  <h3 class="only-s">Seberapa paham kamu hari ini?</h3>
  <div class="chips only-s" id="feel">
   <button class="chip" data-v="paham"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Sudah paham</button>
   <button class="chip" data-v="ragu"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 13c1.3-1.3 2.7-1.3 4 0s2.7 1.3 4 0"/></svg>Masih ragu</button>
   <button class="chip" data-v="bingung"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5M12 17h.01"/></svg>Bingung</button>
  </div>
- <p class="note only-s" style="margin-top:8px">Jawabanmu hanya dibaca guru.</p>
  <div class="tally only-t"><h4>Pemahaman kelas (contoh)</h4>
   <div class="tl"><span>Sudah paham</span><span>18</span><i><b style="width:64%"></b></i></div>
   <div class="tl"><span>Masih ragu</span><span>8</span><i><b style="width:29%"></b></i></div>
   <div class="tl"><span>Bingung</span><span>2</span><i><b style="width:7%"></b></i></div></div>
 </section>
 
-<!-- 11 · Penutup -->
-<section class="scr" data-t="5" data-m="10">
- <div class="eb"><span class="dot"></span>Penutup · Tiket keluar</div>
- <h2>Ingat tiga hal ini</h2>
+<!-- 16 · Penutup -->
+<section class="scr" data-t="5">
+ <div class="eb"><span class="dot"></span>Penutup</div>
+ <h2>Ingat lima hal ini</h2>
  <div class="card">
   <div class="goal"><span class="n">1</span><span><b>Data</b> = fakta mentah. <b>Informasi</b> = data yang sudah diolah dan bermakna.</span></div>
-  <div class="goal"><span class="n">2</span><span><b>Basis data</b> menyimpan data secara teratur dan saling berhubungan.</span></div>
-  <div class="goal"><span class="n">3</span><span>Tanpa basis data: data <b>ganda, tidak konsisten, sulit dicari, mudah hilang</b>.</span></div>
+  <div class="goal"><span class="n">2</span><span>Pengolahan data: <b>input → proses → output → keputusan</b>.</span></div>
+  <div class="goal"><span class="n">3</span><span><b>Basis data</b> menyimpan data secara teratur dan saling berhubungan.</span></div>
+  <div class="goal"><span class="n">4</span><span>Susunannya: <b>karakter → field → record → tabel → basis data</b>.</span></div>
+  <div class="goal"><span class="n">5</span><span>Tanpa basis data, data bisa <b>ganda, tidak konsisten, sulit dicari, dan mudah hilang</b>.</span></div>
  </div>
- <div class="only-s">
-  <label class="lb" for="ex1">Tulis 1 contoh data</label><input type="text" id="ex1" placeholder="Contoh: suhu 38,2 °C">
-  <label class="lb" for="ex2">Informasi apa yang bisa didapat dari data itu?</label><input type="text" id="ex2" placeholder="Contoh: pasien demam">
- </div>
+ <h3>Tiket keluar</h3>
+ <p class="lead" style="margin-top:0">Data: <i>"Suhu tubuh Rani 38,5 °C."</i> Informasi yang tepat adalah…</p>
+ <div id="exit"></div>
+ <div class="fb" id="exitFb"></div>
  <p class="note" style="margin-top:12px">Pertemuan berikutnya: struktur tabel basis data. Tutup dengan doa bersama.</p>
 </section>
 
-<!-- 12 · Selesai -->
-<section class="scr" data-t="5" data-m="0">
+<!-- 17 · Selesai -->
+<section class="scr" data-t="5">
  <div class="done">
   <div class="big" id="doneFace"></div>
   <h2 style="margin-top:14px">MPI Pertemuan 1 selesai!</h2>
@@ -525,6 +617,80 @@ ${[[24,40,'Obat','bHd',['kode','nama','stok']],[136,22,'Penjualan','bHd2',['no',
 <circle cx="116" cy="92" r="4" fill="#5fd6e3"/><circle cx="136" cy="74" r="4" fill="#5fd6e3"/><circle cx="228" cy="74" r="4" fill="#5fd6e3"/><circle cx="248" cy="100" r="4" fill="#5fd6e3"/>
 </svg>`;
 
+$('dataIll').innerHTML=`<svg viewBox="0 0 360 170" role="img" aria-label="Berbagai jenis data di sekitar papan catatan">
+<defs>
+ <linearGradient id="aBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6f6f8"/><stop offset="1" stop-color="#c3e7ed"/></linearGradient>
+ <linearGradient id="aClip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9f2f4"/></linearGradient>
+ <linearGradient id="aBoard" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9a46c"/><stop offset="1" stop-color="#a8703c"/></linearGradient>
+ <filter id="aSh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#0b4a5a" flood-opacity=".18"/></filter>
+</defs>
+<rect width="360" height="170" fill="url(#aBg)"/>
+<circle cx="60" cy="20" r="70" fill="#fff" opacity=".25"/>
+<g filter="url(#aSh)" transform="translate(146 22) rotate(-3)">
+ <rect width="70" height="96" rx="8" fill="url(#aBoard)"/><rect x="6" y="10" width="58" height="80" rx="4" fill="url(#aClip)"/>
+ <rect x="22" y="-4" width="26" height="12" rx="4" fill="#7c8f98"/>
+ ${[24,36,48,60,72].map((y,i)=>`<rect x="13" y="${y}" width="${[40,32,44,28,36][i]}" height="4" rx="2" fill="#b9cbd2"/>`).join('')}
+</g>
+${[['37,8 °C',24,30,-6,'#0b8fa8','Angka'],['Amoxicillin',18,104,4,'#e2604e','Teks'],['12-03-2027',226,20,5,'#d98a1c','Tanggal']].map(([t,x,y,r,c,l])=>`<g filter="url(#aSh)" transform="translate(${x} ${y}) rotate(${r})"><rect width="${t.length*8+34}" height="38" rx="12" fill="#fff"/><rect x="8" y="9" width="20" height="20" rx="7" fill="${c}"/><text x="18" y="23" text-anchor="middle" font-size="10" font-weight="800" fill="#fff" font-family="Plus Jakarta Sans">${l[0]}</text><text x="34" y="18" font-size="7.5" font-weight="700" fill="#5d707a" font-family="Plus Jakarta Sans">${l}</text><text x="34" y="30" font-size="11" font-weight="800" fill="#10212b" font-family="Plus Jakarta Sans">${t}</text></g>`).join('')}
+<g filter="url(#aSh)" transform="translate(246 96) rotate(-4)"><rect width="56" height="50" rx="8" fill="#fff"/><rect x="5" y="5" width="46" height="32" rx="4" fill="#1d3946"/><path d="M5 37 L20 22 L30 31 L38 25 L51 37Z" fill="#5fd6e3"/><circle cx="40" cy="14" r="4" fill="#ffd27a"/><text x="28" y="46" text-anchor="middle" font-size="6.5" font-weight="700" fill="#5d707a" font-family="Plus Jakarta Sans">Gambar</text></g>
+<g filter="url(#aSh)" transform="translate(308 72) rotate(6)"><rect width="46" height="40" rx="9" fill="#fff"/>${[6,10,18,12,22,9,15,7].map((h,i)=>`<rect x="${7+i*4.2}" y="${18-h/2}" width="2.6" height="${h}" rx="1.3" fill="#5463d8"/>`).join('')}<text x="23" y="35" text-anchor="middle" font-size="6.5" font-weight="700" fill="#5d707a" font-family="Plus Jakarta Sans">Suara</text></g>
+</svg>`;
+
+$('flowIll').innerHTML=`<svg viewBox="0 0 360 150" role="img" aria-label="Alur input, proses, output, keputusan">
+<defs>
+ <linearGradient id="fBg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e8f7f9"/><stop offset="1" stop-color="#d4eef2"/></linearGradient>
+ ${[['f1','#5fd6e3','#0a7f97'],['f2','#b3bdff','#5463d8'],['f3','#ffe09a','#e99a2c'],['f4','#b6f0d3','#2f9e6d']].map(([id,a,b])=>`<linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`).join('')}
+ <filter id="fSh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#0b4a5a" flood-opacity=".16"/></filter>
+</defs>
+<rect width="360" height="150" fill="url(#fBg)"/>
+${[[10,'f1','Input','data suhu'],[98,'f2','Proses','dihitung'],[186,'f3','Output','informasi'],[274,'f4','Keputusan','tindakan']].map(([x,g,t,s],i)=>`<g filter="url(#fSh)" transform="translate(${x} 18)"><rect width="76" height="104" rx="16" fill="#fff"/><rect x="12" y="12" width="52" height="52" rx="15" fill="url(#${g})"/><rect x="12" y="12" width="52" height="22" rx="12" fill="#fff" opacity=".15"/>
+ <text x="38" y="82" text-anchor="middle" font-size="11" font-weight="800" fill="#10212b" font-family="Plus Jakarta Sans">${t}</text><text x="38" y="95" text-anchor="middle" font-size="8.5" font-weight="600" fill="#5d707a" font-family="Plus Jakarta Sans">${s}</text></g>`).join('')}
+<g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+ <g transform="translate(48 56)"><path d="M-3 -16 v20 a7 7 0 1 0 6 0 v-20 a3 3 0 0 0 -6 0Z"/><path d="M0 -6 v12" stroke-width="3.4"/></g>
+ <g transform="translate(136 56)"><rect x="-14" y="-14" width="28" height="28" rx="4"/><path d="M-14 -5 h28 M-5 -14 v28"/></g>
+ <g transform="translate(224 56)"><rect x="-15" y="-11" width="30" height="22" rx="5"/><path d="M0 -6 v6 M0 4.5 v.5" stroke-width="3"/></g>
+ <g transform="translate(312 56)"><path d="M-12 0 l7 7 l15 -15"/></g>
+</g>
+${[86,174,262].map(x=>`<path d="M${x+2} 70 h8 m-4 -4 l4 4 -4 4" fill="none" stroke="#0a6f86" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}
+</svg>`;
+
+$('arsipIll').innerHTML=`<svg viewBox="0 0 360 180" role="img" aria-label="Resep di kardus berantakan dibandingkan lemari arsip berlabel">
+<defs>
+ <linearGradient id="rBg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f6ece0"/><stop offset=".5" stop-color="#f1e6d8"/><stop offset=".5" stop-color="#dff3f6"/><stop offset="1" stop-color="#cdebf0"/></linearGradient>
+ <linearGradient id="rBox" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9a46c"/><stop offset="1" stop-color="#9c6532"/></linearGradient>
+ <linearGradient id="rBoxIn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4a20"/><stop offset="1" stop-color="#b07a46"/></linearGradient>
+ <linearGradient id="rCab" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a6f7a"/><stop offset=".5" stop-color="#8aa0aa"/><stop offset="1" stop-color="#4b5f69"/></linearGradient>
+ <linearGradient id="rDr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9bcc4"/><stop offset="1" stop-color="#7d939d"/></linearGradient>
+ <filter id="rSh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#000" flood-opacity=".18"/></filter>
+</defs>
+<rect width="360" height="180" fill="url(#rBg)"/>
+<g filter="url(#rSh)">
+ <path d="M34 88 L150 88 L144 160 L40 160Z" fill="url(#rBox)"/>
+ <path d="M34 88 L150 88 L156 76 L28 76Z" fill="url(#rBoxIn)"/>
+ ${[[44,40,-18],[66,30,12],[92,36,-6],[112,28,20],[80,48,-26],[124,44,8]].map(([x,y,r])=>`<g transform="translate(${x} ${y}) rotate(${r})"><rect width="30" height="40" rx="2" fill="#fff"/><rect x="5" y="7" width="20" height="3" rx="1.5" fill="#c9b9a3"/><rect x="5" y="14" width="15" height="3" rx="1.5" fill="#c9b9a3"/><rect x="5" y="21" width="18" height="3" rx="1.5" fill="#c9b9a3"/></g>`).join('')}
+ <path d="M28 76 L4 98 L36 98Z" fill="#c48c52"/><path d="M156 76 L178 96 L148 96Z" fill="#b07a46"/>
+</g>
+<text x="92" y="176" text-anchor="middle" font-size="10" font-weight="800" fill="#8a5a2c" font-family="Plus Jakarta Sans">Kardus: dicampur</text>
+<circle cx="180" cy="90" r="16" fill="#fff"/><text x="180" y="94.5" text-anchor="middle" font-size="12" font-weight="800" fill="#10212b" font-family="Plus Jakarta Sans">vs</text>
+<g filter="url(#rSh)" transform="translate(222 22)">
+ <rect width="100" height="140" rx="8" fill="url(#rCab)"/>
+ ${['A–H','I–P','Q–Z'].map((t,i)=>`<g transform="translate(8 ${10+i*43})"><rect width="84" height="36" rx="5" fill="url(#rDr)"/><rect x="28" y="8" width="28" height="12" rx="2" fill="#fff"/><text x="42" y="17.4" text-anchor="middle" font-size="8.5" font-weight="800" fill="#10212b" font-family="Plus Jakarta Sans">${t}</text><rect x="32" y="24" width="20" height="5" rx="2.5" fill="#4b5f69"/></g>`).join('')}
+</g>
+<g filter="url(#rSh)" transform="translate(206 100)"><rect width="60" height="34" rx="4" fill="#9eb2ba"/>${[0,1,2,3].map(i=>`<rect x="${6+i*13}" y="${-10+(i%2)*3}" width="11" height="22" rx="2" fill="${['#5fd6e3','#ffb3a1','#ffe09a','#b6f0d3'][i]}"/>`).join('')}</g>
+<text x="272" y="176" text-anchor="middle" font-size="10" font-weight="800" fill="#0a6f86" font-family="Plus Jakarta Sans">Lemari arsip: teratur</text>
+</svg>`;
+
+$('hierIll').innerHTML=`<svg viewBox="0 0 360 190" role="img" aria-label="Susunan data dari karakter sampai basis data">
+<defs>
+ <linearGradient id="yBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17323d"/><stop offset="1" stop-color="#0c1f27"/></linearGradient>
+ ${['#7fe3ee','#4fc6da','#22a6c0','#0f87a3','#0a6a83'].map((c,i)=>`<linearGradient id="y${i}" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity=".75"/></linearGradient>`).join('')}
+</defs>
+<rect width="360" height="190" fill="url(#yBg)"/>
+${Array.from({length:18},(_,i)=>`<circle cx="${(i*71)%360}" cy="${(i*37)%190}" r="1.2" fill="#9fe3ee" opacity=".3"/>`).join('')}
+${[['Karakter','A',104],['Field','Amoxicillin',130],['Record','A01 · Amoxicillin · 8',200],['Tabel','Obat (semua obat)',262],['Basis data','Obat + Penjualan + Pemasok',326]].map(([t,e,w],i)=>`<g transform="translate(${180-w/2} ${14+i*34})"><rect width="${w}" height="28" rx="9" fill="url(#y${i})"/><rect width="${w}" height="12" rx="8" fill="#fff" opacity=".12"/>
+ <text x="10" y="18.5" font-size="10" font-weight="800" fill="${i>2?'#fff':'#06222b'}" font-family="Plus Jakarta Sans">${t}</text>${i>0?`<text x="${w-10}" y="18.5" text-anchor="end" font-size="9.5" font-weight="700" fill="${i>2?'#e6fbff':'#06323d'}" font-family="ui-monospace,monospace">${e}</text>`:`<text x="${w-12}" y="18.5" text-anchor="end" font-size="11" font-weight="800" fill="#06323d" font-family="ui-monospace,monospace">${e}</text>`}</g>`).join('')}
+</svg>`;
+
 /* ===== Pemantik ===== */
 const POLL=[['Petugas menghitung manual setiap hari',8],['Dicatat di buku atau aplikasi, lalu dicek',15],['Melihat langsung di rak',3]];
 $('poll').innerHTML=POLL.map(([t],i)=>`<button class="opt" data-i="${i}"><span class="k">${'ABC'[i]}</span>${t}</button>`).join('');
@@ -556,30 +722,48 @@ $('gameBox').addEventListener('click',e=>{const b=e.target.closest('button');if(
 });
 document.addEventListener('click',e=>{if(e.target.id==='again')startGame();});
 
-/* ===== Masalah & contoh ===== */
-const ic=(bg,path)=>`<svg viewBox="0 0 52 52" aria-hidden="true"><defs><linearGradient id="g${bg.join('')}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${bg[0]}"/><stop offset="1" stop-color="${bg[1]}"/></linearGradient></defs><rect width="52" height="52" rx="16" fill="url(#g${bg.join('')})"/><rect x="2" y="2" width="48" height="22" rx="14" fill="#fff" opacity=".14"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${path}</g></svg>`;
+/* ===== Jenis data, masalah, CRUD, alur pasien ===== */
+let icN=0;const ic=(bg,path)=>{const id='ig'+(icN++);return `<svg viewBox="0 0 52 52" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${bg[0]}"/><stop offset="1" stop-color="${bg[1]}"/></linearGradient></defs><rect width="52" height="52" rx="16" fill="url(#${id})"/><rect x="2" y="2" width="48" height="22" rx="14" fill="#fff" opacity=".14"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">${path}</g></svg>`;};
+const TEAL=['#5fd6e3','#0a7f97'],CORAL=['#ffb3a1','#e2604e'],AMBER=['#ffe09a','#e99a2c'],INDIGO=['#b3bdff','#5463d8'],MINT=['#b6f0d3','#2f9e6d'],SLATE=['#9fd8e0','#3f8a99'];
+$('jenis').innerHTML=[
+ [TEAL,'<path d="M19 15l-3 22M33 15l-3 22M13 22h26M12 31h26"/>','Angka','Suhu 37,8 °C; stok 25 strip; harga Rp8.000'],
+ [CORAL,'<path d="M13 36l8-20 8 20M16 29h10"/><path d="M35 26a4 4 0 1 0 0 8a4 4 0 0 0 4-4v-6v10"/>','Teks','Nama obat, nama pasien, keluhan'],
+ [AMBER,'<rect x="12" y="14" width="28" height="25" rx="4"/><path d="M12 22h28M19 10v7M33 10v7"/><path d="M19 29h4M29 29h4"/>','Tanggal & waktu','Tanggal kedaluwarsa, jam periksa'],
+ [INDIGO,'<rect x="11" y="13" width="20" height="16" rx="3"/><path d="M11 25l6-5 5 4 3-2 6 5"/><path d="M35 22v10M39 18v18M43 24v6"/>','Gambar & suara','Foto rontgen, rekaman detak jantung']
+].map(([g,p,t,d])=>`<div class="tile">${ic(g,p)}<b>${t}</b>${d}</div>`).join('');
 const PROBS=[
- [['#ffb3a1','#e2604e'],'<rect x="13" y="12" width="18" height="22" rx="3"/><rect x="21" y="18" width="18" height="22" rx="3" fill="#e2604e"/><path d="M25 26h10M25 31h7"/>','Data ganda','Pasien yang sama terdaftar dua kali dengan nomor berbeda. Obat bisa diberikan dua kali.'],
- [['#ffe09a','#e99a2c'],'<rect x="9" y="12" width="22" height="13" rx="6.5" fill="#fff" stroke="none"/><text x="20" y="21.6" text-anchor="middle" font-size="8.5" font-weight="800" fill="#c47a12" stroke="none" font-family="Plus Jakarta Sans">17</text><rect x="21" y="28" width="24" height="13" rx="6.5" fill="#fff" fill-opacity=".9" stroke="none"/><text x="33" y="37.6" text-anchor="middle" font-size="8.5" font-weight="800" fill="#c47a12" stroke="none" font-family="Plus Jakarta Sans">17 th</text><path d="M14 31l4 4M18 31l-4 4"/>','Tidak konsisten','Umur ditulis "17", "17 th", dan "tujuh belas". Komputer menganggapnya tiga hal berbeda.'],
- [['#b3bdff','#5463d8'],'<circle cx="23" cy="23" r="9"/><path d="M30 30l9 9M21 20a3 3 0 1 1 3 4v2"/>','Sulit dicari','Mencari satu nama di tumpukan buku catatan butuh waktu lama.'],
- [['#9fd8e0','#3f8a99'],'<path d="M16 12h14l7 7v21H16Z"/><path d="M30 12v7h7" /><path d="M21 28l10 6M31 28l-10 6"/>','Mudah hilang','Buku catatan basah atau hilang, dan semua datanya ikut hilang tanpa cadangan.']];
-$('probs').innerHTML=PROBS.map(([g,p,t,d])=>`<button class="tile flip"><span class="hint only-s">ketuk</span><span class="fr">${ic(g,p)}<b>${t}</b></span><span class="bk"><b>${t}</b>${d}</span></button>`).join('');
+ [CORAL,'<rect x="13" y="12" width="18" height="22" rx="3"/><rect x="21" y="18" width="18" height="22" rx="3" fill="#e2604e"/><path d="M25 26h10M25 31h7"/>','Data ganda','Pasien yang sama terdaftar dua kali dengan nomor berbeda. Obat bisa diberikan dua kali.','Setiap pasien punya <b>satu nomor unik</b> (nomor rekam medis), jadi tidak bisa terdaftar dua kali.'],
+ [AMBER,'<rect x="9" y="12" width="22" height="13" rx="6.5" fill="#fff" stroke="none"/><text x="20" y="21.6" text-anchor="middle" font-size="8.5" font-weight="800" fill="#c47a12" stroke="none" font-family="Plus Jakarta Sans">17</text><rect x="21" y="28" width="24" height="13" rx="6.5" fill="#fff" fill-opacity=".9" stroke="none"/><text x="33" y="37.6" text-anchor="middle" font-size="8.5" font-weight="800" fill="#c47a12" stroke="none" font-family="Plus Jakarta Sans">17 th</text><path d="M14 31l4 4M18 31l-4 4"/>','Tidak konsisten','Umur ditulis "17", "17 th", dan "tujuh belas". Komputer menganggapnya tiga hal berbeda.','Setiap kolom punya <b>aturan isian</b> (misalnya hanya angka), jadi semua data seragam.'],
+ [INDIGO,'<circle cx="23" cy="23" r="9"/><path d="M30 30l9 9M21 20a3 3 0 1 1 3 4v2"/>','Sulit dicari','Mencari satu nama di tumpukan buku catatan butuh waktu lama.','Data bisa <b>dicari dan diurutkan</b> dalam hitungan detik, seperti yang kamu rasakan di tantangan tadi.'],
+ [SLATE,'<path d="M16 12h14l7 7v21H16Z"/><path d="M30 12v7h7"/><path d="M21 28l10 6M31 28l-10 6"/>','Mudah hilang','Buku catatan basah atau hilang, dan semua datanya ikut hilang tanpa cadangan.','Basis data bisa <b>dicadangkan</b> (backup) dan dijaga dengan <b>kata sandi</b>.']];
+$('probs').innerHTML=PROBS.map(([g,p,t,d,s])=>`<button class="tile flip"><span class="hint only-s">ketuk</span><span class="fr">${ic(g,p)}<b>${t}</b>${d}</span><span class="bk"><b style="color:var(--ok)">Solusi basis data</b>${s}</span></button>`).join('');
 $('probs').addEventListener('click',e=>{const b=e.target.closest('.flip');if(b)b.classList.toggle('on');});
-const HEALTH=[
- [['#5fd6e3','#0a7f97'],'<rect x="15" y="11" width="22" height="30" rx="3"/><path d="M21 11v-2h10v2"/><path d="M19 28h4l2-5 3 9 2-4h4"/>','Rekam medis elektronik','Riwayat periksa, diagnosis, dan obat pasien.'],
- [['#b6f0d3','#2f9e6d'],'<rect x="17" y="16" width="18" height="25" rx="4"/><path d="M19 11h14v5H19Z"/><path d="M22 28h8M26 24v8"/>','Stok obat apotek','Nama obat, stok, tanggal kedaluwarsa, harga.'],
- [['#b3bdff','#5463d8'],'<rect x="10" y="15" width="32" height="22" rx="4"/><circle cx="19" cy="26" r="4"/><path d="M27 23h9M27 29h6"/>','SatuSehat / BPJS','Data peserta dan layanan kesehatan nasional.'],
- [['#ffb3a1','#e2604e'],'<path d="M14 15h24v8a3 3 0 0 0 0 6v8H14v-8a3 3 0 0 0 0-6Z"/><path d="M22 22h8M22 30h8"/>','Antrean online','Nomor antrean, poli tujuan, dan jam datang.']];
-$('health').innerHTML=HEALTH.map(([g,p,t,d])=>`<div class="tile">${ic(g,p)}<b>${t}</b>${d}</div>`).join('');
+$('crud').innerHTML=[
+ [MINT,'<path d="M26 15v22M15 26h22"/>','Create · Tambah','Mendaftarkan pasien baru.'],
+ [TEAL,'<circle cx="23" cy="23" r="9"/><path d="M30 30l8 8"/>','Read · Baca/cari','Mencari riwayat periksa pasien.'],
+ [AMBER,'<path d="M15 37l3-9 14-14 6 6-14 14Z"/><path d="M28 18l6 6"/>','Update · Ubah','Memperbarui stok setelah obat terjual.'],
+ [CORAL,'<path d="M15 18h22M21 18v-3h10v3M18 18l2 19h12l2-19"/>','Delete · Hapus','Menghapus obat yang sudah ditarik dari peredaran.']
+].map(([g,p,t,d])=>`<div class="tile">${ic(g,p)}<b>${t}</b>${d}</div>`).join('');
+$('tline').innerHTML=[
+ [TEAL,'<rect x="14" y="12" width="24" height="28" rx="3"/><circle cx="26" cy="22" r="4"/><path d="M19 33c2-4 12-4 14 0"/>','Pendaftaran','NIK, nama, alamat, nomor BPJS. Pasien lama cukup dicari, tidak perlu ditulis ulang.'],
+ [INDIGO,'<rect x="15" y="11" width="22" height="30" rx="3"/><path d="M21 11v-2h10v2"/><path d="M19 28h4l2-5 3 9 2-4h4"/>','Pemeriksaan','Keluhan, tekanan darah, suhu, dan diagnosis masuk ke rekam medis elektronik.'],
+ [AMBER,'<path d="M16 12h14l7 7v21H16Z"/><path d="M30 12v7h7M21 27h11M21 33h7"/>','Resep','Dokter memilih obat. Resep langsung terkirim ke bagian farmasi.'],
+ [MINT,'<rect x="17" y="16" width="18" height="25" rx="4"/><path d="M19 11h14v5H19Z"/><path d="M22 28h8M26 24v8"/>','Apotek/farmasi','Obat disiapkan dan stok di basis data berkurang otomatis.'],
+ [CORAL,'<path d="M14 38V24M22 38V16M30 38V28M38 38V20"/>','Laporan','Puskesmas mengirim laporan penyakit dan pemakaian obat ke dinas kesehatan.']
+].map(([g,p,t,d])=>`<div class="tl-it">${ic(g,p)}<div><b>${t}</b>${d}</div></div>`).join('');
 
 /* ===== Cek pemahaman ===== */
 const QS=[
  {q:'Manakah yang termasuk <b>informasi</b>?',o:['37,8 °C','Pasien mengalami demam ringan','12-03-2027','Paracetamol, 25 strip'],a:1,
   e:'"Pasien mengalami demam ringan" adalah hasil olahan dari data suhu 37,8 °C, sehingga sudah bermakna. Pilihan lainnya masih data mentah.',t:[3,22,1,2]},
+ {q:'Urutan pengolahan data yang benar adalah…',o:['Output → proses → input','Proses → input → output','Input → proses → output','Input → output → proses'],a:2,
+  e:'Data dimasukkan dulu (input), lalu diolah (proses), baru menghasilkan informasi (output) yang dipakai untuk mengambil keputusan.',t:[1,3,23,1]},
+ {q:'Satu baris lengkap tentang satu obat, misalnya <code>A01 · Amoxicillin · 8</code>, disebut…',o:['Karakter','Field','Record','Basis data'],a:2,
+  e:'Kumpulan field tentang satu hal disebut <b>record</b> (baris). Field adalah satu kolomnya, misalnya nama_obat.',t:[1,6,19,2]},
  {q:'Data pasien yang sama tercatat dua kali dengan nomor berbeda. Masalah ini disebut…',o:['Data hilang','Data ganda (redundansi)','Data terenkripsi','Data terbuka'],a:1,
   e:'Data yang tercatat lebih dari sekali disebut data ganda atau redundansi. Basis data mencegahnya dengan nomor unik untuk tiap pasien.',t:[2,24,1,1]},
- {q:'Program pengelola basis data sederhana yang bisa kamu pakai langsung di HP adalah…',o:['Aplikasi kamera','Spreadsheet (Google Sheets)','Aplikasi musik','Kalkulator'],a:1,
-  e:'Spreadsheet seperti Google Sheets bisa menyimpan data dalam tabel, mengurutkan, menyaring, dan menghitungnya. Kita akan sering memakainya di bab ini.',t:[0,27,0,1]}];
+ {q:'Apoteker memperbarui jumlah stok setelah obat terjual. Dalam CRUD, ini termasuk…',o:['Create','Read','Update','Delete'],a:2,
+  e:'Mengubah data yang sudah ada disebut <b>Update</b>. Create = menambah data baru, Read = membaca/mencari, Delete = menghapus.',t:[4,2,20,2]}];
 let qi=0,qScore=0;
 function showQ(){const Q=QS[qi];$('qNo').textContent=`Soal ${qi+1} dari ${QS.length}`;$('qText').innerHTML=Q.q;
  $('qOpts').innerHTML=Q.o.map((t,i)=>`<button class="opt" data-i="${i}"><span class="k">${'ABCD'[i]}</span>${t}</button>`).join('');
@@ -588,7 +772,7 @@ function showQ(){const Q=QS[qi];$('qNo').textContent=`Soal ${qi+1} dari ${QS.len
 $('qOpts').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const Q=QS[qi],i=+b.dataset.i,ok=i===Q.a;if(ok)qScore++;
  $$('#qOpts .opt').forEach((o,j)=>{o.disabled=true;if(j===Q.a)o.classList.add('ok');else if(j===i)o.classList.add('no');});
  $('qFb').className='fb on '+(ok?'ok':'no');$('qFb').innerHTML=(ok?'<b>Tepat!</b> ':'<b>Belum tepat.</b> ')+Q.e;
- react(b.closest('.scr'),ok,ok?['Mantap!','Keren, kamu paham!','Benar sekali!'][qi]:'Tidak apa-apa, baca pembahasannya ya.');
+ react(b.closest('.scr'),ok,ok?['Mantap!','Keren, kamu paham!','Benar sekali!','Hebat!','Sempurna!'][qi]:'Tidak apa-apa, baca pembahasannya ya.');
  if(qi<QS.length-1)$('qNext').hidden=false;else{$('qNo').textContent=`Selesai · ${qScore} dari ${QS.length} benar`;}});
 $('qNext').addEventListener('click',()=>{qi++;showQ();});showQ();
 
@@ -601,14 +785,17 @@ $('sortCheck').addEventListener('click',()=>{let n=0,ans=0;$$('#sortList .sort')
  const fb=$('sortFb');if(ans<12){fb.className='fb on no';fb.textContent=`Masih ada ${12-ans} pernyataan yang belum dipilih.`;return;}
  fb.className='fb on '+(n>=9?'ok':'no');fb.innerHTML=`<b>${n} dari 12 benar.</b> ${n===12?'Sempurna!':n>=9?'Bagus! Perhatikan yang ditandai merah.':'Baca lagi materi data dan informasi, lalu coba perbaiki.'}`;});
 
-/* ===== Tugas ===== */
-$('taskRows').innerHTML=[1,2,3].map(i=>`<div class="card" style="padding:12px"><b style="font-size:13px;color:var(--sea)">Contoh ${i}</b><label class="lb" for="tp${i}">Tempat</label><input type="text" id="tp${i}" placeholder="${['Perpustakaan sekolah','Apotek','Puskesmas'][i-1]}"><label class="lb" for="td${i}">Data yang disimpan</label><input type="text" id="td${i}" placeholder="${['Judul buku, nama peminjam, tanggal','Nama obat, stok, harga','Nama pasien, keluhan, tanggal periksa'][i-1]}"></div>`).join('');
-$('taskSend').addEventListener('click',()=>toast('Terkirim ke menu Tugas (contoh)'));
-$('taskPhoto').addEventListener('click',()=>toast('Kamera HP akan terbuka (contoh)'));
+/* ===== Tugas, refleksi, tiket keluar ===== */
+$('taskPhoto').addEventListener('click',()=>toast('Kamera HP terbuka, foto dikirim ke menu Tugas (contoh)'));
 $('feel').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;$$('#feel .chip').forEach(c=>c.classList.toggle('sel',c===b));});
+const EXIT=[['Rani demam dan perlu diperiksa',1],['38,5',0],['Rani',0]];
+$('exit').innerHTML=EXIT.map(([t],i)=>`<button class="opt" data-i="${i}"><span class="k">${'ABC'[i]}</span>${t}</button>`).join('');
+$('exit').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||b.disabled)return;const i=+b.dataset.i,ok=EXIT[i][1]===1;
+ $$('#exit .opt').forEach((o,j)=>{o.disabled=true;if(EXIT[j][1])o.classList.add('ok');else if(j===i)o.classList.add('no');});
+ $('exitFb').className='fb on '+(ok?'ok':'no');$('exitFb').innerHTML=ok?'<b>Tepat!</b> Data suhu sudah diolah menjadi informasi yang bisa ditindaklanjuti.':'<b>Belum tepat.</b> "38,5" dan "Rani" masih data. Informasinya: Rani demam dan perlu diperiksa.';});
 
 /* ===== Navigasi ===== */
-const TAHAP=[['Awal',10],['Memahami',25],['Cek',6],['Mengaplikasi',29],['Refleksi',10],['Penutup',10]];
+const TAHAP=[['Awal',10],['Memahami',25],['Cek',5],['Mengaplikasi',30],['Refleksi',10],['Penutup',10]];
 $('steps').innerHTML=TAHAP.map(([t,m])=>`<div class="st" style="--w:${m}"><i><b></b></i><span>${t}</span></div>`).join('');
 const scr=$$('.scr');let cur=0;
 function go(n){cur=Math.max(0,Math.min(scr.length-1,n));scr.forEach((s,i)=>s.classList.toggle('on',i===cur));

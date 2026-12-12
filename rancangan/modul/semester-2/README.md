@@ -68,8 +68,11 @@ Agar RPP per pertemuan tetap ringkas, kegiatan rutin ini tidak ditulis ulang di 
 
 ## Struktur MPI per pertemuan (saran)
 
-1. **Pembuka:** pertanyaan pemantik atau cerita kasus.
-2. **Materi:** 3–6 layar pendek, sesuai poin "Materi (acuan MPI)".
-3. **Cek pemahaman:** 3–5 soal interaktif (pilihan ganda, seret-lepas, atau isian singkat).
-4. **Aktivitas:** latihan atau praktik sesuai kegiatan "Mengaplikasi".
-5. **Refleksi:** isian singkat. Siswa yang selesai dapat tanda MPI selesai di web pusat.
+Prinsip: **materi dan pembahasan banyak, isian sedikit**. Siswa cukup mengetuk/memilih; tulisan panjang dikerjakan di buku lalu difoto (1 foto per pasangan/kelompok). Contoh: `rancangan/mpi/contoh-kka-p1.html`.
+
+1. **Awal:** pembuka, pemantik (pilih dugaan), tujuan.
+2. **Memahami:** ±9 layar materi. Tiap layar: ilustrasi, penjelasan, **contoh** nyata (kesehatan/farmasi/sekolah), dan kotak **"Tahukah kamu/Ingat"**. Boleh disisipi satu tantangan interaktif.
+3. **Cek pemahaman:** 5 soal pilihan ganda, langsung ada pembahasan.
+4. **Mengaplikasi:** latihan ketuk/pilah di MPI + tugas di buku (difoto ke Tugas).
+5. **Refleksi:** diskusi lisan + pilih tingkat paham (tanpa mengetik).
+6. **Penutup:** ringkasan, tiket keluar (ketuk jawaban), MPI selesai → box.
