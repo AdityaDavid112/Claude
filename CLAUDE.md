@@ -1,0 +1,63 @@
+# Catatan Proyek: Web Pusat Pengajaran (SMKS Sentosa)
+
+Pemilik repo ini seorang guru di SMKS Sentosa. Komunikasi selalu dalam **Bahasa Indonesia**, dengan bahasa sederhana dan langkah yang bisa diikuti dari HP.
+
+## Kelas dan mapel (semester mendatang)
+
+| Kelas | Mapel |
+|---|---|
+| X KEP, X FAR | KKA (Koding dan Kecerdasan Artifisial), Fase E |
+| X PPLG | PPLG |
+| XI FAR, XI KEP | Informatika / Teknologi Informatika (TI) |
+| XII FAR, XII KEP | Informatika / Teknologi Informatika (TI) |
+
+Total sekitar 250 siswa (±36 per kelas). KEP = Keperawatan, FAR = Farmasi, PPLG = Pengembangan Perangkat Lunak dan Gim.
+
+## Tujuan: satu web pusat pengajaran
+
+Satu web untuk **guru dan siswa** (tampilan menyesuaikan setelah login).
+
+- **Guru:** dashboard, kelas & siswa, absensi, jurnal mengajar, MPI (Media Pembelajaran Interaktif), penilaian (formatif/sumatif, bobot, KKTP), ujian, remedial & pengayaan, project, rekap & ekspor (Excel/PDF, format e-Rapor).
+- **Siswa:** beranda, MPI, tugas & project, ujian, nilai saya, kehadiran saya. Siswa hanya melihat data kelasnya sendiri.
+- Alur terhubung: ujian → nilai otomatis → siswa < KKTP masuk remedial → nilai remedial masuk rekap.
+- **Harus gratis.** Utamakan tampilan HP (absensi diisi dari HP di kelas).
+- Data siswa adalah data pribadi (UU PDP): wajib login, jangan terbuka publik, ada backup.
+
+**Status:** masih tahap gambaran umum. Teknologi belum diputuskan:
+1. Lanjutkan pola yang sudah ada: GitHub Pages + Google Apps Script + Google Sheets (sudah dikuasai guru).
+2. Supabase (free) + Vercel/Netlify: lebih kuat untuk login dan relasi data.
+
+Prinsip: **integrasikan aplikasi yang sudah ada**, jangan bangun ulang dari nol. File besar MPI (video/PPT) disimpan lewat tautan YouTube/Drive.
+
+## Aplikasi yang sudah ada
+
+Semua memakai GitHub Pages + Apps Script + Google Sheets, dengan Mode Guru berkunci. Kunci guru ada di Apps Script (`Kunci.gs`), **jangan pernah** dimasukkan ke repo.
+
+| Repo | Isi |
+|---|---|
+| `SMKS-Sentosa/MPI-KKA` | MPI Berpikir Komputasional KKA kelas X, 9 level, PBL, KKTP ≥ 61, PWA offline |
+| `SMKS-Sentosa/MPI-MATEMATIKA`, `SISTEM-PERTIDAKSAMAAAN-LINIER-DUA-VARIABEL` | MPI Matematika / SPtLDV kelas X Fase E |
+| `SMKS-Sentosa/MPI-BAHASA-INDONESIA` | MPI Bahasa Indonesia |
+| `SMKS-Sentosa/PROJECT-PPLG` | Ujian Sumatif HTML X PPLG: 32 indikator dinilai otomatis, nilai disembunyikan dari siswa (`tampilkanNilai: false`), Mode Guru `guru.html`, KKM 75 |
+| `AdityaDavid112/REMEDIAL` | Remedial PSAS online: deteksi pindah tab (jumlah peringatan), rekap per kelas di Sheet "Rekap Remedial PSAS" (kolom: No, Nama, Waktu pengerjaan, Nilai asli, Status, Jumlah peringatan) |
+| `AdityaDavid112/Ulangan-Harian-*` | Ulangan harian online |
+| `SMKS-Sentosa/PRESENTASI-SMKS-SENTOSA`, folder `presentasi/` di repo ini | Presentasi sekolah (litnum, TKA, bahan ajar) |
+
+Database MPI bersama (Apps Script) sudah mengenali MPI: Matematika, Bahasa Indonesia, KKA, PPLG, dan Ujian HTML.
+
+## Penilaian (yang sudah dipakai)
+
+- Struktur: 6 elemen, 18 TP per mapel. Nilai akhir TP = **Tes Tertulis 40% + Praktik/Produk 60%**, lalu ada kolom remedial.
+- Rekap per semester: nilai rapor, jumlah TP tercapai, draf deskripsi rapor otomatis ("Menunjukkan penguasaan yang baik dalam … Perlu bantuan dalam …").
+- Remedial: guru mengubah nilai remedial sendiri, sistem cukup mencatat nilai asli.
+- Ada 36 modul ajar. Literasi sudah ada di semua modul, numerasi belum merata (rencana: tanda [L]/[N]).
+
+## Artifact terkait (claude.ai)
+
+Nilai Rapor per kelas (KKA X FAR/KEP, TI XI FAR/KEP, TI XII FAR/KEP), Rekap Nilai Sumatif Akhir XI/XII, Rekap Ujian HTML X PPLG, Kunci Jawaban Sumatif (KKA X, TI XI, TI XII), KKTP KKA X, Gambaran web remedial.
+
+## Kebiasaan kerja
+
+- Setelah mengubah Apps Script, guru harus: Simpan → jalankan fungsi bila perlu → **Terapkan → Kelola deployment → Edit → Versi baru → Terapkan**.
+- Uji perubahan dengan tiruan server sebelum meminta guru memasang.
+- Jangan tampilkan nilai atau kunci jawaban ke siswa kecuali diminta.
