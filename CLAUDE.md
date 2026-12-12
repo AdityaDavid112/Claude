@@ -106,7 +106,7 @@ Nilai Rapor per kelas (KKA X FAR/KEP, TI XI FAR/KEP, TI XII FAR/KEP), Rekap Nila
   - Hadiah = **misteri box**: 3 kategori (Kostum, Pet, Aksesoris) × 3 tingkat (Perunggu, Perak, Emas). Box Emas Kostum → kostum acak dari daftar kostum Emas, dst. **Tanpa persentase**: tingkat box = tingkat item. Siswa membuka box sendiri.
   - Kategori box dipilih guru saat memberi hadiah. Patokan tingkat box (nilai → Emas/Perak/Perunggu) dibahas nanti.
   - Box hanya memberi item yang **belum dimiliki**. Avatar dan pet **bergerak** (animasi ringan).
-  - Tema per tingkat (disetujui dicoba): X = **Pulau Pemula**, XI = **Kota Keahlian**, XII = **Stasiun Angkasa**. Beranda siswa = peta bergambar; bangunan = menu (avatar berjalan ke sana, pet mengikuti), langit ikut jam, jalan setapak = pertemuan, peti = misteri box. Hindari tampilan template AI. Halaman guru: rapi dan sederhana.
+  - Tema per tingkat (disetujui dicoba): X = **Pulau Pemula**, XI = **Kota Keahlian**, XII = **Stasiun Angkasa**. Beranda siswa = **tampilan aplikasi rapi** (bukan peta game): panel atas bertema berisi avatar besar + pet + misteri box, langit ikut jam; lalu kemajuan pertemuan, "Hari ini", menu Belajar, pesan guru, navigasi bawah. Hindari tampilan template AI. Halaman guru: rapi dan sederhana.
   - Contoh beranda X: `rancangan/tema/beranda-x.html` (artifact claude.ai "Beranda siswa kelas X", slug 12ecc022-7952-40f4-81e1-9c4df3c55aa6).
 - [ ] Tahap berikutnya: penilaian & rekap, Nilai Saya
 - [ ] Tahap 3: ujian, remedial otomatis, MPI
