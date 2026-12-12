@@ -64,7 +64,7 @@ export function buildAvatar(o) {
 
   // ---------- Kepala ----------
   const head = new THREE.Group();
-  head.add(mesh(new THREE.SphereGeometry(HR, 64, 48), skin, [0, 0, 0], HS));
+  head.add(mesh(new THREE.SphereGeometry(HR, 128, 96), skin, [0, 0, 0], HS));
   const white = mat('#ffffff', { roughness: 0.2, clearcoat: 1 });
   const iris = mat(o.eye, { roughness: 0.15, clearcoat: 1 });
   const pupil = mat('#0b0705', { roughness: 0.1, clearcoat: 1 });
@@ -77,12 +77,18 @@ export function buildAvatar(o) {
     eye.add(mesh(new THREE.SphereGeometry(0.03, 16, 12), shine, [0.035, 0.045, 0.04], [1, 1, 0.3]));
     eye.add(mesh(new THREE.SphereGeometry(0.014, 12, 8), shine, [-0.035, -0.045, 0.035], [1, 1, 0.3]));
     stick(head, eye, faceDir(0.215 * s, -0.03), 0.0);
-    const brow = mesh(new THREE.CapsuleGeometry(0.022, 0.12, 6, 12), hairM, [0, 0, 0], [1, 1, 0.6], [0, 0, Math.PI / 2 + 0.12 * s]);
+    const pria = o.hair === 'pendek';
+    const brow = pria
+      ? mesh(new THREE.CapsuleGeometry(0.034, 0.13, 6, 12), hairM, [0, 0, 0], [1, 1, 0.6], [0, 0, Math.PI / 2 + 0.14 * s])
+      : mesh(new THREE.TorusGeometry(0.09, 0.016, 8, 20, Math.PI * 0.55), hairM, [0, -0.06, 0], [1, 1, 0.6], [0, 0, Math.PI * 0.22 + (s > 0 ? -0.08 : 0.08)]);
+    if (!pria) { // bulu mata di sudut luar
+      for (const k of [0, 1]) eye.add(mesh(new THREE.CapsuleGeometry(0.012, 0.05, 4, 8), hairM, [(0.1 + k * 0.025) * s, 0.09 - k * 0.04, 0.02], [1, 1, 0.6], [0, 0, -(0.9 + k * 0.5) * s]));
+    }
     stick(head, brow, faceDir(0.22 * s, 0.17), 0.012);
     const ear = mesh(new THREE.SphereGeometry(0.12, 24, 16), skin, [0, 0, 0], [0.55, 1, 0.75]);
     stick(head, ear, V(s, -0.05, -0.05), -0.02);
     const blush = new THREE.Mesh(new THREE.CircleGeometry(0.085, 32),
-      new THREE.MeshBasicMaterial({ color: '#ff8f80', transparent: true, opacity: 0.35, depthWrite: false }));
+      new THREE.MeshBasicMaterial({ color: '#ff8f80', transparent: true, opacity: pria ? 0.15 : 0.4, depthWrite: false }));
     stick(head, blush, faceDir(0.35 * s, -0.15), 0.004);
   }
   stick(head, mesh(new THREE.SphereGeometry(0.045, 24, 16), mat('#efae8a'), [0, 0, 0], [1.15, 0.9, 0.7]), faceDir(0, -0.09), 0.0);
@@ -91,13 +97,16 @@ export function buildAvatar(o) {
 
   // ---------- Rambut ----------
   if (o.hair === 'pendek' || o.hair === 'panjang') {
-    head.add(mesh(new THREE.SphereGeometry(HR + 0.045, 48, 32), hairM, [0, 0.075, -0.075], HS));
+    head.add(mesh(new THREE.SphereGeometry(HR + 0.045, 128, 96), hairM, o.hair === 'pendek' ? [0, 0.09, -0.09] : [0, 0.075, -0.075], HS));
     const tuft = (dir, w, len, spin, lift = 0.015) =>
       stick(head, mesh(new THREE.SphereGeometry(1, 20, 14), hairM, [0, -len * 0.35, 0], [w, len, 0.07]), dir, lift, spin);
     if (o.hair === 'pendek') {
-      [[-0.42, 0.62, -0.55], [-0.2, 0.68, -0.45], [0.02, 0.7, -0.35], [0.24, 0.66, -0.25], [0.44, 0.6, -0.15]]
-        .forEach(([x, y, sp]) => tuft(V(x, y, 0.75), 0.11, 0.2, sp));
-      for (const s of [-1, 1]) [[0.95, 0.25, 0.25], [0.9, 0.45, -0.2], [0.75, 0.6, 0.35]].forEach(([x, y, z]) => tuft(V(x * s, y, z), 0.1, 0.17, 0.25 * s));
+      // jambul berdiri ke atas-depan
+      [[-0.46, 0.5, 0.35, 0.2], [-0.24, 0.58, 0.2, 0.23], [-0.02, 0.6, 0.05, 0.25], [0.2, 0.58, -0.1, 0.24], [0.42, 0.5, -0.25, 0.21]]
+        .forEach(([x, y, tw, h]) => {
+          const g = stick(head, mesh(new THREE.ConeGeometry(0.13, h, 24), hairM, [0, h * 0.42, -0.02], [1, 1, 0.75]), V(x, y, 0.75), -0.02, tw);
+          g.rotateX(0.35); g.rotateZ(-0.35);
+        });
       // jambul di ubun-ubun
       for (const [x, z, r] of [[-0.05, -0.1, 0.5], [0.08, -0.2, -0.4], [0.0, 0.05, 0.1]]) {
         const g = stick(head, mesh(new THREE.ConeGeometry(0.07, 0.2, 16), hairM, [0, 0, 0.07], [1, 1, 1], [Math.PI / 2, 0, 0]), V(x, 1, z), -0.02);
@@ -130,12 +139,12 @@ export function buildAvatar(o) {
   } else sleeveM = shirtM = mat(t.base, { roughness: 0.7, clearcoat: 0.05 });
   const torso = new THREE.LatheGeometry([[0.0, 0.43], [0.13, 0.42], [0.26, 0.37], [0.31, 0.27], [0.32, 0.0], [0.33, -0.3], [0.335, -0.38], [0.31, -0.405], [0.0, -0.405]]
     .map(([x, y]) => new THREE.Vector2(x, y)).reverse(), 48);
-  root.add(mesh(torso, shirtM, [0, 1.4, 0], [1.12, 1, 0.8]));
+  root.add(mesh(torso, shirtM, [0, 1.4, 0], o.hair === 'pendek' ? [1.2, 1, 0.82] : [1.08, 1, 0.8]));
 
   const longSleeve = t.type === 'lengan-panjang';
   for (const s of [-1, 1]) {
     const arm = new THREE.Group();
-    arm.position.set(0.37 * s, 1.68, 0);
+    arm.position.set((o.hair === 'pendek' ? 0.4 : 0.36) * s, 1.68, 0);
     arm.rotation.z = 0.16 * s;
     arm.add(mesh(new THREE.SphereGeometry(0.13, 24, 16), shirtM, [0, -0.02, 0]));
     if (longSleeve) {
