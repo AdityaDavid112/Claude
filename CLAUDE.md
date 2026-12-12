@@ -109,3 +109,12 @@ Materi ajar:
   - Semua di HP (tanpa komputer): Python di Pydroid 3/editor daring (templat isian), Google Sheets, Teachable Machine. Data fiktif konteks kesehatan/farmasi.
   - Dibuat ulang dengan `materi/kka-x/alat/susun_modul.py` (isi di `isi_modul_ap/ad/ppka.py`; cetakan gaya = modul X PPLG, lihat docstring).
   - [ ] Guru mengecek isi (terutama teks CP resmi dan fakta kesehatan), lalu mengisi tautan MPI
+- [ ] **Revisi modul + MPI per pertemuan KKA X smt 2** (keputusan SELESAI dibahas, tunggu perintah "buat"):
+  - 16 pertemuan × 2 JP + PSAT: TP10=2, TP11=2, TP12=2, TP13=1, TP14=2, TP15=2, TP16=2, TP17=1, TP18=2. Modul ajar diubah mengikuti ini.
+  - Semua penyampaian materi lewat MPI, **1 MPI per pertemuan**: interaktif, banyak animasi, grafik/diagram yang bisa disentuh (HP).
+  - Tiap pertemuan ada **tugas individu dan tugas kelompok**.
+  - Siswa **pilih jurusan (KEP/FAR) di awal**, tersimpan di HP; kasus, data, dan tugas berbeda per jurusan (modul memuat dua versi kasus).
+  - Identitas: ketik nama (otomatis KAPITAL) + pilih kelas (X KEP/X FAR).
+  - Jawaban dikirim ke **Database MPI bersama (Apps Script)**; setelah kirim kuis/ulangan siswa melihat **skor + benar/salah per soal, tanpa kunci**.
+  - Bentuk: **web baru terpisah** di repo publik baru yang dibuat guru (nama menunggu guru), GitHub Pages.
+  - Perlu dari guru: nama repo baru + URL/format Apps Script Database MPI bersama.
