@@ -4,7 +4,7 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { buildAvatar } from './avatar.js';
-const W=1500,H=1000;
+const W=1200,H=1000;
 const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
 r.setSize(W,H); r.toneMapping=THREE.ACESFilmicToneMapping; r.toneMappingExposure=1.05;
 r.shadowMap.enabled=true; r.shadowMap.type=THREE.PCFSoftShadowMap; document.body.appendChild(r.domElement);
@@ -20,10 +20,9 @@ const P=new URLSearchParams(location.search);
 const chars=[
  {skin:'#f6c7a5',hair:'pendek',hairColor:'#4a2e22',eye:'#2b1a12',top:{type:'kaos',base:'#fff3df',stripe:'#f2a33a'},bottom:{type:'jins',color:'#3e5778'},shoe:'#b36b3e'},
  {skin:'#f3c2a0',hair:'panjang',hairColor:'#3b2219',eye:'#2b1a12',top:{type:'kaos',base:'#fff5f7',stripe:'#f28fa8'},bottom:{type:'rok',color:'#4d6a92'},shoe:'#e07a8f'},
- {skin:'#f3c2a0',hair:'hijab',hairColor:'#3b2219',hijabColor:'#b9a3d9',eye:'#2b1a12',top:{type:'lengan-panjang',base:'#9fd8c8'},bottom:{type:'rok-panjang',color:'#3f4f6e'},shoe:'#7a5a48'},
 ];
 const only=P.get('only');
-chars.forEach((c,i)=>{ if(only!==null && +only!==i) return; const a=buildAvatar(c); a.position.x=only!==null?0:(i-1)*2.1; a.rotation.y=(i-1)*-0.18; s.add(a); });
+chars.forEach((c,i)=>{ if(only!==null && +only!==i) return; const a=buildAvatar(c); a.position.x=only!==null?0:(i-0.5)*2.1; a.rotation.y=(i-0.5)*-0.3; s.add(a); });
 const cam=new THREE.PerspectiveCamera(only!==null?22:28,W/H,0.1,100);
 const yaw=+(P.get('yaw')||0);
 cam.position.set(Math.sin(yaw)*11,1.9,Math.cos(yaw)*11); cam.lookAt(0,1.45,0);

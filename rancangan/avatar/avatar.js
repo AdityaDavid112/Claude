@@ -80,7 +80,7 @@ export function buildAvatar(o) {
     const brow = mesh(new THREE.CapsuleGeometry(0.022, 0.12, 6, 12), hairM, [0, 0, 0], [1, 1, 0.6], [0, 0, Math.PI / 2 + 0.12 * s]);
     stick(head, brow, faceDir(0.22 * s, 0.17), 0.012);
     const ear = mesh(new THREE.SphereGeometry(0.12, 24, 16), skin, [0, 0, 0], [0.55, 1, 0.75]);
-    if (o.hair !== 'hijab') stick(head, ear, V(s, -0.05, -0.05), -0.02);
+    stick(head, ear, V(s, -0.05, -0.05), -0.02);
     const blush = new THREE.Mesh(new THREE.CircleGeometry(0.085, 32),
       new THREE.MeshBasicMaterial({ color: '#ff8f80', transparent: true, opacity: 0.35, depthWrite: false }));
     stick(head, blush, faceDir(0.35 * s, -0.15), 0.004);
@@ -89,7 +89,7 @@ export function buildAvatar(o) {
   const mouth = mesh(new THREE.TorusGeometry(0.075, 0.014, 10, 32, Math.PI * 0.7), mat('#8a3b2c'), [0, 0, 0], [1, 1, 0.6], [0, 0, Math.PI * 1.15]);
   stick(head, mouth, faceDir(0, -0.17), 0.0);
 
-  // ---------- Rambut / hijab ----------
+  // ---------- Rambut ----------
   if (o.hair === 'pendek' || o.hair === 'panjang') {
     head.add(mesh(new THREE.SphereGeometry(HR + 0.045, 48, 32), hairM, [0, 0.075, -0.075], HS));
     const tuft = (dir, w, len, spin, lift = 0.015) =>
@@ -114,21 +114,6 @@ export function buildAvatar(o) {
       // jepit rambut (contoh item)
       stick(head, mesh(new THREE.TorusGeometry(0.06, 0.025, 10, 24), mat('#ff6f91', { clearcoat: 1 }), [0, 0, 0], [1, 1, 0.6]), V(0.62, 0.62, 0.55), 0.06);
     }
-  } else if (o.hair === 'hijab') {
-    const hm = mat(o.hijabColor, { roughness: 0.75, clearcoat: 0.05, side: THREE.DoubleSide, sheen: 0.6, sheenColor: new THREE.Color('#ffffff') });
-    // kain penutup kepala: bola lebih besar yang digeser ke belakang; wajah muncul lewat lubang
-    // bundar di depan. Tepi lubang (perpotongan dua bola) ditutup gulungan kain.
-    const R = 0.675, c = V(0, -0.01, -0.075);
-    const k = (c.lengthSq() + HR * HR - R * R) / (2 * c.length());   // jarak bidang potong dari pusat kepala
-    const n = c.clone().normalize().negate();
-    const ring = Math.sqrt(HR * HR - k * k);
-    const hj = new THREE.Group(); hj.scale.set(...HS); head.add(hj);
-    hj.add(mesh(new THREE.SphereGeometry(R, 64, 48), hm, c.toArray()));
-    const rimM = mesh(new THREE.TorusGeometry(ring + 0.01, 0.05, 16, 72), hm, n.clone().multiplyScalar(-k).toArray());
-    rimM.rotation.x = Math.asin(-n.y); hj.add(rimM);
-    const drape = new THREE.LatheGeometry(
-      [V(0.3, 0.15, 0), V(0.5, 0.0, 0), V(0.66, -0.2, 0), V(0.74, -0.48, 0), V(0.72, -0.55, 0)].map(v => new THREE.Vector2(v.x, v.y)), 64);
-    head.add(mesh(drape, hm, [0, -0.62, 0], [1, 1, 0.82]));
   }
 
   head.position.set(0, 2.3, 0);
@@ -152,7 +137,7 @@ export function buildAvatar(o) {
     const arm = new THREE.Group();
     arm.position.set(0.37 * s, 1.68, 0);
     arm.rotation.z = 0.16 * s;
-    if (o.hair !== 'hijab') arm.add(mesh(new THREE.SphereGeometry(0.13, 24, 16), shirtM, [0, -0.02, 0]));
+    arm.add(mesh(new THREE.SphereGeometry(0.13, 24, 16), shirtM, [0, -0.02, 0]));
     if (longSleeve) {
       arm.add(mesh(new THREE.CapsuleGeometry(0.1, 0.42, 8, 20), shirtM, [0, -0.3, 0]));
     } else {
@@ -182,9 +167,6 @@ export function buildAvatar(o) {
       root.add(mesh(new THREE.CylinderGeometry(0.1, 0.09, 0.62, 20), skin, [legX * s, 0.52, 0]));
       root.add(mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.12, 20), mat('#ffffff', { roughness: 0.9 }), [legX * s, 0.24, 0]));
     }
-  } else if (b.type === 'rok-panjang') {
-    const skirt = new THREE.LatheGeometry([[0.3, 0.12], [0.34, 0.0], [0.42, -0.5], [0.48, -0.82], [0.47, -0.86]].map(([x, y]) => new THREE.Vector2(x, y)), 48);
-    root.add(mesh(skirt, mat(b.color, { roughness: 0.85, side: THREE.DoubleSide }), [0, 1.02, 0], [1, 1, 0.82]));
   }
   for (const s of [-1, 1]) {
     root.add(mesh(new THREE.SphereGeometry(0.15, 24, 16), shoeM, [legX * s, 0.12, 0.06], [0.95, 0.65, 1.45]));

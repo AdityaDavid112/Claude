@@ -101,7 +101,7 @@ Nilai Rapor per kelas (KKA X FAR/KEP, TI XI FAR/KEP, TI XII FAR/KEP), Rekap Nila
 - [ ] Tahap 2: **rencana sistem & tampilan** (guru punya ide — dengarkan dulu, jangan langsung mengusulkan/membuat)
   - Ide 1 — **Avatar 3D siswa** (disetujui): siswa membuat avatar sendiri, tampil di beranda siswa; dapat item (tampilan, latar/bingkai, lencana, gelar) dari kehadiran, tugas tepat waktu, nilai ≥ KKTP, remedial tuntas, nilai naik, MPI, project; guru bisa memberi item manual.
   - Aturan: **tanpa item buruk** (nilai kurang = belum dapat item), tanpa papan peringkat nilai, tingkat item Biasa/Langka/Epik/Legenda, tema jurusan (KEP/FAR, PPLG), item musiman. Avatar boleh dilihat teman sekelas.
-  - Gaya: 3D figur mainan (referensi guru: anak laki-laki kaos garis). Purwarupa three.js di `rancangan/avatar/` (pria, perempuan rambut panjang, perempuan berhijab); jalankan lewat server lokal, mis. `python3 -m http.server`, lalu buka `index.html` (perlu `npm i three@0.170.0` di folder itu). Gambar: `rancangan/avatar/contoh.png`.
+  - Gaya: 3D figur mainan (referensi guru: anak laki-laki kaos garis). Purwarupa three.js di `rancangan/avatar/` (pria dan perempuan; tanpa hijab sesuai permintaan guru); jalankan lewat server lokal, mis. `python3 -m http.server`, lalu buka `index.html` (perlu `npm i three@0.170.0` di folder itu). Gambar: `rancangan/avatar/contoh.png`.
 - [ ] Tahap berikutnya: penilaian & rekap, Nilai Saya
 - [ ] Tahap 3: ujian, remedial otomatis, MPI
 - [ ] Tahap 4: project, jurnal mengajar, deskripsi rapor
