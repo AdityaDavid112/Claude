@@ -62,7 +62,7 @@
 
 **Digital:** web pusat (MPI, pengumpulan kode berupa teks atau tangkapan layar), Pydroid 3 / Programiz.
 
-**Kemitraan:** alumni atau praktisi pengembang perangkat lunak sebagai narasumber daring (pertemuan 15, opsional).
+**Kemitraan (opsional):** bila ada alumni yang bekerja di bidang perangkat lunak, bisa diundang berbagi pengalaman.
 
 > **Tips mengetik kode di HP:**
 > - Aktifkan baris simbol di keyboard Pydroid 3.
@@ -92,7 +92,7 @@
 
 **Memahami (20')** — Siswa mengamati benda di kelas (HP, kursi), lalu menuliskan atribut dan perilakunya.
 
-**Mengaplikasi (40')** — Siswa memasang Pydroid 3 (atau membuka Programiz) dan menjalankan `print("Halo Dunia")`. Setelah itu mereka membuat tabel atribut dan method untuk 3 objek: Pemain, Produk, Siswa.
+**Mengaplikasi (40')** — Siswa membuka Pydroid 3 atau Programiz, lalu menjalankan `print("Halo Dunia")`. Setelah itu mereka membuat tabel atribut dan method untuk 3 objek: Pemain, Produk, Siswa.
 
 **Merefleksi (10')** — "Apa bedanya cara berpikir terstruktur dan objek?"
 
@@ -226,11 +226,11 @@
 
 **Memahami (20')** — Demo membuat folder `toko`, file `produk.py`, dan `main.py` di Pydroid 3.
 
-**Mengaplikasi (40')** — Siswa memindahkan class `Produk` ke modul terpisah, mengimpornya ke `main.py`, lalu memakai `random` untuk diskon acak.
+**Mengaplikasi (40')** — Siswa memakai modul bawaan `random` dan `math` dalam program `Produk`, misalnya diskon acak. Pengguna Pydroid 3 mencoba memisahkan class ke file `produk.py` lalu mengimpornya. Pengguna Programiz cukup mempelajari contohnya di MPI, karena Programiz hanya mendukung satu file.
 
 **Merefleksi (10')** — "Apa keuntungan memisahkan kode ke beberapa file?"
 
-**Asesmen:** tangkapan layar struktur folder dan program yang berjalan.
+**Asesmen:** program yang berjalan.
 
 #### Pertemuan 8 — Atribut Class dan `@staticmethod`
 **TP:** PBO.8

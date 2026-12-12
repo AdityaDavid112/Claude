@@ -61,7 +61,7 @@
 - Bab 2: inkuiri dan eksperimen (Teachable Machine).
 - Bab 3: *Project Based Learning* dengan *design thinking*.
 
-**Kemitraan:** guru produktif FAR/KEP sebagai narasumber kasus; apotek/klinik sekitar sebagai sumber contoh data (tanpa data pribadi asli).
+**Kemitraan (opsional):** guru produktif FAR/KEP memberi contoh kasus nyata. Contoh data selalu fiktif.
 
 **Lingkungan belajar:** ruang kelas dengan HP siswa (berpasangan bila ada yang tidak membawa HP), kelompok 3–4 orang, dan kelas yang aman untuk bertanya.
 
@@ -92,13 +92,13 @@
 
 **Memahami (25')** — Siswa membuka MPI. Guru menunjukkan dua catatan stok obat: satu berupa tulisan acak, satu berupa tabel rapi. Siswa diminta membandingkan keduanya.
 
-**Mengaplikasi (35')** — Berpasangan, siswa memilah 12 kartu pernyataan ke dalam kelompok "data" atau "informasi". Lalu tiap pasangan mencari 3 contoh basis data di sekitar mereka (sekolah, apotek, klinik) beserta datanya.
+**Mengaplikasi (35')** — Berpasangan, siswa memilah 12 pernyataan di MPI ke dalam kelompok "data" atau "informasi". Lalu tiap pasangan menulis di buku 3 contoh basis data di sekitar mereka (sekolah, apotek, klinik) beserta contoh datanya.
 
 **Merefleksi (10')** — "Data apa tentang diri saya yang tersimpan di basis data orang lain? Siapa yang boleh melihatnya?"
 
 **Asesmen**
 - Awal: 3 soal kuis MPI.
-- Proses: hasil pemilahan kartu.
+- Proses: hasil pemilahan di MPI dan catatan di buku.
 - Akhir: tiket keluar, "Tulis 1 contoh data dan informasi dari data itu."
 
 #### Pertemuan 2 — Struktur Tabel Basis Data
@@ -117,11 +117,11 @@
 
 **Memahami (20')** — Siswa membedah tabel "Obat" di MPI dan menandai field, record, serta kunci primer.
 
-**Mengaplikasi (40')** — Kelompok mendapat kartu kasus:
+**Mengaplikasi (40')** — Kelompok mendapat kasus (ditampilkan di MPI):
 - FAR: daftar obat apotek
 - KEP: daftar tanda vital pasien
 
-Tiap kelompok menentukan entitas, menulis 5–7 field beserta tipe datanya, memilih kunci primer, lalu membuat tabel itu di Spreadsheet dengan 5 record **fiktif**.
+Tiap kelompok menentukan entitas, menulis 5–7 field beserta tipe datanya, memilih kunci primer, lalu menulisnya di buku dan membuatnya di aplikasi Google Sheets (1 HP per kelompok) dengan 5 record **fiktif**.
 
 **Merefleksi (10')** — "Mengapa nama pasien tidak cocok dijadikan kunci primer?"
 
@@ -150,7 +150,7 @@ Tiap kelompok menentukan entitas, menulis 5–7 field beserta tipe datanya, memi
 - FAR: transaksi penjualan obat
 - KEP: jadwal jaga perawat
 
-Hasilnya digambar sebagai ERD di kertas atau Canva, lalu ditunjukkan dalam *gallery walk* singkat antar kelompok.
+Hasilnya digambar sebagai ERD di kertas, lalu ditukar dengan kelompok sebelah untuk saling diperiksa.
 
 **Merefleksi (10')** — Siswa menulis 1 kesalahan rancangan yang mereka temukan di kelompok lain dan cara memperbaikinya.
 
@@ -176,7 +176,7 @@ Hasilnya digambar sebagai ERD di kertas atau Canva, lalu ditunjukkan dalam *gall
 
 **Memahami (15')** — Siswa menonton demo di MPI: membuat dropdown "Bentuk sediaan" (tablet, sirup, salep) dan membatasi "stok" ≥ 0.
 
-**Mengaplikasi (45')** — Siswa menambahkan validasi ke tabel dari pertemuan 2. Lalu mereka membuat Google Form kecil (5 pertanyaan) dengan jenis isian yang tepat, misalnya pendataan kebiasaan minum air putih teman sekelas **tanpa nama**. Form diuji silang oleh pasangan lain.
+**Mengaplikasi (45')** — Berpasangan, siswa menambahkan 2 aturan validasi (dropdown dan angka ≥ 0) ke tabel dari pertemuan 2. Lalu mereka membuat Google Form kecil (3–5 pertanyaan) dengan jenis isian yang tepat, misalnya kebiasaan minum air putih **tanpa nama**, dan mengirim tautannya ke pasangan lain untuk dicoba. Siswa yang belum punya akun Google bergabung dengan teman yang punya.
 
 **Merefleksi (10')** — "Isian mana di form saya yang masih bisa diisi salah?"
 
@@ -197,9 +197,9 @@ Hasilnya digambar sebagai ERD di kertas atau Canva, lalu ditunjukkan dalam *gall
 - Pengenalan bahasa SQL: `SELECT kolom FROM tabel WHERE syarat ORDER BY kolom`.
 - Membaca hasil: jawab pertanyaan, jangan hanya menampilkan angka.
 
-**Memahami (20')** — Siswa mengikuti langkah di MPI memakai data penjualan obat fiktif (disediakan guru): sort → filter → COUNTIF → QUERY.
+**Memahami (20')** — Siswa membuka salinan data penjualan obat fiktif (tautan Google Sheets dari guru, ±50 baris), lalu mengikuti langkah di MPI: sort → filter → COUNTIF. Untuk QUERY, siswa cukup menyalin rumus contoh dari MPI dan mengubah sedikit.
 
-**Mengaplikasi (40')** — Kelompok menjawab 5 pertanyaan kasus dengan pengolahan data. Contoh pertanyaan:
+**Mengaplikasi (40')** — Berpasangan, siswa menjawab 3–5 pertanyaan kasus dengan pengolahan data. Contoh pertanyaan:
 - Berapa transaksi sirup?
 - Obat apa yang stoknya di bawah 20?
 - Berapa rata-rata tekanan darah pasien laki-laki?
@@ -224,13 +224,13 @@ Hasilnya digambar sebagai ERD di kertas atau Canva, lalu ditunjukkan dalam *gall
 - Kesimpulan yang baik: berdasarkan data, menyebut angka, dan tidak berlebihan.
 - Contoh kesimpulan: "Penjualan obat batuk naik 40% pada bulan hujan."
 
-**Memahami (15')** — Siswa membuat pivot dan grafik dari data pertemuan 5 mengikuti MPI.
+**Memahami (15')** — Siswa membuat grafik (dan pivot bila sempat) dari data pertemuan 5 mengikuti MPI.
 
 **Mengaplikasi (25')** — Siswa membuat 1 grafik dan menulis 2 kalimat kesimpulan.
 
 **Sumatif Bab 1 (30')** — Tes tertulis (40%) dan tugas praktik (60%):
 - **Tes tertulis:** 10 soal di menu Ujian.
-- **Praktik:** mini proyek "Basis Data Stok Obat / Data Kesehatan Kelas", dikumpulkan paling lambat sebelum pertemuan 7. Isinya:
+- **Praktik:** mini proyek berpasangan "Basis Data Stok Obat / Data Kesehatan Kelas" di Google Sheets, dikumpulkan paling lambat sebelum pertemuan 7. Isinya:
   - tabel berkunci primer
   - validasi
   - 3 hasil olahan (rumus/query)
@@ -282,7 +282,7 @@ Hasilnya digambar sebagai ERD di kertas atau Canva, lalu ditunjukkan dalam *gall
 - Kualitas model bergantung pada data: jumlah, keragaman, dan kebenaran label.
 - **Akurasi** = persentase tebakan benar.
 
-**Memahami (20')** — Aktivitas *unplugged* "Mesin Penebak". Siswa diberi 10 kartu gambar berlabel sebagai data latih, lalu harus menebak 5 kartu baru. Setelah itu dibahas aturan atau pola yang mereka temukan.
+**Memahami (20')** — Aktivitas *unplugged* "Mesin Penebak". Guru menampilkan 10 gambar berlabel di MPI sebagai data latih, lalu siswa menebak label 5 gambar baru. Setelah itu dibahas aturan atau pola yang mereka temukan.
 
 **Mengaplikasi (40')** — Kelompok merancang data latih untuk masalah "mengenali bentuk sediaan obat". Mereka menentukan kelas, jumlah contoh, dan variasi (cahaya, sudut), lalu menulis potensi kesalahan model.
 
@@ -308,9 +308,11 @@ Hasilnya digambar sebagai ERD di kertas atau Canva, lalu ditunjukkan dalam *gall
 - **Uji model** dengan data baru, lalu catat benar/salah dan hitung akurasi.
 - **Bias data:** model gagal jika data latih tidak beragam.
 
-**Memahami (15')** — Guru mendemokan dari HP guru model "masker vs tanpa masker" atau "tangan bersih vs belum" (gerakan cuci tangan) di MPI.
+**Memahami (15')** — Guru mendemokan dari HP guru sebuah model sederhana "pakai masker vs tanpa masker".
 
-**Mengaplikasi (45')** — Kelompok membuat model 2–3 kelas, misalnya kemasan obat A/B/C memakai benda di kelas atau tepuk vs siul. Model diuji 10 kali, akurasinya dicatat, lalu data latih diperbaiki dan model diuji lagi. *Bila Teachable Machine terasa berat di HP siswa, kerjakan bergantian memakai 1 HP yang paling lancar per kelompok.*
+**Mengaplikasi (45')** — Kelompok memakai 1 HP yang paling lancar untuk membuat model 2 kelas dari benda di kelas, misalnya botol vs kotak pensil, dengan ±20 foto per kelas. Model diuji 10 kali dan akurasinya dicatat. Lalu foto latih ditambah (sudut dan cahaya berbeda) dan model diuji lagi.
+
+**Rencana cadangan:** bila Teachable Machine tidak berjalan di HP siswa, guru melatih model dari HP guru di depan kelas, lalu siswa bergiliran mengujinya dan tiap kelompok mencatat hasilnya.
 
 **Merefleksi (10')** — "Mengapa akurasi berubah setelah data latih ditambah?"
 
@@ -476,7 +478,7 @@ Tiap kelompok menulis keputusan beserta alasannya berdasarkan prinsip etika.
 
 **Memahami (15')** — Siswa mempelajari studi kasus singkat penerapan *design thinking* di MPI.
 
-**Mengaplikasi (45')** — Kelompok menjalankan tahap empati (wawancara singkat dengan teman atau guru), definisi ("Bagaimana kita bisa…?"), dan ide. Mereka memilih 1 ide, lalu membuat purwarupa berupa sketsa layar, alur, atau model Teachable Machine, atau prompt chatbot.
+**Mengaplikasi (45')** — Kelompok menjalankan tahap empati (wawancara singkat dengan teman atau guru), definisi ("Bagaimana kita bisa…?"), dan ide. Mereka memilih 1 ide, lalu membuat purwarupa sederhana di kertas: sketsa layar dan alur kerja (boleh ditambah contoh prompt).
 
 **Merefleksi (10')** — "Data apa yang dibutuhkan solusi kami? Apakah ada risiko privasi?"
 

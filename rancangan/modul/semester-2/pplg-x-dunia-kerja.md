@@ -53,7 +53,7 @@
 - *Jigsaw* dan presentasi.
 - PjBL untuk proyek kewirausahaan.
 
-**Kemitraan:** praktisi atau alumni bidang TI dan pelaku usaha digital lokal (narasumber daring, pertemuan 11 atau 13). Sumber tambahan: situs lowongan kerja untuk melihat profil pekerjaan nyata.
+**Kemitraan (opsional):** bila memungkinkan, alumni atau pelaku usaha digital lokal diundang berbagi pengalaman (pertemuan 11 atau 13).
 
 **Digital (semua lewat HP):** web pusat (MPI, tugas), mesin pencari, aplikasi Canva, Google Forms (survei pasar), Trello (aplikasi HP) atau papan kertas.
 
@@ -82,7 +82,7 @@
 
 **Memahami (20')** — Siswa menyusun lini masa di MPI dengan seret-lepas.
 
-**Mengaplikasi (40')** — Kelompok berdua memilih 1 aplikasi populer, lalu menelusuri riwayat versinya (versi awal hingga sekarang) dan fitur yang berubah. Hasilnya dibuat menjadi infografis sederhana.
+**Mengaplikasi (40')** — Kelompok berdua memilih 1 aplikasi populer, lalu menelusuri riwayat versinya (versi awal hingga sekarang) dan fitur yang berubah. Hasilnya ditulis sebagai lini masa sederhana di kertas.
 
 **Merefleksi (10')** — "Teknologi apa yang mungkin populer saat saya lulus?"
 
@@ -186,11 +186,11 @@
 
 **Memahami (20')** — Siswa mencocokkan layanan dengan model IaaS/PaaS/SaaS di MPI.
 
-**Mengaplikasi (40')** — Siswa menerbitkan halaman sederhana di layanan *cloud* gratis lewat HP (situs Canva, terbit di my.canva.site), lalu mencatat model layanannya.
+**Mengaplikasi (40')** — Siswa mendata 5 aplikasi di HP masing-masing yang memakai *cloud* (misalnya Google Drive, cadangan WhatsApp, Canva), menggolongkannya ke IaaS/PaaS/SaaS, lalu menulis data apa yang tersimpan di cloud.
 
 **Merefleksi (10')** — "Apa risiko menyimpan semua data di cloud?"
 
-**Asesmen:** tautan halaman dan kuis MPI.
+**Asesmen:** tabel aplikasi cloud dan kuis MPI.
 
 #### Pertemuan 7 — Keamanan Informasi
 **TP:** DK.7
@@ -210,7 +210,7 @@
 
 **Memahami (20')** — Simulasi "Kenali phishing" di MPI: 8 contoh pesan, siswa memilih asli atau palsu.
 
-**Mengaplikasi (40')** — Siswa memeriksa keamanan akun pribadi (mengaktifkan 2FA, mengecek kekuatan kata sandi tanpa menuliskannya), lalu membuat poster tips keamanan.
+**Mengaplikasi (40')** — Siswa memeriksa pengaturan keamanan akun Google atau WhatsApp masing-masing (verifikasi dua langkah) tanpa menuliskan kata sandi, lalu membuat poster tips keamanan di kertas.
 
 **Merefleksi (10')** — "Kebiasaan apa yang akan saya ubah?"
 
@@ -296,7 +296,7 @@
 
 **Memahami (20')** — Siswa membaca kartu profil profesi di MPI.
 
-**Mengaplikasi (40')** — Siswa membedah 2 lowongan kerja nyata dari situs lowongan: keterampilan wajib, keterampilan tambahan, dan syaratnya.
+**Mengaplikasi (40')** — Siswa membedah 2 contoh lowongan kerja nyata (tangkapan layar disediakan guru di MPI): keterampilan wajib, keterampilan tambahan, dan syaratnya.
 
 **Merefleksi (10')** — "Keterampilan apa yang sudah saya punya, dan apa yang belum?"
 
@@ -340,7 +340,7 @@
 
 **Memahami (20')** — Siswa membaca 2 kisah *startup* dan memetakannya ke Business Model Canvas di MPI.
 
-**Mengaplikasi (40')** — Kelompok berdua mewawancarai UMKM atau guru (daring/langsung), lalu menemukan 1 masalah yang bisa diselesaikan dengan aplikasi.
+**Mengaplikasi (40')** — Berpasangan, siswa mewawancarai teman, guru, atau penjual kantin/koperasi sekolah (bila diizinkan) selama ±10 menit, lalu menemukan 1 masalah yang bisa dibantu dengan aplikasi.
 
 **Merefleksi (10')** — "Apakah masalah ini benar-benar penting bagi pengguna?"
 
@@ -353,7 +353,7 @@
 
 **Mengaplikasi (60')** — Kelompok:
 - mengisi Business Model Canvas
-- menyebar survei singkat ke teman
+- menyebar survei singkat (Google Forms, 3–5 pertanyaan) lewat grup WhatsApp kelas
 - membuat rancangan produk (sketsa aplikasi atau layanan)
 
 **Merefleksi (10')** — "Apa yang paling sulit dari merencanakan usaha?"
@@ -376,7 +376,7 @@
 
 **Materi (acuan MPI):** struktur *pitching*: masalah, solusi, pasar, model bisnis, tim, dan permintaan.
 
-**Mengaplikasi (40')** — *Pitching* 4 menit per kelompok di depan "investor" (guru atau tamu). Peserta lain memberi umpan balik.
+**Mengaplikasi (40')** — *Pitching* 4 menit per kelompok di depan "investor" (guru dan teman sekelas). Peserta lain memberi umpan balik.
 
 **Sumatif (30'):** tes tertulis 10 soal, ditambah produk proyek usaha (BMC, purwarupa, *pitching*) sebagai praktik.
 

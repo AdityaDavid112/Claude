@@ -60,7 +60,7 @@
 - Bab 1: PBL dengan kasus data kesehatan.
 - Bab 2: *live coding*, *pair programming*, dan PjBL mini.
 
-**Kemitraan:** guru produktif FAR/KEP (kasus dan validasi kesimpulan); puskesmas atau UKS (contoh indikator kesehatan, tanpa data pribadi).
+**Kemitraan (opsional):** guru produktif FAR/KEP membantu menilai apakah kesimpulan data masuk akal.
 
 **Digital:**
 - Web pusat (MPI, tugas).
@@ -97,7 +97,7 @@
 
 **Memahami (20')** — Siswa mengurutkan siklus di MPI dan memilah pertanyaan data yang baik dan yang buruk.
 
-**Mengaplikasi (40')** — Kelompok memilih topik kesehatan (DBD, stunting, imunisasi, jumlah apotek), lalu merumuskan 3 pertanyaan data dan menentukan data yang dibutuhkan.
+**Mengaplikasi (40')** — Kelompok memilih 1 topik dari daftar dataset yang disiapkan guru (misalnya DBD, imunisasi, jumlah fasilitas kesehatan), lalu merumuskan 3 pertanyaan data dan menentukan data yang dibutuhkan.
 
 **Merefleksi (10')** — "Pertanyaan mana yang paling bermanfaat untuk masyarakat?"
 
@@ -117,11 +117,11 @@
   - tanggal jelas
   - bisa diverifikasi
 - **Legal dan etis:** cek lisensi data, cantumkan sumber, jangan memakai data pribadi tanpa izin (UU PDP).
-- Mengunduh data (CSV/XLSX) lalu mengimpornya ke Google Sheets.
+- Cara membuat salinan dataset di Google Sheets. Sebagai wawasan, guru menunjukkan cara mencari dan mengunduh tabel dari BPS.
 
 **Memahami (20')** — Guru mendemokan pencarian tabel di bps.go.id melalui MPI.
 
-**Mengaplikasi (40')** — Kelompok mencari 1 dataset untuk topik mereka, mengunduh dan mengimpornya, lalu mengisi kartu penilaian sumber.
+**Mengaplikasi (40')** — Guru menyiapkan 3–4 dataset siap pakai di Google Sheets (dari BPS/Kemenkes, sumber dicantumkan). Kelompok memilih 1 dataset sesuai topik, membuat salinannya, lalu mengisi kartu penilaian sumber. Kelompok yang ingin mencari sendiri boleh mencoba bps.go.id.
 
 **Merefleksi (10')** — "Apa bahayanya mengambil keputusan dari data yang tidak jelas sumbernya?"
 
@@ -149,7 +149,7 @@
 
 **Memahami (20')** — Siswa mengikuti langkah membersihkan data contoh yang "kotor" di MPI.
 
-**Mengaplikasi (40')** — Siswa membersihkan dataset kelompok dan mencatat 5 perubahan yang dilakukan.
+**Mengaplikasi (40')** — Kelompok membersihkan datasetnya (guru sengaja menyisipkan beberapa kesalahan) dan mencatat 3 perubahan yang dilakukan.
 
 **Merefleksi (10')** — "Kesalahan data apa yang paling sering muncul?"
 
@@ -190,7 +190,7 @@
 
 **Memahami (20')** — Siswa mengikuti latihan "Grafik menyesatkan" di MPI.
 
-**Mengaplikasi (40')** — Siswa membuat dasbor berisi 3 grafik dan 2 angka kunci dari dataset kelompok.
+**Mengaplikasi (40')** — Kelompok membuat dasbor berisi 2 grafik dan 2 angka kunci dari datasetnya.
 
 **Merefleksi (10')** — "Apakah grafik saya bisa disalahpahami?"
 
@@ -211,7 +211,7 @@
 - Batas prediksi: prediksi adalah perkiraan, bisa salah, dan dipengaruhi kejadian tak terduga.
 - Hubungannya dengan KA: model prediksi belajar pola dari data.
 
-**Memahami (20')** — Siswa membuat garis tren dan FORECAST pada data contoh di MPI.
+**Memahami (20')** — Siswa memakai fungsi FORECAST/TREND pada data contoh di MPI. Garis tren pada grafik cukup didemokan guru.
 
 **Mengaplikasi (40')** — Siswa membuat prediksi 1–2 periode ke depan untuk dataset kelompok dan menulis alasan serta batasannya.
 
@@ -396,7 +396,7 @@
 
 **Materi (acuan MPI):** cara menguji program (data normal, data batas, data salah) dan cara mendemokan program.
 
-**Mengaplikasi (40')** — Siswa menyelesaikan dan menguji program, lalu demo 3 menit per pasangan.
+**Mengaplikasi (40')** — Siswa menyelesaikan dan menguji program, lalu demo 2 menit per pasangan. Kelas besar: 5–6 pasangan demo di depan, sisanya demo di meja saat guru berkeliling.
 
 **Sumatif (30'):** tes tertulis 10 soal, ditambah produk program dan demo sebagai praktik.
 

@@ -57,9 +57,9 @@
 - Studi kasus dan simulasi peran (klien, analis, desainer, programmer, *tester*).
 - PjBL: proyek simulasi aplikasi untuk klien sekolah.
 
-**Kemitraan:** guru atau staf TU sebagai "klien" untuk wawancara kebutuhan; petugas K3 sekolah atau puskesmas untuk materi kedaruratan.
+**Kemitraan:** guru atau teman berperan sebagai "klien". Opsional: petugas UKS/PMR sekolah membantu materi P3K.
 
-**Digital (semua lewat HP):** web pusat (MPI, tugas), Trello (aplikasi HP) atau papan kertas, Canva atau kertas (*wireframe*), Google Forms (survei UX), CodePen di peramban HP untuk HTML sederhana.
+**Digital (semua lewat HP):** web pusat (MPI, tugas), Trello (aplikasi HP) atau papan kertas, Canva atau kertas (*wireframe*), Google Forms (survei UX).
 
 ---
 
@@ -185,7 +185,7 @@
 
 **Memahami (20')** — Siswa mengikuti simulasi Git di MPI (alur *branch* dan *merge*).
 
-**Mengaplikasi (40')** — Kelompok membagi modul aplikasi, lalu membuat halaman HTML masing-masing di CodePen (peramban HP) dan menggabungkannya menjadi satu situs (atau menggabungkan halaman Canva sebagai simulasi).
+**Mengaplikasi (40')** — Kelompok membagi aplikasi menjadi beberapa bagian (menu, halaman utama, formulir). Tiap siswa menggambar bagiannya di kertas dengan ukuran dan warna yang sudah disepakati, lalu semua bagian disatukan. Kelompok mencatat bagian yang tidak cocok saat digabung: itulah masalah integrasi.
 
 **Merefleksi (10')** — "Masalah apa yang muncul saat menggabungkan pekerjaan?"
 
@@ -212,7 +212,7 @@
 
 **Memahami (20')** — Siswa mempelajari contoh *test case* dan laporan bug di MPI.
 
-**Mengaplikasi (40')** — Siswa melakukan uji kegunaan pada wireframe atau situs kelompok lain (3 tugas per pengguna), mencatat masalah, lalu membuat laporan bug.
+**Mengaplikasi (40')** — Siswa melakukan uji kegunaan pada wireframe kertas kelompok lain (3 tugas per pengguna), mencatat masalah, lalu membuat laporan bug.
 
 **Merefleksi (10')** — "Masalah apa yang tidak saya sadari sebelum diuji orang lain?"
 
@@ -235,7 +235,7 @@
 
 **Memahami (20')** — Siswa membedah halaman sebuah aplikasi di Play Store di MPI: ikon, deskripsi, tangkapan layar, ulasan.
 
-**Mengaplikasi (40')** — Siswa membuat halaman toko tiruan untuk proyek kelompok: nama, ikon, deskripsi, catatan rilis versi 1.0.
+**Mengaplikasi (40')** — Siswa membuat halaman toko tiruan di kertas untuk proyek kelompok: nama, ikon, deskripsi, catatan rilis versi 1.0.
 
 **Merefleksi (10')** — "Ulasan pengguna seperti apa yang membantu pengembang?"
 
@@ -334,7 +334,7 @@
 
 **Memahami (20')** — Siswa mempelajari simulasi langkah darurat di MPI.
 
-**Mengaplikasi (40')** — Siswa membuat denah jalur evakuasi ruang kelas, lalu melakukan simulasi evakuasi singkat dan bermain peran memakai APAR (tanpa menyemprot).
+**Mengaplikasi (40')** — Siswa membuat denah jalur evakuasi ruang kelas, lalu berlatih langkah evakuasi dari kelas ke titik kumpul (bila diizinkan) dan memperagakan teknik PASS memakai botol bekas sebagai pengganti APAR.
 
 **Merefleksi (10')** — "Apa yang membuat orang panik saat darurat, dan bagaimana mencegahnya?"
 
@@ -364,7 +364,7 @@
 
 **Materi (acuan MPI):** ringkasan seluruh tahap SDLC dan pembagian peran tim.
 
-**Mengaplikasi (60')** — Simulasi proyek nyata untuk klien sekolah (misalnya halaman informasi ekstrakurikuler). Kelompok membagi peran, mewawancarai klien, menyusun kebutuhan dan wireframe, dan membuat papan Kanban. K3 dan 5R diterapkan selama bekerja.
+**Mengaplikasi (60')** — Simulasi proyek untuk "klien" (diperankan guru atau teman), misalnya aplikasi informasi ekstrakurikuler. Purwarupa cukup di kertas atau Canva. Kelompok membagi peran, mewawancarai klien, menyusun kebutuhan dan wireframe, dan membuat papan Kanban. K3 dan 5R diterapkan selama bekerja.
 
 **Merefleksi (10')** — Siswa mengecek kemajuan di papan Kanban.
 

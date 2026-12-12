@@ -60,9 +60,7 @@
 - Bab 1–2: inkuiri, studi kasus, dan diskusi.
 - Bab 3: PjBL dengan *design thinking*.
 
-**Kemitraan:**
-- Tenaga kesehatan atau pengelola SIMRS/rekam medis di puskesmas atau klinik sebagai narasumber.
-- Guru produktif FAR/KEP sebagai "klien" proyek.
+**Kemitraan (opsional):** guru produktif FAR/KEP atau guru UKS berperan sebagai "klien" proyek.
 
 **Digital:**
 - Web pusat (MPI, tugas).
@@ -270,7 +268,7 @@
   - kalender pengingat imunisasi
 - Ingat: gunakan data fiktif atau anonim.
 
-**Mengaplikasi (60')** — Kelompok 3–4 orang mewawancarai pengguna (guru UKS, guru produktif, teman), merumuskan masalah, mengumpulkan ide, lalu memilih 1 solusi.
+**Mengaplikasi (60')** — Kelompok 3–4 orang mewawancarai pengguna (teman sekelas atau guru; guru UKS bila diizinkan), merumuskan masalah, mengumpulkan ide, lalu memilih 1 solusi.
 
 **Merefleksi (10')** — "Apakah solusi ini benar-benar dibutuhkan pengguna?"
 
@@ -308,7 +306,7 @@
 
 **Materi (acuan MPI):** uji kegunaan (pengguna diberi 3 tugas), cara memperbaiki berdasarkan masukan, dan struktur presentasi (masalah, solusi, demo, hasil uji, rencana).
 
-**Mengaplikasi (40')** — Kelompok melakukan uji dengan 2 pengguna, melakukan perbaikan kilat, lalu presentasi 4 menit.
+**Mengaplikasi (40')** — Kelompok melakukan uji dengan 2 pengguna, melakukan perbaikan kilat, lalu presentasi 3 menit.
 
 **Sumatif (30'):** tes tertulis 10 soal, ditambah produk dan presentasi sebagai praktik (rubrik di bawah).
 
@@ -330,7 +328,7 @@
 
 **Materi (acuan MPI):** cara membuat poster produk dan *elevator pitch* (30 detik).
 
-**Mengaplikasi (60')** — Pameran kelas: pengunjung (guru atau kelas lain) mencoba produk dan memberi penilaian.
+**Mengaplikasi (60')** — Pameran di dalam kelas: kelompok bergiliran berkeliling mencoba produk kelompok lain dan memberi penilaian.
 
 **Merefleksi (10')** — Kelompok merefleksikan masukan dari pengunjung.
 
@@ -346,7 +344,7 @@
 - Memilih karya terbaik dan menulis deskripsi peran.
 - Menjaga privasi: jangan mencantumkan data pasien atau data pribadi berlebihan.
 
-**Mengaplikasi (60')** — Siswa membuat halaman portofolio pribadi berisi proyek PL, pengalaman PKL, dan keterampilan.
+**Mengaplikasi (60')** — Siswa membuat portofolio 1 halaman (Canva atau Google Docs, disimpan sebagai PDF) berisi proyek PL, pengalaman PKL, dan keterampilan.
 
 **Merefleksi (10')** — "Karya mana yang paling menunjukkan kemampuan saya?"
 

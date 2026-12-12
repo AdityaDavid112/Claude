@@ -25,6 +25,16 @@ Total **96 pertemuan = 96 MPI**. Kriteria ketercapaian semua TP: [kktp.md](kktp.
 - **Kelas XII:** semester 2 biasanya terpotong ujian sekolah. Pertemuan 1–12 adalah inti; pertemuan 13–16 boleh dipadatkan bila waktunya kurang.
 - Sumatif lingkup materi dilakukan di **pertemuan terakhir tiap bab** (±30 menit), setelah pemaparan materi singkat. Dengan begitu, setiap pertemuan tetap punya MPI.
 
+## Prinsip aktivitas (agar mudah dilakukan di sekolah)
+
+- **Semua di dalam kelas**, tanpa komputer, tanpa wajib mencetak. Bahan kartu, gambar, dan kasus ditampilkan di MPI; jawaban ditulis di buku atau kertas.
+- **1 HP per pasangan atau kelompok** sudah cukup. Siswa yang tidak membawa HP atau tidak punya akun Google bergabung dengan teman.
+- **Hemat kuota:** aplikasi (Pydroid 3, Google Sheets) dipasang di rumah sebelum dipakai. Data latihan disiapkan guru berupa tautan Google Sheets siap salin, jadi siswa tidak perlu mengunduh sendiri.
+- **Narasumber luar dan kegiatan keluar kelas bersifat opsional.** "Klien" dan "pengguna" cukup diperankan guru atau teman.
+- **Presentasi singkat** (2–4 menit). Di kelas besar, sebagian kelompok tampil di depan dan sisanya dinilai saat guru berkeliling.
+- **Tugas yang belum selesai** dilanjutkan di rumah dan dikumpulkan paling lambat sebelum pertemuan berikutnya.
+- **Rencana cadangan:** bila aplikasi tidak berjalan di HP siswa, guru mendemokannya dari HP guru dan siswa ikut menguji bergiliran.
+
 ## Acuan kurikulum
 
 - **Capaian Pembelajaran (CP):** Keputusan Kepala BSKAP No. 046/H/KR/2025, yang mencabut Keputusan 032/H/KR/2024.

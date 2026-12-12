@@ -27,12 +27,12 @@ Siswa dinyatakan mencapai TP jika mampu:
 | AD.1 | Membedakan data dan informasi dengan contoh; menyebut 2 manfaat basis data di layanan kesehatan |
 | AD.2 | Menunjukkan field, record, tipe data, dan kunci primer pada tabel; memilih kunci primer yang tepat beserta alasannya |
 | AD.3 | Memecah data berulang menjadi ≥ 2 tabel; menghubungkannya dengan kunci tamu; menggambar ERD 1–N dengan benar |
-| AD.4 | Membuat ≥ 2 aturan validasi (dropdown/rentang/tanggal) di Sheets; membuat form dengan jenis isian yang tepat |
-| AD.5 | Memakai sort, filter, COUNTIF/SUMIF, dan 1 QUERY untuk menjawab ≥ 3 pertanyaan kasus dengan benar |
+| AD.4 | Membuat 2 aturan validasi (dropdown/angka) di Sheets; membuat form 3–5 pertanyaan dengan jenis isian yang tepat |
+| AD.5 | Memakai sort, filter, dan COUNTIF/SUMIF untuk menjawab ≥ 3 pertanyaan kasus dengan benar |
 | AD.6 | Memilih grafik yang sesuai; menulis kesimpulan yang berdasar data dan menyebut angka |
 | KA.1 | Menjelaskan perbedaan program biasa dan KA; menyebut 3 contoh KA di bidang kesehatan |
 | KA.2 | Mengurutkan alur machine learning; menjelaskan peran data latih dan label |
-| KA.3 | Melatih model 2–3 kelas; menguji 10 kali dan menghitung akurasi; menjelaskan perubahan akurasi |
+| KA.3 | Melatih (atau ikut menguji) model 2 kelas; mencatat 10 uji dan menghitung akurasi; menjelaskan perubahan akurasi |
 | KA.4 | Menganalisis 1 kasus etika (bias/privasi/deepfake/hak cipta) dan mengambil keputusan beralasan |
 | KA.5 | Menyebut 3 profesi bidang KA; menjelaskan 1 dampak KA pada pekerjaan di bidang keahliannya |
 | PK.1 | Menjelaskan cara kerja KA generatif (prediksi kata); menunjukkan 1 contoh halusinasi |
@@ -51,7 +51,7 @@ Siswa dinyatakan mencapai TP jika mampu:
 | PBO.4 | Membuat `__init__` dengan parameter dan nilai bawaan; membuat `__str__` |
 | PBO.5 | Membedakan publik, `_protected`, `__private`; memperbaiki kode yang salah akses |
 | PBO.6 | Membuat getter/setter atau `@property` dengan validasi yang mencegah data salah |
-| PBO.7 | Memisahkan class ke modul/package; mengimpornya dan menjalankan program |
+| PBO.7 | Memakai modul bawaan (`math`/`random`) dengan import; menjelaskan konsep modul dan package |
 | PBO.8 | Membedakan atribut class dan objek; memakai `@staticmethod` dengan tepat |
 | PBO.9 | Membuat class anak dengan `super().__init__`; menambah atribut khusus |
 | PBO.10 | Meng-override method induk; memakai `super()` bila perlu |
@@ -71,7 +71,7 @@ Siswa dinyatakan mencapai TP jika mampu:
 | DK.3 | Menjelaskan ciri industri 4.0; mempraktikkan Scrum/Kanban sederhana |
 | DK.4 | Menyebut ≥ 3 dampak positif dan ≥ 3 dampak negatif gim beserta solusinya |
 | DK.5 | Menjelaskan komponen IoT; merancang 1 ide IoT beserta diagram alur datanya |
-| DK.6 | Membedakan IaaS/PaaS/SaaS dengan contoh; menerbitkan 1 halaman di layanan cloud |
+| DK.6 | Membedakan IaaS/PaaS/SaaS dengan contoh; menggolongkan 5 aplikasi cloud di HP-nya |
 | DK.7 | Mengenali ≥ 6 dari 8 contoh phishing; menjelaskan ≥ 4 cara melindungi akun |
 | DK.8 | Menjelaskan 5V big data; membuat peta jejak data pribadi |
 | DK.9 | Membedakan jenis HAKI dan lisensi; mencatat lisensi dan atribusi 3 aset |
@@ -92,7 +92,7 @@ Siswa dinyatakan mencapai TP jika mampu:
 | PB.3 | Membuat 1 persona dan ≥ 5 user story dari hasil wawancara |
 | PB.4 | Memilah kebutuhan fungsional dan non-fungsional; memberi prioritas MoSCoW |
 | PB.5 | Membuat user flow dan wireframe 3 layar sesuai prinsip UI |
-| PB.6 | Menjelaskan implementasi dan integrasi; menggabungkan bagian kerja tim |
+| PB.6 | Menjelaskan implementasi dan integrasi; menyebut masalah yang muncul saat menggabungkan bagian kerja tim |
 | PB.7 | Membuat test case; melakukan uji kegunaan dan menulis laporan bug |
 | PB.8 | Membedakan 4 jenis pemeliharaan; membuat halaman toko tiruan |
 | PB.9 | Menerapkan PDCA dengan daftar periksa mutu |
@@ -110,10 +110,10 @@ Siswa dinyatakan mencapai TP jika mampu:
 |---|---|
 | AD.1 | Menjelaskan siklus analisis data; merumuskan 3 pertanyaan data yang baik |
 | AD.2 | Menemukan 1 dataset dari sumber resmi; menilai keandalan dan legalitasnya |
-| AD.3 | Membersihkan data (duplikat, kosong, format); mencatat ≥ 5 perubahan |
+| AD.3 | Membersihkan data (duplikat, kosong, format); mencatat ≥ 3 perubahan |
 | AD.4 | Menghitung rata-rata, median, minimum, maksimum; menafsirkan maknanya |
-| AD.5 | Membuat dasbor (3 grafik tepat + 2 angka kunci) yang tidak menyesatkan |
-| AD.6 | Membuat garis tren/FORECAST; menjelaskan alasan dan batas prediksi |
+| AD.5 | Membuat dasbor (2 grafik tepat + 2 angka kunci) yang tidak menyesatkan |
+| AD.6 | Memakai FORECAST/TREND; menjelaskan alasan dan batas prediksi |
 | AD.7 | Menyusun rekomendasi berbasis data dan mempresentasikannya |
 | AP.1 | Menulis program input–output dengan tipe data dan konversi yang benar |
 | AP.2 | Memakai percabangan `if`/`elif`/`else` untuk kategori dengan benar |
