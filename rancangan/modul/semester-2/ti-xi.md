@@ -10,7 +10,7 @@
 | Semester | 2 (Genap) 2026/2027 |
 | Alokasi waktu | 16 pertemuan × 2 JP (90 menit) |
 | Bab | 1. Analisis Data untuk Keputusan dan Prediksi · 2. Algoritma dan Pemrograman (Python) |
-| KKTP | 61 (lihat [kktp.md](kktp.md)) |
+| KKTP | 75 (lihat [kktp.md](kktp.md)) |
 
 ## 1. Identifikasi
 

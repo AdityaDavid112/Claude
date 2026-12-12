@@ -9,7 +9,7 @@
 | Semester | 2 (Genap) 2026/2027 |
 | Alokasi waktu | 16 pertemuan × 2 JP (90 menit) |
 | Bab | 1. Analisis Data (Basis Data) · 2. Literasi & Etika KA · 3. Pemanfaatan & Pengembangan KA |
-| KKTP | 61 |
+| KKTP | 75 |
 
 ## 1. Identifikasi
 
@@ -521,7 +521,7 @@ Tiap kelompok menulis keputusan beserta alasannya berdasarkan prinsip etika.
 | Kerja sama/komunikasi | Aktif & jelas | Cukup | Kurang | Pasif |
 
 **Tindak lanjut**
-- Nilai < KKTP 61: remedial berupa perbaikan produk atau tes ulang pada TP yang belum tercapai.
+- Nilai < KKTP 75: remedial berupa perbaikan produk atau tes ulang pada TP yang belum tercapai.
 - Nilai ≥ 90: pengayaan berupa tantangan tambahan, misalnya query SQL di sqliteonline.com (lewat peramban HP) atau model 4 kelas.
 
 ## 5. Daftar Pustaka

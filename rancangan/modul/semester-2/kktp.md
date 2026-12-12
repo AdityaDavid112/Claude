@@ -4,24 +4,7 @@ KKTP memakai **interval nilai**, ditambah **kriteria per TP** (bukti yang harus 
 
 ## Batas KKTP dan interval
 
-| Mapel | Batas KKTP |
-|---|---|
-| KKA X FAR/KEP | **61** |
-| TI XI FAR/KEP | **61** (bisa diubah guru) |
-| TI XII FAR/KEP | **61** (bisa diubah guru) |
-| PBO, Dunia Kerja, Proses Bisnis X PPLG | **75** (mapel produktif) |
-
-**KKA dan TI (batas 61)**
-
-| Nilai | Keterangan | Tindak lanjut | Box |
-|---|---|---|---|
-| 0–40 | Belum mencapai | Remedial seluruh bagian TP | — |
-| 41–60 | Belum mencapai | Remedial bagian yang belum dikuasai | — |
-| 61–79 | Sudah mencapai | Tidak perlu remedial | Perunggu |
-| 80–89 | Sudah mencapai, baik | Penguatan | Perak |
-| 90–100 | Sudah mencapai, sangat baik | Pengayaan | Emas |
-
-**PPLG (batas 75)**
+**Semua mapel: KKTP 75** (KKA X, PBO, Dunia Kerja, Proses Bisnis X PPLG, TI XI, TI XII).
 
 | Nilai | Keterangan | Tindak lanjut | Box |
 |---|---|---|---|

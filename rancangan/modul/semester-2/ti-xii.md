@@ -10,7 +10,7 @@
 | Semester | 2 (Genap) 2026/2027 |
 | Alokasi waktu | 16 pertemuan × 2 JP (90 menit). **Inti: pertemuan 1–12**; 13–16 dipadatkan bila terpotong ujian sekolah |
 | Bab | 1. Jaringan, Internet, dan Keamanan Digital · 2. Dampak Sosial Informatika · 3. Praktik Lintas Bidang |
-| KKTP | 61 (lihat [kktp.md](kktp.md)) |
+| KKTP | 75 (lihat [kktp.md](kktp.md)) |
 
 ## 1. Identifikasi
 
