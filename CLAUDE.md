@@ -73,6 +73,16 @@ Nilai Rapor per kelas (KKA X FAR/KEP, TI XI FAR/KEP, TI XII FAR/KEP), Rekap Nila
 - Uji secara terarah (bagian yang berubah saja). Jangan memakai subagent kecuali diminta.
 - Beri tahu guru untuk **membuka sesi baru** saat: satu tahap selesai, berpindah ke fitur lain, atau percakapan sudah panjang. Sebelumnya, perbarui Progres dan push.
 
+## Keputusan fitur Tahap 1 (sedang dibahas)
+
+- Repo ini **publik**: jangan pernah memasukkan nama/NIS/sandi siswa ke repo. Data siswa hanya masuk Supabase.
+- Guru pengguna hanya satu (pemilik repo).
+- Daftar siswa dari 7 file "Nilai Rapor" 2026/2027 smt 1 (dikirim guru di chat, bukan di repo): X FAR 20, X KEP 30, X PPLG 8, XI FAR 11, XI KEP 25 (2 tanpa NIS), XII FAR 27, XII KEP 15 = 136 siswa.
+- 2 siswa X FAR juga anggota X PPLG (satu akun, dua kelas → perlu tabel anggota kelas).
+- Login siswa memakai **nama** dari daftar + sandi yang dibuatkan per siswa.
+- Mapel: X FAR/KEP = Koding dan Kecerdasan Artifisial; X PPLG = produktif (Pemrograman Berorientasi Objek, Perkembangan Dunia Kerja PPLG, Proses Bisnis PPLG); XI & XII = Teknologi Informatika.
+- Di file: kehadiran = 20% nilai rapor (kelas selain PPLG: PSAS 50, UH 30, Kehadiran 20); Sakit/Izin/Dispen dihitung ½ hadir.
+
 ## Progres
 
 - [x] Gambaran umum dan keputusan teknologi (Supabase + GitHub Pages)
