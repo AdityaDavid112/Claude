@@ -16,7 +16,7 @@
 **Peserta didik**
 - Siswa Farmasi dan Keperawatan. Umumnya akrab dengan HP dan media sosial, tetapi belum terbiasa mengolah data secara terstruktur.
 - Di semester 1 mereka sudah mempelajari berpikir komputasional, literasi digital, dan algoritma pemrograman dasar.
-- Kebutuhan: contoh yang dekat dengan dunia kesehatan (data obat, data pasien, data kesehatan kelas), langkah praktik yang jelas, dan bisa dikerjakan dari HP bila laboratorium penuh.
+- Kebutuhan: contoh yang dekat dengan dunia kesehatan (data obat, data pasien, data kesehatan kelas), langkah praktik yang jelas, dan **semua dikerjakan dari HP** (sekolah tidak punya komputer).
 
 **Materi**
 - Fakta: istilah data, basis data, tabel, field, record, kunci primer, KA, model, prompt.
@@ -63,11 +63,11 @@
 
 **Kemitraan:** guru produktif FAR/KEP sebagai narasumber kasus; apotek/klinik sekitar sebagai sumber contoh data (tanpa data pribadi asli).
 
-**Lingkungan belajar:** laboratorium komputer atau HP, kerja berpasangan atau kelompok 3–4 orang, kelas yang aman untuk bertanya.
+**Lingkungan belajar:** ruang kelas dengan HP siswa (berpasangan bila ada yang tidak membawa HP), kelompok 3–4 orang, dan kelas yang aman untuk bertanya.
 
-**Pemanfaatan digital:** web pusat (MPI, tugas), Google Sheets/Spreadsheet, Google Forms, Teachable Machine (teachablemachine.withgoogle.com), dan chatbot KA generatif yang diizinkan sekolah.
+**Pemanfaatan digital (semua lewat HP):** web pusat (MPI, tugas), aplikasi Google Sheets, Google Forms, Teachable Machine di peramban Chrome HP (teachablemachine.withgoogle.com), dan chatbot KA generatif yang diizinkan sekolah.
 
-**Alat dan bahan:** komputer/HP, proyektor, kartu kasus (cetak), contoh data **fiktif**.
+**Alat dan bahan:** HP siswa, HP guru + proyektor/TV bila ada, kartu kasus (cetak), contoh data **fiktif**.
 
 ---
 
@@ -302,15 +302,15 @@ Hasilnya digambar sebagai ERD di kertas atau Canva, lalu ditunjukkan dalam *gall
 - **Pengenalan suara:** suara diubah menjadi pola frekuensi.
 - Langkah di Teachable Machine:
   1. Buat kelas.
-  2. Ambil contoh (webcam/unggah).
+  2. Ambil contoh (kamera HP/unggah foto).
   3. Latih (*train*).
   4. Uji (*preview*).
 - **Uji model** dengan data baru, lalu catat benar/salah dan hitung akurasi.
 - **Bias data:** model gagal jika data latih tidak beragam.
 
-**Memahami (15')** — Guru mendemokan model "masker vs tanpa masker" atau "tangan bersih vs belum" (gerakan cuci tangan) di MPI.
+**Memahami (15')** — Guru mendemokan dari HP guru model "masker vs tanpa masker" atau "tangan bersih vs belum" (gerakan cuci tangan) di MPI.
 
-**Mengaplikasi (45')** — Kelompok membuat model 2–3 kelas, misalnya kemasan obat A/B/C memakai benda di kelas atau tepuk vs siul. Model diuji 10 kali, akurasinya dicatat, lalu data latih diperbaiki dan model diuji lagi.
+**Mengaplikasi (45')** — Kelompok membuat model 2–3 kelas, misalnya kemasan obat A/B/C memakai benda di kelas atau tepuk vs siul. Model diuji 10 kali, akurasinya dicatat, lalu data latih diperbaiki dan model diuji lagi. *Bila Teachable Machine terasa berat di HP siswa, kerjakan bergantian memakai 1 HP yang paling lancar per kelompok.*
 
 **Merefleksi (10')** — "Mengapa akurasi berubah setelah data latih ditambah?"
 
@@ -522,7 +522,7 @@ Tiap kelompok menulis keputusan beserta alasannya berdasarkan prinsip etika.
 
 **Tindak lanjut**
 - Nilai < KKTP 61: remedial berupa perbaikan produk atau tes ulang pada TP yang belum tercapai.
-- Nilai ≥ 90: pengayaan berupa tantangan tambahan, misalnya query SQL di sqliteonline atau model 4 kelas.
+- Nilai ≥ 90: pengayaan berupa tantangan tambahan, misalnya query SQL di sqliteonline.com (lewat peramban HP) atau model 4 kelas.
 
 ## 5. Daftar Pustaka
 

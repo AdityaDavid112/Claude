@@ -10,7 +10,7 @@
 | Semester | 2 (Genap) 2026/2027 |
 | Alokasi waktu | 16 pertemuan × 2 JP (90 menit). **Inti: pertemuan 1–12**; 13–16 dipadatkan bila terpotong ujian sekolah |
 | Bab | 1. Jaringan, Internet, dan Keamanan Digital · 2. Dampak Sosial Informatika · 3. Praktik Lintas Bidang |
-| KKTP | ditetapkan guru (samakan dengan file nilai TI XII) |
+| KKTP | 61 (lihat [kktp.md](kktp.md)) |
 
 ## 1. Identifikasi
 
@@ -69,7 +69,7 @@
 - Simulator jaringan sederhana (animasi di MPI).
 - Pemeriksa keamanan akun: Google Security Checkup.
 - Alat cek fakta: turnbackhoax.id, cekfakta.com.
-- Google Sites / AppSheet / Glide (tanpa kode) untuk proyek.
+- Untuk proyek (semua bisa dari HP): situs di aplikasi Canva, atau Google Forms + Sheets + grafik sebagai aplikasi pendataan.
 
 ---
 
@@ -265,7 +265,7 @@
 - Rumusan masalah: "Bagaimana kita bisa membantu [pengguna] untuk [tujuan] agar [manfaat]?"
 - Contoh proyek:
   - situs edukasi kesehatan remaja
-  - pencatat stok obat UKS (AppSheet/Glide)
+  - pencatat stok obat UKS (Forms + Sheets)
   - formulir skrining kesehatan siswa beserta dasbornya
   - kalender pengingat imunisasi
 - Ingat: gunakan data fiktif atau anonim.
@@ -284,7 +284,7 @@
 - Struktur data: tabel, kolom, tipe.
 - Sketsa tampilan.
 - Pembagian tugas tim dan papan Kanban.
-- Pemilihan alat: Google Sites untuk situs informasi, Forms + Sheets + dasbor untuk pendataan, AppSheet/Glide untuk aplikasi tanpa kode.
+- Pemilihan alat (semua dari HP): situs Canva untuk situs informasi; Google Forms + Sheets + grafik untuk pendataan dan dasbor.
 
 **Mengaplikasi (60')** — Kelompok membuat dokumen rancangan berisi alur, tabel data, dan sketsa 3 layar, lalu membagi tugas.
 
@@ -295,7 +295,7 @@
 #### Pertemuan 11 — Membangun Purwarupa
 **TP:** PL.3
 
-**Materi (acuan MPI):** tutorial singkat alat terpilih (Google Sites, Forms + Sheets, AppSheet/Glide), prinsip tampilan ramah HP, dan aksesibilitas (huruf terbaca, kontras).
+**Materi (acuan MPI):** tutorial singkat alat terpilih di HP (situs Canva, Forms + Sheets), prinsip tampilan ramah HP, dan aksesibilitas (huruf terbaca, kontras).
 
 **Mengaplikasi (60')** — Kelompok membangun purwarupa dengan bimbingan guru per kelompok.
 
@@ -342,7 +342,7 @@
 **Pemantik:** "Bagaimana membuktikan keterampilanmu kepada calon pemberi kerja?"
 
 **Materi (acuan MPI)**
-- Portofolio digital: kumpulan karya (proyek, sertifikat, PKL) dalam satu tautan, misalnya Google Sites atau LinkedIn.
+- Portofolio digital: kumpulan karya (proyek, sertifikat, PKL) dalam satu tautan, misalnya situs Canva atau LinkedIn (keduanya bisa dari HP).
 - Memilih karya terbaik dan menulis deskripsi peran.
 - Menjaga privasi: jangan mencantumkan data pasien atau data pribadi berlebihan.
 

@@ -10,7 +10,7 @@
 | Semester | 2 (Genap) 2026/2027 |
 | Alokasi waktu | 16 pertemuan × 2 JP (90 menit) |
 | Bab | 1. Analisis Data untuk Keputusan dan Prediksi · 2. Algoritma dan Pemrograman (Python) |
-| KKTP | ditetapkan guru (samakan dengan file nilai TI XI) |
+| KKTP | 61 (lihat [kktp.md](kktp.md)) |
 
 ## 1. Identifikasi
 
@@ -19,7 +19,7 @@
 - Kebutuhan:
   - data dan kasus kesehatan yang nyata (data terbuka BPS/Kemenkes)
   - langkah praktik bertahap
-  - bisa dikerjakan dari HP (Google Sheets, editor Python daring)
+  - **semua dikerjakan dari HP** karena sekolah tidak punya komputer (aplikasi Google Sheets, Pydroid 3)
 
 **Materi:**
 - Analisis data: sumber data terbuka, pembersihan data, statistik deskriptif, visualisasi, tren, dan prediksi.
@@ -66,7 +66,7 @@
 - Web pusat (MPI, tugas).
 - Google Sheets.
 - Situs data terbuka: BPS (bps.go.id), Satu Data Indonesia (data.go.id), profil kesehatan Kemenkes.
-- Editor Python daring (Programiz, OneCompiler) atau Google Colab.
+- Python di HP: aplikasi **Pydroid 3** (Android, gratis, bisa luring) atau **Programiz** di peramban (untuk iPhone).
 
 ---
 
@@ -186,7 +186,7 @@
   - pencar (*scatter*) untuk hubungan dua variabel
   - histogram untuk sebaran
 - Prinsip visualisasi yang jujur: sumbu dimulai dari 0 untuk grafik batang, judul jelas, satuan, sumber data.
-- Dasbor sederhana: beberapa grafik dan angka kunci dalam satu halaman (Google Sheets atau Looker Studio).
+- Dasbor sederhana: beberapa grafik dan angka kunci dalam satu halaman (aplikasi Google Sheets di HP).
 
 **Memahami (20')** — Siswa mengikuti latihan "Grafik menyesatkan" di MPI.
 
@@ -245,7 +245,7 @@
 - Konversi tipe: `int(input())`, `float(...)`.
 - Contoh: `nama = input("Nama: ")` lalu `print("Halo", nama)`.
 
-**Memahami (20')** — Siswa membuka editor Python daring dan menjalankan program pertama mengikuti MPI.
+**Memahami (20')** — Siswa membuka Pydroid 3 (atau Programiz) di HP dan menjalankan program pertama mengikuti MPI. Tips mengetik kode di HP: aktifkan baris simbol di keyboard Pydroid.
 
 **Mengaplikasi (40')** — Siswa membuat program "Kartu Pasien": input nama, umur, berat, dan tinggi, lalu tampilkan rapi.
 
@@ -421,7 +421,7 @@
 
 **Tindak lanjut**
 - Nilai < KKTP: remedial pada TP yang belum tercapai.
-- Pengayaan: analisis data dengan Python (pustaka *pandas* di Google Colab).
+- Pengayaan: analisis data dengan Python (pustaka *pandas* di Pydroid 3).
 
 ## 5. Daftar Pustaka
 

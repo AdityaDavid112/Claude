@@ -59,7 +59,7 @@
 
 **Kemitraan:** guru atau staf TU sebagai "klien" untuk wawancara kebutuhan; petugas K3 sekolah atau puskesmas untuk materi kedaruratan.
 
-**Digital:** web pusat (MPI, tugas), Trello/Kanban, Figma/Canva (*wireframe*), Google Forms (survei UX).
+**Digital (semua lewat HP):** web pusat (MPI, tugas), Trello (aplikasi HP) atau papan kertas, Canva atau kertas (*wireframe*), Google Forms (survei UX), CodePen di peramban HP untuk HTML sederhana.
 
 ---
 
@@ -166,7 +166,7 @@
 
 **Memahami (20')** — Siswa membandingkan wireframe, mockup, dan prototype di MPI.
 
-**Mengaplikasi (40')** — Siswa membuat *user flow* dan wireframe 3 layar (kertas atau Figma) untuk proyek dari pertemuan 2.
+**Mengaplikasi (40')** — Siswa membuat *user flow* dan wireframe 3 layar (kertas atau aplikasi Canva) untuk proyek dari pertemuan 2.
 
 **Merefleksi (10')** — "Apakah pengguna baru bisa memakai desain saya tanpa diajari?"
 
@@ -185,7 +185,7 @@
 
 **Memahami (20')** — Siswa mengikuti simulasi Git di MPI (alur *branch* dan *merge*).
 
-**Mengaplikasi (40')** — Kelompok membagi modul aplikasi, lalu membuat halaman HTML masing-masing dan menggabungkannya menjadi satu situs (atau menggabungkan dokumen sebagai simulasi).
+**Mengaplikasi (40')** — Kelompok membagi modul aplikasi, lalu membuat halaman HTML masing-masing di CodePen (peramban HP) dan menggabungkannya menjadi satu situs (atau menggabungkan halaman Canva sebagai simulasi).
 
 **Merefleksi (10')** — "Masalah apa yang muncul saat menggabungkan pekerjaan?"
 
@@ -278,20 +278,20 @@
 #### Pertemuan 11 — Konsep K3LH di Bidang TI
 **TP:** K3.1
 
-**Pemantik:** "Apakah bekerja di depan komputer bisa berbahaya?"
+**Pemantik:** "Apakah memakai HP atau komputer berjam-jam bisa berbahaya?"
 
 **Materi (acuan MPI)**
 - K3LH = Keselamatan dan Kesehatan Kerja serta Lingkungan Hidup. Dasar hukumnya UU No. 1 Tahun 1970.
 - Tujuan K3LH: mencegah kecelakaan dan penyakit akibat kerja serta menjaga lingkungan.
 - K3 di bidang TI:
-  - ergonomi (posisi duduk, jarak dan tinggi monitor)
+  - ergonomi: posisi duduk, tinggi layar; untuk HP: hindari leher menunduk lama (*text neck*) dan jempol pegal
   - aturan 20-20-20 untuk mata: tiap 20 menit, lihat sejauh 20 kaki (±6 m) selama 20 detik
   - istirahat dan peregangan
 - Lingkungan hidup: limbah elektronik (*e-waste*) dan hemat energi.
 
 **Memahami (20')** — Siswa mempelajari ilustrasi posisi kerja yang benar dan salah di MPI.
 
-**Mengaplikasi (40')** — Siswa menilai ergonomi meja laboratorium (berpasangan), lalu mempraktikkan peregangan kerja selama 5 menit.
+**Mengaplikasi (40')** — Siswa saling mengamati postur saat memakai HP (berpasangan), memperbaikinya, lalu mempraktikkan peregangan leher, bahu, dan jari selama 5 menit.
 
 **Merefleksi (10')** — "Keluhan fisik apa yang pernah saya rasakan setelah lama memakai komputer atau HP?"
 
@@ -300,7 +300,7 @@
 #### Pertemuan 12 — Bahaya di Tempat Kerja TI
 **TP:** K3.2
 
-**Pemantik:** "Kabel berserakan di laboratorium itu bahaya atau tidak?"
+**Pemantik:** "Mengisi daya HP sambil dipakai dan kabel menjuntai, bahaya atau tidak?"
 
 **Materi (acuan MPI)**
 - Jenis bahaya:
@@ -313,9 +313,9 @@
 - Pengendalian risiko: hilangkan, ganti, rekayasa, administrasi, APD.
 - Rambu-rambu K3.
 
-**Memahami (20')** — Siswa bermain "Temukan bahaya" pada gambar laboratorium di MPI.
+**Memahami (20')** — Siswa bermain "Temukan bahaya" pada gambar kantor perusahaan perangkat lunak di MPI.
 
-**Mengaplikasi (40')** — Siswa menyusuri laboratorium sekolah, mencatat bahaya beserta tingkat risiko dan usulan pengendaliannya.
+**Mengaplikasi (40')** — Siswa menyusuri ruang kelas dan ruang praktik sekolah, mencatat bahaya beserta tingkat risiko dan usulan pengendaliannya.
 
 **Merefleksi (10')** — "Bahaya mana yang paling mendesak untuk diperbaiki?"
 
@@ -324,7 +324,7 @@
 #### Pertemuan 13 — Prosedur Keadaan Darurat
 **TP:** K3.3
 
-**Pemantik:** "Jika terjadi korsleting dan api muncul di laboratorium, apa yang kamu lakukan pertama kali?"
+**Pemantik:** "Jika terjadi korsleting dan api muncul di ruang kerja, apa yang kamu lakukan pertama kali?"
 
 **Materi (acuan MPI)**
 - Prosedur darurat: kebakaran, gempa, sengatan listrik, pertolongan pertama (P3K).
@@ -334,7 +334,7 @@
 
 **Memahami (20')** — Siswa mempelajari simulasi langkah darurat di MPI.
 
-**Mengaplikasi (40')** — Siswa membuat denah jalur evakuasi laboratorium, lalu melakukan simulasi evakuasi singkat dan bermain peran memakai APAR (tanpa menyemprot).
+**Mengaplikasi (40')** — Siswa membuat denah jalur evakuasi ruang kelas, lalu melakukan simulasi evakuasi singkat dan bermain peran memakai APAR (tanpa menyemprot).
 
 **Merefleksi (10')** — "Apa yang membuat orang panik saat darurat, dan bagaimana mencegahnya?"
 
@@ -353,9 +353,9 @@
   - **Rawat**: pertahankan
   - **Rajin**: biasakan
 - 5R untuk ruang kerja dan untuk **file digital**: struktur folder, penamaan file, hapus file tidak terpakai, cadangan data.
-- Pencegahan kecelakaan kerja dan prosedur kerja (SOP laboratorium).
+- Pencegahan kecelakaan kerja dan prosedur kerja (SOP ruang praktik).
 
-**Mengaplikasi (40')** — Siswa menerapkan 5R di meja laboratorium dan di folder komputer masing-masing. Hasilnya difoto sebelum dan sesudah.
+**Mengaplikasi (40')** — Siswa menerapkan 5R di meja kelas dan di HP masing-masing (galeri, unduhan, folder file, aplikasi tak terpakai). Hasilnya difoto sebelum dan sesudah.
 
 **Sumatif (30'):** tes tertulis 10 soal, ditambah praktik berupa laporan identifikasi bahaya, denah evakuasi, dan foto 5R.
 

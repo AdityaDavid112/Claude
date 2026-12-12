@@ -7,18 +7,19 @@ Acuan materi untuk **MPI baru**: 1 pertemuan = 1 MPI (pemaparan materi). Isi bag
 | File | Kelas | Mapel | Pertemuan |
 |---|---|---|---|
 | [kka-x.md](kka-x.md) | X FAR, X KEP | Koding dan Kecerdasan Artifisial (KKA) | 16 |
-| [pplg-x-pbo.md](pplg-x-pbo.md) | X PPLG | Pemrograman Berorientasi Objek | 16 |
+| [pplg-x-pbo.md](pplg-x-pbo.md) | X PPLG | Pemrograman Berorientasi Objek (Python) | 16 |
 | [pplg-x-dunia-kerja.md](pplg-x-dunia-kerja.md) | X PPLG | Perkembangan Dunia Kerja PPLG | 16 |
 | [pplg-x-proses-bisnis.md](pplg-x-proses-bisnis.md) | X PPLG | Proses Bisnis PPLG | 16 |
 | [ti-xi.md](ti-xi.md) | XI FAR, XI KEP | Teknologi Informatika | 16 |
 | [ti-xii.md](ti-xii.md) | XII FAR, XII KEP | Teknologi Informatika | 16 |
 
-Total **96 pertemuan = 96 MPI**.
+Total **96 pertemuan = 96 MPI**. Kriteria ketercapaian semua TP: [kktp.md](kktp.md).
 
 ## Asumsi (bisa diubah)
 
 - Semester 2: Januari–Juni 2027, **16 pertemuan materi**, ditambah minggu PSAT/asesmen sekolah (tidak dihitung di sini).
 - **2 JP per pertemuan** (2 × 45 menit = 90 menit) untuk semua mapel.
+- **Tanpa komputer:** sekolah tidak punya komputer. Semua praktik memakai **HP siswa** (berpasangan bila ada yang tidak membawa HP), kertas, atau kegiatan *unplugged*. Aplikasi gratis yang dipakai: Google Sheets, Google Forms, Canva, Teachable Machine (Chrome HP), Trello, CodePen (peramban), serta **Python** lewat Pydroid 3 (Android, luring) atau Programiz (peramban, untuk iPhone). MPI wajib nyaman dibuka di HP dan sebaiknya bisa luring (PWA) untuk menghemat kuota.
 - Materi semester 1 dianggap sudah selesai sesuai urutan umum CP. Semester 2 melanjutkan elemen yang tersisa.
 - KKA X: bab **Analisis Data didahulukan** (permintaan guru).
 - **Kelas XII:** semester 2 biasanya terpotong ujian sekolah. Pertemuan 1–12 adalah inti; pertemuan 13–16 boleh dipadatkan bila waktunya kurang.

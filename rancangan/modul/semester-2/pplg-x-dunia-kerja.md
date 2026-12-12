@@ -55,7 +55,7 @@
 
 **Kemitraan:** praktisi atau alumni bidang TI dan pelaku usaha digital lokal (narasumber daring, pertemuan 11 atau 13). Sumber tambahan: situs lowongan kerja untuk melihat profil pekerjaan nyata.
 
-**Digital:** web pusat (MPI, tugas), mesin pencari, Canva/Slides, Google Forms (survei pasar).
+**Digital (semua lewat HP):** web pusat (MPI, tugas), mesin pencari, aplikasi Canva, Google Forms (survei pasar), Trello (aplikasi HP) atau papan kertas.
 
 ---
 
@@ -186,7 +186,7 @@
 
 **Memahami (20')** — Siswa mencocokkan layanan dengan model IaaS/PaaS/SaaS di MPI.
 
-**Mengaplikasi (40')** — Siswa menerbitkan halaman sederhana di layanan *cloud* gratis (misalnya Google Sites atau GitHub Pages), lalu mencatat model layanannya.
+**Mengaplikasi (40')** — Siswa menerbitkan halaman sederhana di layanan *cloud* gratis lewat HP (situs Canva, terbit di my.canva.site), lalu mencatat model layanannya.
 
 **Merefleksi (10')** — "Apa risiko menyimpan semua data di cloud?"
 
@@ -363,7 +363,7 @@
 #### Pertemuan 15 — Simulasi Proyek Usaha: Purwarupa dan Promosi
 **TP:** PK.5
 
-**Materi (acuan MPI):** *Minimum Viable Product* (MVP), membuat purwarupa (Figma, Canva, atau halaman web sederhana), dan pemasaran digital dasar (media sosial, *copywriting*).
+**Materi (acuan MPI):** *Minimum Viable Product* (MVP), membuat purwarupa di HP (sketsa kertas yang difoto, atau tampilan di aplikasi Canva), dan pemasaran digital dasar (media sosial, *copywriting*).
 
 **Mengaplikasi (60')** — Kelompok membuat purwarupa dan materi promosi (poster dan *pitch* 1 menit).
 
