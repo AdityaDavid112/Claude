@@ -63,3 +63,19 @@ Nilai Rapor per kelas (KKA X FAR/KEP, TI XI FAR/KEP, TI XII FAR/KEP), Rekap Nila
 - Setelah mengubah Apps Script, guru harus: Simpan → jalankan fungsi bila perlu → **Terapkan → Kelola deployment → Edit → Versi baru → Terapkan**.
 - Uji perubahan dengan tiruan server sebelum meminta guru memasang.
 - Jangan tampilkan nilai atau kunci jawaban ke siswa kecuali diminta.
+
+## Hemat usage (wajib diikuti)
+
+- Jawaban singkat dan langsung. Tanpa pengulangan atau ringkasan panjang.
+- Jangan baca ulang sesi lama atau file yang tidak perlu. Konteks proyek ada di file ini.
+- Kerjakan satu tahap per sesi. Perbarui bagian **Progres** di bawah setiap akhir tahap.
+- Uji secara terarah (bagian yang berubah saja). Jangan memakai subagent kecuali diminta.
+- Beri tahu guru untuk **membuka sesi baru** saat: satu tahap selesai, berpindah ke fitur lain, atau percakapan sudah panjang. Sebelumnya, perbarui Progres dan push.
+
+## Progres
+
+- [x] Gambaran umum dan keputusan teknologi (Supabase + GitHub Pages)
+- [ ] Tahap 1: login guru/siswa, kelas & siswa (impor Excel), absensi, dashboard
+- [ ] Tahap 2: penilaian & rekap, Nilai Saya
+- [ ] Tahap 3: ujian, remedial otomatis, MPI
+- [ ] Tahap 4: project, jurnal mengajar, deskripsi rapor
