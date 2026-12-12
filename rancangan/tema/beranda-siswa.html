@@ -186,11 +186,16 @@ nav .on{color:var(--sea)}
    </svg>
    <div id="hi"><small id="place">Pulau Pemula · X KEP</small><h1 id="greet">Halo, Rizky</h1></div>
    <svg id="av" viewBox="0 0 200 260" aria-label="Avatarmu"><g class="bob" id="avArt"></g></svg>
-   <svg id="pet" viewBox="-26 -30 52 44" aria-label="Pet penyu"><g class="hopper">
-      <ellipse cx="-9" cy="2" rx="4" ry="3" fill="#a7e08f" stroke="#5b3a24" stroke-width="2"/><ellipse cx="9" cy="2" rx="4" ry="3" fill="#a7e08f" stroke="#5b3a24" stroke-width="2"/>
-      <circle cx="15" cy="-6" r="6" fill="#a7e08f" stroke="#5b3a24" stroke-width="2.5"/><circle cx="17" cy="-7" r="1.6" fill="#5b3a24"/>
-      <ellipse cx="0" cy="-6" rx="14" ry="10" fill="#6cc47a" stroke="#5b3a24" stroke-width="2.5"/>
-      <path d="M-6 -12 l6 -2 l6 2 l0 6 l-6 2 l-6 -2 z" fill="none" stroke="#3f8f52" stroke-width="2"/></g></svg>
+   <svg id="pet" viewBox="-26 -30 52 44" aria-label="Pet penyu"><defs>
+      <radialGradient id="pShell" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="#9be38a"/><stop offset=".6" stop-color="#4fa85c"/><stop offset="1" stop-color="#245e34"/></radialGradient>
+      <radialGradient id="pSkin" cx=".35" cy=".3" r=".9"><stop offset="0" stop-color="#d8f5b8"/><stop offset="1" stop-color="#7cbd62"/></radialGradient></defs>
+      <ellipse cx="0" cy="5" rx="17" ry="3" fill="#000" opacity=".2"/>
+      <g class="hopper">
+      <ellipse cx="-9" cy="2" rx="4.5" ry="3" fill="url(#pSkin)"/><ellipse cx="9" cy="2" rx="4.5" ry="3" fill="url(#pSkin)"/>
+      <circle cx="15" cy="-6" r="6.5" fill="url(#pSkin)"/><circle cx="17.5" cy="-7.5" r="1.8" fill="#1d120a"/><circle cx="18" cy="-8.2" r=".6" fill="#fff"/>
+      <ellipse cx="0" cy="-6" rx="14.5" ry="10.5" fill="url(#pShell)"/>
+      <path d="M-6 -12 l6 -2 l6 2 l0 6 l-6 2 l-6 -2 z M-6 -12 L-12 -8 M6 -12 L12 -8 M-6 -6 L-11 -2 M6 -6 L11 -2" fill="none" stroke="#2c6b3c" stroke-width="1.2" opacity=".6"/>
+      <ellipse cx="-4" cy="-12" rx="5" ry="2.2" fill="#fff" opacity=".35"/></g></svg>
    <button id="boxBtn" class="glass" data-n="1" aria-label="Buka misteri box"><svg viewBox="0 0 40 40"><defs><linearGradient id="sa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0b77a"/><stop offset="1" stop-color="#a5632d"/></linearGradient><linearGradient id="sb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c07a40"/><stop offset="1" stop-color="#6e3d17"/></linearGradient></defs><path d="M6 15 20 20v15L6 30Z" fill="url(#sa)"/><path d="M34 15 20 20v15l14-5Z" fill="url(#sb)"/><path d="M4 11 20 5l16 6-16 6Z" fill="#f6c48c"/><path d="M4 11l16 6v4L4 15Z" fill="url(#sa)"/><path d="M36 11l-16 6v4l16-6Z" fill="url(#sb)"/><path d="M12 8l3-1 14 7-3 1Z" fill="#fff3d6"/></svg><span>1 misteri box</span></button>
    <button id="edit" class="glass"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Ubah avatar</button>
   </section>
@@ -253,28 +258,55 @@ nav .on{color:var(--sea)}
 {
 const $=id=>document.getElementById(id);
 const OL='#5b3a24', S=`stroke="${OL}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"`;
-const hat=`<path d="M62 60 Q64 20 100 20 Q136 20 138 60 Z" fill="#f2c46d" ${S}/><path d="M64 50 H136" stroke="#ef6f6c" stroke-width="8"/><ellipse cx="100" cy="60" rx="72" ry="14" fill="#f7d98b" ${S}/>`;
-function avatarArt(){const k='#ffe9d6';
-  return `<ellipse cx="100" cy="250" rx="62" ry="8" fill="#5b3a24" opacity=".15"/>
-  <rect x="74" y="200" width="22" height="34" rx="6" fill="#5b7fb5" ${S}/><rect x="104" y="200" width="22" height="34" rx="6" fill="#5b7fb5" ${S}/>
-  <ellipse cx="84" cy="240" rx="16" ry="9" fill="#c97b4a" ${S}/><ellipse cx="116" cy="240" rx="16" ry="9" fill="#c97b4a" ${S}/>
-  <path d="M68 162 Q48 172 46 192 Q48 202 58 198 Q62 186 72 180 Z" fill="#ffd166" ${S}/><path d="M132 162 Q152 172 154 192 Q152 202 142 198 Q138 186 128 180 Z" fill="#ffd166" ${S}/>
-  <circle cx="52" cy="198" r="9" fill="${k}" ${S}/><circle cx="148" cy="198" r="9" fill="${k}" ${S}/>
-  <path d="M74 150 Q66 152 64 166 L60 200 Q60 208 70 208 L130 208 Q140 208 140 200 L136 166 Q134 152 126 150 Z" fill="#ffd166" ${S}/>
-  <path d="M76 170 H124 M78 186 H122" stroke="#fff6dc" stroke-width="7" stroke-linecap="round"/>
-  <circle cx="42" cy="112" r="11" fill="${k}" ${S}/><circle cx="158" cy="112" r="11" fill="${k}" ${S}/>
-  <ellipse cx="100" cy="104" rx="60" ry="54" fill="${k}" ${S}/>
-  <g class="eyes"><ellipse cx="78" cy="108" rx="8" ry="10" fill="${OL}"/><ellipse cx="122" cy="108" rx="8" ry="10" fill="${OL}"/><circle cx="81" cy="104" r="3" fill="#fff"/><circle cx="125" cy="104" r="3" fill="#fff"/></g>
-  <ellipse cx="66" cy="126" rx="10" ry="5.5" fill="#ff8fa3" opacity=".55"/><ellipse cx="134" cy="126" rx="10" ry="5.5" fill="#ff8fa3" opacity=".55"/>
-  <path d="M94 128 Q100 134 106 128" fill="none" ${S}/>
-  <path d="M40 104 Q34 44 100 40 Q166 44 160 104 L152 98 L148 82 L138 92 L130 74 L118 88 L106 70 L94 86 L82 72 L72 90 L62 80 L56 98 Z" fill="#6b4226" ${S}/>
-  ${wearHat?hat:''}`;}
-
-
+// Avatar bervolume: tanpa garis tepi, dengan gradasi, bayangan dan kilau.
+const AVDEFS=`<defs>
+ <radialGradient id="aSkin" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#ffeadb"/><stop offset=".55" stop-color="#f6c4a2"/><stop offset="1" stop-color="#d98d6b"/></radialGradient>
+ <radialGradient id="aHair" cx=".35" cy=".2" r=".9"><stop offset="0" stop-color="#8a5634"/><stop offset=".6" stop-color="#5a341d"/><stop offset="1" stop-color="#2e1a0e"/></radialGradient>
+ <radialGradient id="aEye" cx=".4" cy=".3" r=".8"><stop offset="0" stop-color="#6b4228"/><stop offset=".6" stop-color="#2a170b"/><stop offset="1" stop-color="#0d0704"/></radialGradient>
+ <radialGradient id="aBlush"><stop offset="0" stop-color="#ff8a8a" stop-opacity=".55"/><stop offset="1" stop-color="#ff8a8a" stop-opacity="0"/></radialGradient>
+ <linearGradient id="aShirt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset="1" stop-color="#eaa52c"/></linearGradient>
+ <linearGradient id="aJean" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f93c9"/><stop offset="1" stop-color="#34507f"/></linearGradient>
+ <linearGradient id="aShoe" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0915a"/><stop offset="1" stop-color="#9c5329"/></linearGradient>
+ <linearGradient id="aCyl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a1f0c" stop-opacity=".35"/><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset=".45" stop-color="#fff" stop-opacity=".22"/><stop offset=".62" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#3a1f0c" stop-opacity=".4"/></linearGradient>
+ <linearGradient id="aAO" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a3d22" stop-opacity=".35"/><stop offset="1" stop-color="#7a3d22" stop-opacity="0"/></linearGradient>
+ <radialGradient id="aHat" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="#fbe3a3"/><stop offset="1" stop-color="#c9963f"/></radialGradient>
+ <filter id="aBlur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>`;
+const hat=`<g><ellipse cx="100" cy="64" rx="74" ry="15" fill="#5a3a12" opacity=".25" filter="url(#aBlur)"/>
+ <path d="M62 60 Q64 20 100 20 Q136 20 138 60 Z" fill="url(#aHat)"/><path d="M62 60 Q64 20 100 20 Q136 20 138 60 Z" fill="url(#aCyl)"/>
+ <path d="M64 49 Q100 56 136 49 L137 57 Q100 64 63 57 Z" fill="#e2574c"/>
+ <ellipse cx="100" cy="60" rx="72" ry="14" fill="url(#aHat)"/><ellipse cx="100" cy="57" rx="62" ry="8" fill="#fff" opacity=".18"/></g>`;
+function avatarArt(){
+ const HAIR='M40 104 Q34 44 100 40 Q166 44 160 104 L152 98 L148 82 L138 92 L130 74 L118 88 L106 70 L94 86 L82 72 L72 90 L62 80 L56 98 Z';
+ const TORSO='M74 150 Q66 152 64 166 L60 200 Q60 208 70 208 L130 208 Q140 208 140 200 L136 166 Q134 152 126 150 Z';
+ const ARML='M68 162 Q48 172 46 192 Q48 202 58 198 Q62 186 72 180 Z', ARMR='M132 162 Q152 172 154 192 Q152 202 142 198 Q138 186 128 180 Z';
+ return `${AVDEFS}
+ <ellipse cx="100" cy="246" rx="58" ry="7" fill="#000" opacity=".22" filter="url(#aBlur)"/>
+ ${[74,104].map(x=>`<rect x="${x}" y="200" width="22" height="34" rx="8" fill="url(#aJean)"/><rect x="${x}" y="200" width="22" height="34" rx="8" fill="url(#aCyl)"/>`).join('')}
+ ${[84,116].map(x=>`<ellipse cx="${x}" cy="241" rx="16" ry="9" fill="#f3eee6"/><ellipse cx="${x}" cy="237" rx="15" ry="8.5" fill="url(#aShoe)"/><ellipse cx="${x-4}" cy="233" rx="7" ry="3" fill="#fff" opacity=".3"/>`).join('')}
+ <path d="${ARML}" fill="url(#aShirt)"/><path d="${ARML}" fill="url(#aCyl)"/><path d="${ARMR}" fill="url(#aShirt)"/><path d="${ARMR}" fill="url(#aCyl)"/>
+ <circle cx="52" cy="198" r="9" fill="url(#aSkin)"/><circle cx="148" cy="198" r="9" fill="url(#aSkin)"/>
+ <path d="${TORSO}" fill="url(#aShirt)"/>
+ <path d="M66 170 H134 M64 186 H136" stroke="#fff7e0" stroke-width="7" opacity=".85"/>
+ <path d="${TORSO}" fill="url(#aCyl)"/>
+ <ellipse cx="100" cy="156" rx="34" ry="9" fill="#7a3d22" opacity=".28" filter="url(#aBlur)"/>
+ <circle cx="42" cy="112" r="11" fill="url(#aSkin)"/><circle cx="158" cy="112" r="11" fill="url(#aSkin)"/>
+ <ellipse cx="100" cy="104" rx="60" ry="54" fill="url(#aSkin)"/>
+ <ellipse cx="100" cy="138" rx="40" ry="16" fill="url(#aAO)" opacity=".0"/>
+ <path d="M50 96 Q100 70 150 96 Q150 120 100 112 Q50 120 50 96 Z" fill="#7a3d22" opacity=".22" filter="url(#aBlur)"/>
+ <g class="eyes"><ellipse cx="78" cy="108" rx="9" ry="11" fill="url(#aEye)"/><ellipse cx="122" cy="108" rx="9" ry="11" fill="url(#aEye)"/>
+  <circle cx="81.5" cy="103.5" r="3.4" fill="#fff"/><circle cx="125.5" cy="103.5" r="3.4" fill="#fff"/><circle cx="75" cy="113" r="1.6" fill="#fff" opacity=".8"/><circle cx="119" cy="113" r="1.6" fill="#fff" opacity=".8"/></g>
+ <ellipse cx="66" cy="126" rx="13" ry="8" fill="url(#aBlush)"/><ellipse cx="134" cy="126" rx="13" ry="8" fill="url(#aBlush)"/>
+ <ellipse cx="100" cy="119" rx="3.5" ry="2.5" fill="#d98d6b" opacity=".6"/>
+ <path d="M93 128 Q100 135 107 128" fill="none" stroke="#8a3b2c" stroke-width="3.2" stroke-linecap="round"/>
+ <ellipse cx="80" cy="76" rx="22" ry="12" fill="#fff" opacity=".12"/>
+ <path d="${HAIR}" fill="url(#aHair)"/>
+ <path d="M62 62 Q90 46 128 54" fill="none" stroke="#c88a5e" stroke-width="5" stroke-linecap="round" opacity=".45"/>
+ ${wearHat?hat:''}`;}
 let wearHat=false;
 const draw=()=>{$('avArt').innerHTML=avatar();};
 function avatar(){return avatarArt();}
-draw();$('prizeArt').innerHTML=hat;
+draw();$('prizeArt').innerHTML=AVDEFS.replace(/id="a/g,'id="q').replace(/url\(#a/g,'url(#q')+hat.replace(/url\(#a/g,'url(#q');
 
 $('stars').innerHTML=Array.from({length:40},(_,i)=>`<circle class="star" style="animation-delay:-${(i*37)%24/10}s" cx="${(i*97)%430}" cy="${(i*53)%220}" r="${i%4?1:1.8}" fill="#fff"/>`).join('');
 $('glint').innerHTML=Array.from({length:12},(_,i)=>{const y=240+i*7,w=6+i*3;return `<rect class="sh" style="animation-delay:-${i*.3}s" x="${300-w/2+((i*13)%9-4)}" y="${y}" width="${w}" height="1.6" rx=".8" opacity=".7"/>`}).join('');
@@ -307,6 +339,7 @@ function setTime(t){now=t;const c=T[t];
  $('glint').setAttribute('transform',`translate(${c.sun[0]-300} 0)`);$('glint').style.opacity=t==='siang'?.5:t==='malam'?.35:.9;
  $('stars').style.opacity=t==='malam'?1:0;sa('night','opacity',c.n);
  if(theme==='xii')sa('night','opacity',0);
+ const lit={pagi:'brightness(1.02) sepia(.06)',siang:'none',sore:'sepia(.18) saturate(1.1) brightness(.97)',malam:'brightness(.78) saturate(.85) hue-rotate(-8deg)'}[t];$('av').style.filter=$('pet').style.filter=(theme==='xii'?'brightness(.92) drop-shadow(0 0 10px rgba(127,220,255,.35))':lit);
  $('wins').style.opacity=t==='malam'?1:t==='sore'?.85:.3;$('lampGlow').style.opacity=t==='malam'?1:t==='sore'?.6:0;
  $('greet').textContent=({pagi:'Selamat pagi',siang:'Selamat siang',sore:'Selamat sore',malam:'Selamat malam'})[t]+', Rizky';}
 setTime(now);
