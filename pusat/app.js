@@ -1,489 +1,411 @@
-// Pusat Pengajaran SMKS Sentosa — Tahap 1 (login, kelas & siswa, absensi, dashboard)
-import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+/* Pusat Pengajaran SMKS Sentosa — halaman web (satu halaman, rute lewat #).
+   Siswa: #beranda #belajar #karakter #akun   Guru: #g #g-kelas?id=..&tab=siswa|mpi #g-akun
+   Data lewat API (api.js) ke Apps Script. */
+(function () {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const app = $('#app');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const IK = {
+  rumah: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/>',
+  buku: '<path d="M3 5.5C5.5 4 9 4 12 6c3-2 6.5-2 9-.5V19c-2.5-1.5-6-1.5-9 .5-3-2-6.5-2-9-.5Z"/><path d="M12 6v13.5"/>',
+  tugas: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 12l2 2 4-4M9 17h6"/>',
+  ujian: '<path d="M12 3v3M5 21h14M7 21V10l5-4 5 4v11M10 21v-4h4v4"/>',
+  bintang: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9Z"/>',
+  kalender: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/>',
+  orang: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+  kunci: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  cek: '<path d="m5 12 5 5 9-10"/>',
+  kiri: '<path d="m15 18-6-6 6-6"/>',
+  mata: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+  mataT: '<path d="M3 3l18 18M10.6 5.1A10 10 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6C3.7 8.4 2 12 2 12s3.5 7 10 7a9.9 9.9 0 0 0 4.4-1"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
+  tambah: '<path d="M12 5v14M5 12h14"/>',
+  kelas: '<path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-6h6v6M3 21h18"/>',
+  keluar: '<path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H3"/>',
+  pensil: '<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+  lagi: '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>'
+};
+const ik = (n, c = '') => `<svg class="i ${c}" viewBox="0 0 24 24" aria-hidden="true">${IK[n]}</svg>`;
 
-const K = window.KONFIG || {};
-const DOMAIN_SISWA = '@siswa.smkssentosa.local';   // harus sama dengan fungsi email_siswa() di schema.sql
-const XLSX_URL = 'https://cdn.sheetjs.com/xlsx-0.20.3/package/xlsx.mjs';
-const $isi = document.getElementById('isi');
-const STATUS = { H: 'Hadir', S: 'Sakit', I: 'Izin', A: 'Alpa' };
-const BULAN = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+let SAYA = null, BELAJAR = null;
 
-let sb = null, saya = null, belumSimpan = false;
+function toast(t) { const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('on'), 2600); }
+function rute() { const [h, q] = location.hash.slice(1).split('?'); return { hal: h || '', p: new URLSearchParams(q || '') }; }
+function ke(h) { if (location.hash === '#' + h) jalankan(); else location.hash = h; }
+const muat = (t = 'Memuat…') => `<div class="muat" style="min-height:40vh;background:none"><span class="putar"></span>${t}</div>`;
+const namaPanggil = n => { const w = String(n || '').split(' ')[0] || ''; return w.charAt(0) + w.slice(1).toLowerCase(); };
+const tingkatSaya = () => (SAYA.kelas[0] || {}).tingkat || 'X';
 
-// ---------- utilitas ----------
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
-const hariIni = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
-const bulanIni = () => hariIni().slice(0, 7);
-const rentangBulan = ym => { const [y, m] = ym.split('-').map(Number); return [`${ym}-01`, `${ym}-${String(new Date(y, m, 0).getDate()).padStart(2, '0')}`]; };
-const fmtTgl = t => { const [y, m, d] = t.split('-'); return `${+d} ${BULAN[m - 1].slice(0, 3)} ${y}`; };
-const persen = (h, n) => n ? Math.round(h / n * 100) + '%' : '–';
-const normNis = v => String(v ?? '').trim().replace(/\.0+$/, '');
-const emailDariNis = nis => normNis(nis).replace(/[^A-Za-z0-9._-]/g, '').toLowerCase() + DOMAIN_SISWA;
-function sandiAcak(n = 6) {
-  const h = 'abcdefghjkmnpqrstuvwxyz23456789', a = crypto.getRandomValues(new Uint32Array(n));
-  return [...a].map(x => h[x % h.length]).join('');
-}
-function pesan(t, lama = 2500) {
-  const el = document.getElementById('pesan'); el.textContent = t; el.classList.add('tampil');
-  clearTimeout(pesan.t); pesan.t = setTimeout(() => el.classList.remove('tampil'), lama);
-}
-function cek({ data, error }) { if (error) throw error; return data; }
-async function ambilSemua(buat) {           // mengambil > 1000 baris secara bertahap
-  const hasil = [];
-  for (let i = 0; ; i += 1000) {
-    const d = cek(await buat().range(i, i + 999));
-    hasil.push(...d); if (d.length < 1000) return hasil;
-  }
-}
-let _xlsx; const xlsx = async () => (_xlsx ||= await import(XLSX_URL));
-async function unduhExcel(namaFile, lembar) {   // lembar: {NamaSheet: [[...baris]]}
-  const X = await xlsx(), wb = X.utils.book_new();
-  for (const [n, rows] of Object.entries(lembar)) X.utils.book_append_sheet(wb, X.utils.aoa_to_sheet(rows), n.slice(0, 31));
-  X.writeFile(wb, namaFile);
-}
-const param = () => Object.fromEntries(new URLSearchParams(location.hash.split('?')[1] || ''));
-const pilihanKelas = (daftar, pilih, kosong) =>
-  (kosong ? `<option value="">${kosong}</option>` : '') +
-  daftar.map(k => `<option value="${k.id}" ${String(k.id) === String(pilih) ? 'selected' : ''}>${esc(k.nama)}${k.mapel ? ' · ' + esc(k.mapel) : ''}</option>`).join('');
-const kelasValid = (kelas, id) => kelas.some(k => String(k.id) === String(id)) ? id : kelas[0].id;
-const ambilKelas = async () => cek(await sb.from('kelas').select('*').order('nama'));
-const ambilSiswa = async kelasId => cek(await sb.from('profil').select('id,nama,nis,jk,kelas_id')
-  .eq('peran', 'siswa').eq('kelas_id', kelasId).order('nama'));
-
-// ---------- mulai ----------
+/* ================= mulai ================= */
 async function mulai() {
-  if (!K.SUPABASE_URL || K.SUPABASE_URL.includes('ISI-PROYEK')) {
-    $isi.innerHTML = `<div class="kartu login"><h1>Belum disiapkan</h1><p>Isi <b>config.js</b> dengan URL proyek dan kunci publik Supabase. Lihat <b>PANDUAN.md</b>.</p></div>`;
+  ITEM.pasangCSS();
+  if (!API.token()) return halMasuk();
+  try { SAYA = await API.panggil('saya'); }
+  catch (e) {
+    if (!API.token()) return halMasuk(e.message);
+    app.innerHTML = `<div class="masuk"><div class="kartu"><h1>Belum tersambung</h1><p class="sub">${esc(e.message)}</p><button class="tb penuh" id="ulang">Coba lagi</button><p style="text-align:center"><button class="teks" id="klr">Keluar</button></p></div></div>`;
+    $('#ulang').onclick = mulai; $('#klr').onclick = () => { API.simpanToken(null); halMasuk(); };
     return;
   }
-  sb = createClient(K.SUPABASE_URL, K.SUPABASE_KEY);
-  sb.auth.onAuthStateChange(ev => { if (ev === 'SIGNED_OUT') { saya = null; tampilLogin(); } });
-  document.getElementById('keluar').onclick = async () => { if (await bolehPindah()) await sb.auth.signOut(); };
-  window.addEventListener('hashchange', rute);
-  window.addEventListener('beforeunload', e => { if (belumSimpan) e.preventDefault(); });
-  const { data: { session } } = await sb.auth.getSession();
-  session ? await masuk(session.user) : tampilLogin();
+  jalankan();
 }
+window.addEventListener('hashchange', () => { if (SAYA) jalankan(); });
 
-function tampilLogin() {
-  document.getElementById('atas').hidden = document.getElementById('menu').hidden = true;
-  $isi.innerHTML = `<form class="kartu login" id="fLogin">
-    <h1>Pusat Pengajaran</h1><p class="ket">${esc(K.NAMA_SEKOLAH || '')}</p>
-    <label>NIS (siswa) atau email (guru)</label><input id="lId" autocomplete="username" required>
-    <label>Kata sandi</label><input id="lSandi" type="password" autocomplete="current-password" required>
-    <p><button class="lebar" id="lBtn">Masuk</button></p>
-    <p class="ket">Lupa sandi? Siswa minta guru mengatur ulang.</p></form>`;
-  document.getElementById('fLogin').onsubmit = async e => {
-    e.preventDefault();
-    const id = document.getElementById('lId').value.trim(), btn = document.getElementById('lBtn');
-    btn.disabled = true; btn.textContent = 'Memeriksa…';
-    const { data, error } = await sb.auth.signInWithPassword({
-      email: id.includes('@') ? id : emailDariNis(id), password: document.getElementById('lSandi').value });
-    if (error) { btn.disabled = false; btn.textContent = 'Masuk'; pesan('NIS/email atau kata sandi salah'); return; }
-    location.hash = ''; await masuk(data.user);
-  };
-}
-
-async function masuk(user) {
-  const { data, error } = await sb.from('profil').select('*, kelas(nama,mapel)').eq('id', user.id).maybeSingle();
-  if (error || !data) {
-    $isi.innerHTML = `<div class="kartu login"><h1>Akun belum terdaftar</h1><p>Akun ini belum punya peran guru/siswa. Hubungi guru.</p><button id="kl">Keluar</button></div>`;
-    document.getElementById('kl').onclick = () => sb.auth.signOut(); return;
+function jalankan() {
+  const r = rute();
+  if (SAYA.peran === 'guru') {
+    const H = { g: halGuruBeranda, 'g-kelas': halGuruKelas, 'g-akun': halGuruAkun };
+    return (H[r.hal] || halGuruBeranda)(r.p);
   }
-  saya = data;
-  document.getElementById('atas').hidden = document.getElementById('menu').hidden = false;
-  document.getElementById('namaPengguna').textContent = saya.nama + (saya.kelas ? ' · ' + saya.kelas.nama : '');
-  rute();
+  if (!SAYA.karakter && r.hal !== 'karakter') return ke('karakter?awal=1');
+  const H = { beranda: halBeranda, belajar: halBelajar, karakter: halKarakter, akun: halAkun };
+  (H[r.hal] || halBeranda)(r.p);
 }
 
-const MENU = {
-  guru: [['dashboard', '🏠', 'Beranda'], ['absensi', '✅', 'Absensi'], ['rekap', '📊', 'Rekap'], ['kelas', '👥', 'Kelas'], ['akun', '⚙️', 'Akun']],
-  siswa: [['beranda', '🏠', 'Beranda'], ['kehadiran', '📅', 'Kehadiran'], ['akun', '⚙️', 'Akun']]
-};
-const HALAMAN = {
-  guru: { dashboard: hDashboard, absensi: hAbsensi, rekap: hRekap, kelas: hKelas, akun: hAkun },
-  siswa: { beranda: hBeranda, kehadiran: hKehadiran, akun: hAkun }
-};
-async function bolehPindah() {
-  if (!belumSimpan || confirm('Absensi belum disimpan. Tinggalkan halaman?')) { belumSimpan = false; return true; }
-  return false;
-}
-let halSebelum = location.hash;
-async function rute() {
-  if (!saya) return;
-  if (belumSimpan && location.hash !== halSebelum) {
-    if (!confirm('Absensi belum disimpan. Tinggalkan halaman?')) { history.replaceState(null, '', halSebelum); return; }
-    belumSimpan = false;
+/* ================= masuk ================= */
+function halMasuk(pesan) {
+  SAYA = null; BELAJAR = null;
+  $('#toast').classList.remove('on');
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  const st = { mode: 'siswa', langkah: 'nama', nama: '', namaTampil: '' };
+  app.innerHTML = `<div class="masuk"><div class="kartu">
+    <div class="lambang">${ik('kelas')}</div>
+    <h1>Pusat Pengajaran</h1><p class="sub">${esc((window.KONFIG || {}).NAMA_SEKOLAH || 'SMKS Sentosa')}</p>
+    <div class="seg" role="group" aria-label="Masuk sebagai"><button type="button" data-m="siswa" aria-pressed="true">Siswa</button><button type="button" data-m="guru" aria-pressed="false">Guru</button></div>
+    <form id="f" novalidate></form>
+    <p class="galat" id="galat" role="alert">${esc(pesan || '')}</p>
+  </div></div>`;
+  const f = $('#f'), galat = t => { $('#galat').textContent = t || ''; };
+  const medanSandi = (id, label, auto, bantu = '') => `<div class="medan"><label for="${id}">${label}</label><div class="sandi"><input id="${id}" type="password" autocomplete="${auto}" required>
+    <button type="button" class="lihat" aria-label="Tampilkan sandi" data-for="${id}">${ik('mata')}</button></div>${bantu ? `<span class="bantu">${bantu}</span>` : ''}</div>`;
+  const tombol = t => `<button class="tb penuh" type="submit">${t}</button>`;
+
+  function gambar() {
+    $$('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === st.mode));
+    galat('');
+    if (st.mode === 'guru') {
+      f.innerHTML = st.langkah === 'pasang'
+        ? `<div class="sapa"><b>Pertama kali memasang</b>Masukkan kode pasang dari Log Apps Script, lalu buat sandi guru.</div>
+           <div class="medan"><label for="kode">Kode pasang</label><input id="kode" autocomplete="one-time-code" autocapitalize="characters" required></div>
+           ${medanSandi('s1', 'Sandi guru baru', 'new-password', 'Minimal 8 karakter.')}${medanSandi('s2', 'Ulangi sandi', 'new-password')}
+           ${tombol('Simpan sandi & masuk')}<p style="text-align:center;margin:8px 0 0"><button type="button" class="teks" id="balik">Kembali</button></p>`
+        : `<input type="text" name="username" value="guru" autocomplete="username" hidden>
+           ${medanSandi('s1', 'Sandi guru', 'current-password')}${tombol('Masuk')}
+           <p style="text-align:center;margin:8px 0 0"><button type="button" class="teks" id="pertama">Pertama kali? Buat sandi guru</button></p>`;
+    } else if (st.langkah === 'nama') {
+      f.innerHTML = `<div class="medan besar"><label for="nama">Nama lengkap</label>
+          <input id="nama" autocomplete="username" autocapitalize="characters" spellcheck="false" required value="${esc(st.nama)}">
+          <span class="bantu">Tulis nama lengkap sesuai daftar kelas.</span></div>${tombol('Lanjut')}`;
+    } else {
+      const baru = st.langkah === 'buat';
+      f.innerHTML = `<div class="sapa"><b>${esc(st.namaTampil)}</b>${baru ? 'Ini pertama kalinya kamu masuk. Buat sandimu sendiri dan ingat baik-baik.' : 'Masukkan sandimu.'}</div>
+        <input type="text" autocomplete="username" value="${esc(st.namaTampil)}" hidden>
+        ${baru ? medanSandi('s1', 'Buat sandi', 'new-password', 'Minimal 6 huruf/angka. Jangan beri tahu teman.') + medanSandi('s2', 'Ulangi sandi', 'new-password')
+               : medanSandi('s1', 'Sandi', 'current-password', 'Lupa sandi? Minta guru mengatur ulang.')}
+        ${tombol(baru ? 'Simpan sandi & masuk' : 'Masuk')}
+        <p style="text-align:center;margin:8px 0 0"><button type="button" class="teks" id="ganti">Bukan kamu? Ganti nama</button></p>`;
+    }
+    const nm = $('#nama');
+    if (nm) nm.addEventListener('input', () => { const p = nm.selectionStart; nm.value = nm.value.toUpperCase(); nm.setSelectionRange(p, p); });
+    $$('.lihat', f).forEach(b => b.onclick = () => { const i = $('#' + b.dataset.for); const t = i.type === 'password'; i.type = t ? 'text' : 'password'; b.innerHTML = ik(t ? 'mataT' : 'mata'); b.setAttribute('aria-label', t ? 'Sembunyikan sandi' : 'Tampilkan sandi'); });
+    const fokus = $('input:not([hidden])', f); if (fokus) setTimeout(() => fokus.focus(), 30);
+    if ($('#ganti')) $('#ganti').onclick = () => { st.langkah = 'nama'; gambar(); };
+    if ($('#pertama')) $('#pertama').onclick = () => { st.langkah = 'pasang'; gambar(); };
+    if ($('#balik')) $('#balik').onclick = () => { st.langkah = 'sandi'; gambar(); };
   }
-  halSebelum = location.hash;
-  const menu = MENU[saya.peran], nama = location.hash.slice(1).split('?')[0];
-  const hal = HALAMAN[saya.peran][nama] ? nama : menu[0][0];
-  document.getElementById('menu').innerHTML = menu.map(([h, i, t]) =>
-    `<a href="#${h}" class="${h === hal ? 'aktif' : ''}"><span>${i}</span>${t}</a>`).join('');
-  $isi.innerHTML = '<p class="muat">Memuat…</p>';
-  try { await HALAMAN[saya.peran][hal](); }
-  catch (e) { console.error(e); $isi.innerHTML = `<div class="kartu"><b>Gagal memuat.</b><p class="ket">${esc(e.message)}</p><button onclick="location.reload()">Coba lagi</button></div>`; }
-}
+  $$('.seg button').forEach(b => b.onclick = () => { st.mode = b.dataset.m; st.langkah = st.mode === 'guru' ? 'sandi' : 'nama'; gambar(); });
 
-// ================= GURU =================
-async function hDashboard() {
-  const t = hariIni(), [d1, d2] = rentangBulan(bulanIni());
-  const [kelas, siswa, absHari, absBulan] = await Promise.all([
-    ambilKelas(),
-    ambilSemua(() => sb.from('profil').select('id,nama,kelas_id').eq('peran', 'siswa')),
-    ambilSemua(() => sb.from('absensi').select('kelas_id,status').eq('tanggal', t)),
-    ambilSemua(() => sb.from('absensi').select('siswa_id,status').gte('tanggal', d1).lte('tanggal', d2))
-  ]);
-  const nH = absBulan.filter(a => a.status === 'H').length;
-  const alpa = {}; absBulan.forEach(a => { if (a.status === 'A') alpa[a.siswa_id] = (alpa[a.siswa_id] || 0) + 1; });
-  const namaSiswa = Object.fromEntries(siswa.map(s => [s.id, s]));
-  const namaKelas = Object.fromEntries(kelas.map(k => [k.id, k.nama]));
-  const perhatian = Object.entries(alpa).filter(([, n]) => n >= 3).sort((a, b) => b[1] - a[1]);
-  $isi.innerHTML = `<h1>Selamat datang, ${esc(saya.nama)}</h1>
-    <div class="grid">
-      <div class="kartu"><div class="angka">${kelas.length}</div><div class="ket">Kelas</div></div>
-      <div class="kartu"><div class="angka">${siswa.length}</div><div class="ket">Siswa</div></div>
-      <div class="kartu"><div class="angka">${persen(nH, absBulan.length)}</div><div class="ket">Kehadiran ${BULAN[+d1.slice(5, 7) - 1]}</div></div>
-    </div>
-    <h2>Absensi hari ini · ${fmtTgl(t)}</h2>
-    <div class="kartu">${kelas.length ? kelas.map(k => {
-      const n = siswa.filter(s => s.kelas_id === k.id).length, a = absHari.filter(x => x.kelas_id === k.id);
-      return `<div class="siswa"><div class="nm"><b>${esc(k.nama)}</b><small>${esc(k.mapel)} · ${n} siswa</small></div>
-        ${a.length ? `<span class="lencana">H ${a.filter(x => x.status === 'H').length}/${a.length}</span>` : '<span class="lencana belum">Belum</span>'}
-        <a class="tombol" href="#absensi?k=${k.id}">Isi</a></div>`;
-    }).join('') : '<p class="ket">Belum ada kelas. Buka menu <b>Kelas</b> untuk menambah kelas dan mengimpor siswa.</p>'}</div>
-    <h2>Perlu perhatian (alpa ≥ 3 kali bulan ini)</h2>
-    <div class="kartu">${perhatian.length ? perhatian.map(([id, n]) => `<div class="siswa"><div class="nm"><b>${esc(namaSiswa[id]?.nama)}</b>
-      <small>${esc(namaKelas[namaSiswa[id]?.kelas_id] || '')}</small></div><span class="b-A">${n}× A</span></div>`).join('') : '<p class="ket">Tidak ada.</p>'}</div>
-    <h2>Cadangan data</h2>
-    <div class="kartu"><p class="ket">Unduh semua data kelas, siswa, dan absensi ke Excel. Lakukan rutin (misalnya tiap akhir bulan) dan simpan di tempat aman — berisi data pribadi siswa.</p>
-      <button id="cadangan">Unduh cadangan (Excel)</button></div>`;
-  document.getElementById('cadangan').onclick = unduhCadangan;
-}
-
-async function unduhCadangan() {
-  pesan('Menyiapkan cadangan…');
-  const [kelas, siswa, abs] = await Promise.all([ambilKelas(),
-    ambilSemua(() => sb.from('profil').select('id,nis,nama,jk,kelas_id').eq('peran', 'siswa').order('nama')),
-    ambilSemua(() => sb.from('absensi').select('siswa_id,kelas_id,tanggal,status,keterangan').order('tanggal'))]);
-  const kn = Object.fromEntries(kelas.map(k => [k.id, k.nama])), sn = Object.fromEntries(siswa.map(s => [s.id, s]));
-  await unduhExcel(`cadangan-pusat-pengajaran-${hariIni()}.xlsx`, {
-    Kelas: [['Kelas', 'Mapel'], ...kelas.map(k => [k.nama, k.mapel])],
-    Siswa: [['NIS', 'Nama', 'JK', 'Kelas'], ...siswa.map(s => [s.nis, s.nama, s.jk || '', kn[s.kelas_id] || ''])],
-    Absensi: [['Tanggal', 'NIS', 'Nama', 'Kelas', 'Status', 'Keterangan'],
-      ...abs.map(a => [a.tanggal, sn[a.siswa_id]?.nis, sn[a.siswa_id]?.nama, kn[a.kelas_id], a.status, a.keterangan])]
-  });
-}
-
-async function hAbsensi() {
-  const p = param(), kelas = await ambilKelas();
-  if (!kelas.length) { $isi.innerHTML = '<div class="kartu">Belum ada kelas. Tambahkan di menu <a href="#kelas">Kelas</a>.</div>'; return; }
-  const kId = p.k || kelasValid(kelas, localStorage.getItem('kelasTerakhir')), tgl = p.t || hariIni();
-  $isi.innerHTML = `<h1>Absensi</h1><div class="kartu baris">
-      <div><label>Kelas</label><select id="aK">${pilihanKelas(kelas, kId)}</select></div>
-      <div><label>Tanggal</label><input id="aT" type="date" value="${tgl}"></div></div>
-    <div id="aDaftar"><p class="muat">Memuat…</p></div>`;
-  const ganti = () => { location.hash = `absensi?k=${aK.value}&t=${aT.value}`; };
-  const aK = document.getElementById('aK'), aT = document.getElementById('aT');
-  aK.onchange = aT.onchange = ganti;
-  localStorage.setItem('kelasTerakhir', kId);
-
-  const [siswa, ada] = await Promise.all([ambilSiswa(kId),
-    sb.from('absensi').select('siswa_id,status,keterangan').eq('kelas_id', kId).eq('tanggal', tgl).then(cek)]);
-  const box = document.getElementById('aDaftar');
-  if (!siswa.length) { box.innerHTML = '<div class="kartu">Kelas ini belum punya siswa.</div>'; return; }
-  const peta = Object.fromEntries(ada.map(a => [a.siswa_id, a]));
-  const data = siswa.map(s => ({ id: s.id, st: peta[s.id]?.status || 'H', kt: peta[s.id]?.keterangan || '' }));
-  const sudahAda = ada.length > 0;
-  box.innerHTML = `<div class="kartu">
-      <div class="baris" style="margin-bottom:6px"><span class="ket">${sudahAda ? 'Sudah tersimpan — boleh diubah.' : 'Belum diisi. Semua otomatis <b>H</b>, ketuk S/I/A untuk yang tidak hadir.'}</span>
-      <button class="abu" id="semuaH">Semua H</button></div>
-      ${siswa.map((s, i) => `<div class="siswa" data-i="${i}"><div class="nm"><b>${i + 1}. ${esc(s.nama)}</b><small>${esc(s.nis)}</small>
-        <input class="kt" placeholder="Keterangan (opsional)" value="${esc(data[i].kt)}" ${data[i].st === 'H' ? 'hidden' : ''}></div>
-        <div class="st">${Object.keys(STATUS).map(x => `<button data-s="${x}" class="${data[i].st === x ? 'on' : ''}" aria-label="${STATUS[x]}">${x}</button>`).join('')}</div></div>`).join('')}
-      ${sudahAda ? '<p><button class="tipis" id="hapusTgl" style="color:var(--A)">Hapus absensi tanggal ini</button></p>' : ''}
-    </div>
-    <div class="bawah"><span class="ringkas" id="ringkas"></span><button id="simpan">Simpan</button></div>`;
-  const ringkas = () => {
-    const c = { H: 0, S: 0, I: 0, A: 0 }; data.forEach(d => c[d.st]++);
-    document.getElementById('ringkas').innerHTML = Object.keys(c).map(x => `<span class="b-${x}">${x} ${c[x]}</span>`).join(' · ') +
-      (belumSimpan || !sudahAda ? ' <small class="ket">· belum disimpan</small>' : '');
-  };
-  const ubah = () => { belumSimpan = true; ringkas(); };
-  box.querySelectorAll('.siswa').forEach(row => {
-    const i = +row.dataset.i, kt = row.querySelector('.kt');
-    row.querySelectorAll('.st button').forEach(b => b.onclick = () => {
-      data[i].st = b.dataset.s;
-      row.querySelectorAll('.st button').forEach(x => x.classList.toggle('on', x === b));
-      kt.hidden = data[i].st === 'H'; ubah();
-    });
-    kt.oninput = () => { data[i].kt = kt.value; ubah(); };
-  });
-  document.getElementById('semuaH').onclick = () => {
-    data.forEach(d => d.st = 'H');
-    box.querySelectorAll('.st button').forEach(b => b.classList.toggle('on', b.dataset.s === 'H'));
-    box.querySelectorAll('.kt').forEach(k => k.hidden = true); ubah();
-  };
-  document.getElementById('simpan').onclick = async e => {
-    e.target.disabled = true;
+  f.onsubmit = async e => {
+    e.preventDefault(); galat('');
+    const btn = $('button[type=submit]', f), teks = btn.textContent;
+    const v = id => ($('#' + id) || {}).value || '';
+    const sibuk = b => { btn.disabled = b; btn.textContent = b ? 'Sebentar…' : teks; };
     try {
-      cek(await sb.from('absensi').upsert(data.map(d => ({ siswa_id: d.id, kelas_id: +kId, tanggal: tgl, status: d.st,
-        keterangan: d.st === 'H' ? '' : d.kt.trim(), diubah: new Date().toISOString() })), { onConflict: 'siswa_id,tanggal' }));
-      belumSimpan = false; pesan('Absensi tersimpan ✓'); rute();
-    } catch (err) { pesan('Gagal menyimpan: ' + err.message, 5000); e.target.disabled = false; }
+      sibuk(true);
+      let token;
+      if (st.mode === 'guru') {
+        if (st.langkah === 'pasang') {
+          if (v('s1') !== v('s2')) throw new Error('Kedua sandi tidak sama.');
+          token = (await API.panggil('pasangGuru', { kode: v('kode'), sandi: v('s1') })).token;
+        } else token = (await API.panggil('masukGuru', { sandi: v('s1') })).token;
+      } else if (st.langkah === 'nama') {
+        st.nama = v('nama').trim();
+        if (!st.nama) throw new Error('Tulis nama lengkapmu.');
+        const r = await API.panggil('cekNama', { nama: st.nama });
+        if (r.status === 'tidak_ada') throw new Error('Nama tidak ditemukan. Periksa ejaan atau tanya guru.');
+        st.namaTampil = r.nama; st.langkah = r.status === 'baru' ? 'buat' : 'sandi';
+        sibuk(false); return gambar();
+      } else if (st.langkah === 'buat') {
+        if (v('s1').length < 6) throw new Error('Sandi minimal 6 karakter.');
+        if (v('s1') !== v('s2')) throw new Error('Kedua sandi tidak sama. Ketik ulang.');
+        token = (await API.panggil('aktifkan', { nama: st.namaTampil, sandi: v('s1') })).token;
+      } else {
+        token = (await API.panggil('masuk', { nama: st.namaTampil, sandi: v('s1') })).token;
+      }
+      API.simpanToken(token);
+      SAYA = await API.panggil('saya');
+      location.hash = SAYA.peran === 'guru' ? 'g' : (SAYA.karakter ? 'beranda' : 'karakter?awal=1');
+      jalankan();
+    } catch (err) {
+      sibuk(false);
+      if (err.kode === 'perlu_pasang') { st.langkah = 'pasang'; gambar(); }
+      if (err.kode === 'sudah_aktif') { st.langkah = 'sandi'; gambar(); }
+      if (err.kode === 'belum_aktif') { st.langkah = 'buat'; gambar(); }
+      galat(err.message);
+    }
   };
-  const hapus = document.getElementById('hapusTgl');
-  if (hapus) hapus.onclick = async () => {
-    if (!confirm(`Hapus semua absensi kelas ini tanggal ${fmtTgl(tgl)}?`)) return;
-    cek(await sb.from('absensi').delete().eq('kelas_id', kId).eq('tanggal', tgl));
-    belumSimpan = false; pesan('Dihapus'); rute();
-  };
-  ringkas();
+  gambar();
 }
 
-async function hRekap() {
-  const p = param(), kelas = await ambilKelas();
-  if (!kelas.length) { $isi.innerHTML = '<div class="kartu">Belum ada kelas.</div>'; return; }
-  const kId = p.k || kelasValid(kelas, localStorage.getItem('kelasTerakhir')), bln = p.b || bulanIni();
-  const [d1, d2] = rentangBulan(bln), namaK = kelas.find(k => String(k.id) === String(kId))?.nama || '';
-  const [siswa, abs] = await Promise.all([ambilSiswa(kId),
-    ambilSemua(() => sb.from('absensi').select('siswa_id,tanggal,status').eq('kelas_id', kId).gte('tanggal', d1).lte('tanggal', d2))]);
-  const tanggal = [...new Set(abs.map(a => a.tanggal))].sort();
-  const peta = {}; abs.forEach(a => (peta[a.siswa_id] ||= {})[a.tanggal] = a.status);
-  const baris = siswa.map((s, i) => {
-    const c = { H: 0, S: 0, I: 0, A: 0 }; tanggal.forEach(t => peta[s.id]?.[t] && c[peta[s.id][t]]++);
-    return { no: i + 1, s, c, tot: c.H + c.S + c.I + c.A };
+async function keluar() {
+  try { await API.panggil('keluar'); } catch (e) { /* tetap keluar di HP ini */ }
+  API.simpanToken(null); halMasuk();
+}
+
+/* ================= kerangka siswa ================= */
+function kerangkaSiswa(aktif, isi) {
+  const t = Tema.dariTingkat(tingkatSaya()), w = Tema.WARNA[t];
+  document.documentElement.style.setProperty('--acc', w[0]); document.documentElement.style.setProperty('--acc2', w[1]);
+  const N = [['beranda', 'rumah', 'Beranda'], ['belajar', 'buku', 'Belajar'], ['karakter', 'orang', 'Avatar'], ['akun', 'kunci', 'Akun']];
+  app.innerHTML = `<div class="kerangka"><main class="isi" id="isi">${isi}</main>
+   <nav class="nav" aria-label="Menu siswa">${N.map(([h, i, l]) => `<a href="#${h}" ${h === aktif ? 'aria-current="page"' : ''}>${ik(i)}${l}</a>`).join('')}</nav></div>`;
+  window.scrollTo(0, 0);
+  return $('#isi');
+}
+function daftarMpiSaya() {
+  const dirs = [...new Set(SAYA.kelas.flatMap(k => k.mapel))];
+  return (window.DAFTAR || []).filter(d => dirs.includes(d.dir));
+}
+async function ambilBelajar() { BELAJAR = await API.panggil('belajar'); return BELAJAR; }
+const urlMpi = id => `../rancangan/mpi/mpi.html?id=${encodeURIComponent(id)}&dari=pusat`;
+const avatarSaya = (o = {}) => ITEM.avatar(Object.assign({ dasar: SAYA.karakter || ITEM.DASAR.awal, label: 'Avatar ' + SAYA.nama }, o));
+
+/* ---------- beranda ---------- */
+async function halBeranda() {
+  const t = Tema.dariTingkat(tingkatSaya());
+  const isi = kerangkaSiswa('beranda', `
+   <section class="hero" id="hero"><div class="hi"><small>${esc(Tema.TEMPAT[t])} · ${esc(SAYA.kelas.map(k => k.nama).join(' · '))}</small><h1 id="sapa">Halo, ${esc(namaPanggil(SAYA.nama))}</h1></div>
+     <div class="av" id="heroAv">${avatarSaya()}</div>
+     <a class="kaca" href="#karakter" style="left:16px;bottom:18px">${ik('pensil')}Ubah avatar</a></section>
+   <section class="sec"><div class="kartu prog" id="prog"><div class="baris1"><b>MPI selesai</b><span>…</span></div><div class="bar"><i style="width:0"></i></div></div></section>
+   <section class="sec"><h2>Hari ini</h2><div id="hariIni">${muat()}</div></section>
+   <section class="sec"><h2>Menu</h2><div class="menu">
+     <a href="#belajar"><span class="ik c3">${ik('buku')}</span>Belajar</a>
+     <button data-segera="Tugas"><span class="ik c1">${ik('tugas')}</span>Tugas</button>
+     <button data-segera="Ujian"><span class="ik c2">${ik('ujian')}</span>Ujian</button>
+     <button data-segera="Nilai"><span class="ik c4">${ik('bintang')}</span>Nilai</button>
+     <button data-segera="Kehadiran"><span class="ik c5">${ik('kalender')}</span>Hadir</button></div></section>`);
+  const w = Tema.pasang($('#hero'), t, [$('#heroAv')]);
+  $('#sapa').textContent = Tema.sapaan(w) + ', ' + namaPanggil(SAYA.nama);
+  $$('[data-segera]', isi).forEach(b => b.onclick = () => toast(`Menu ${b.dataset.segera} segera hadir.`));
+  try {
+    const B = await ambilBelajar(), list = daftarMpiSaya(), semua = list.flatMap(d => d.items.map(it => Object.assign({ mapel: d.nama }, it)));
+    const sel = semua.filter(it => B.selesai.includes(it.id)).length, pr = semua.length ? Math.round(sel / semua.length * 100) : 0;
+    $('#prog').innerHTML = `<div class="baris1"><b>MPI selesai ${sel} dari ${semua.length}</b><span>${pr}%</span></div><div class="bar"><i style="width:${pr}%"></i></div>`;
+    const dibuka = semua.filter(it => B.buka[it.id]).sort((a, b) => (B.selesai.includes(a.id) - B.selesai.includes(b.id)) || (B.buka[b.id] - B.buka[a.id])).slice(0, 3);
+    $('#hariIni').innerHTML = dibuka.length ? dibuka.map(it => kartuMpi(it, B)).join('')
+      : `<div class="kartu kosong">Belum ada MPI yang dibuka guru.<br>Tunggu arahan guru di kelas.</div>`;
+  } catch (e) { $('#hariIni').innerHTML = `<div class="kartu kosong">${esc(e.message)}</div>`; }
+}
+function kartuMpi(it, B, denganNo) {
+  const sel = B.selesai.includes(it.id), buka = !!B.buka[it.id];
+  const pil = sel ? `<span class="pil ok">${ik('cek')}Selesai</span>` : buka ? '<span class="pil go">Mulai</span>' : `<span class="pil tunggu">${ik('kunci')}Terkunci</span>`;
+  const kiri = denganNo ? `<span class="no">${it.p}</span>` : `<span class="ik c3">${ik('buku')}</span>`;
+  const t = `<span class="t">${denganNo ? '' : `Pertemuan ${it.p} · `}${esc(it.judul)}<small>${esc(denganNo ? it.bab : it.mapel)}</small></span>`;
+  return buka || sel ? `<a class="baris" href="${urlMpi(it.id)}">${kiri}${t}${pil}</a>`
+    : `<button class="baris terkunci" data-kunci="1">${kiri}${t}${pil}</button>`;
+}
+
+/* ---------- belajar ---------- */
+async function halBelajar() {
+  const isi = kerangkaSiswa('belajar', `<div class="atas"><h1>Belajar</h1></div><div id="daftar">${muat()}</div>`);
+  try {
+    const B = await ambilBelajar(), list = daftarMpiSaya();
+    $('#daftar').innerHTML = list.map(d => {
+      const sel = d.items.filter(it => B.selesai.includes(it.id)).length;
+      return `<section class="sec"><h2>${esc(d.nama)}<small>${sel}/${d.items.length} selesai</small></h2>${d.items.map(it => kartuMpi(it, B, true)).join('')}</section>`;
+    }).join('') + '<p class="catatan" style="padding:12px 18px;text-align:center">MPI terbuka setelah guru membukanya di kelas.</p>';
+    $$('[data-kunci]', isi).forEach(b => b.onclick = () => toast('MPI ini belum dibuka guru.'));
+  } catch (e) { $('#daftar').innerHTML = `<div class="sec"><div class="kartu kosong">${esc(e.message)}</div></div>`; }
+}
+
+/* ---------- karakter ---------- */
+function halKarakter(p) {
+  const awal = p.get('awal') === '1' || !SAYA.karakter;
+  const DS = ITEM.DASAR, d = Object.assign({}, DS.awal, SAYA.karakter || {});
+  let tab = 'baju';
+  const html = `<div class="atas"><h1>${awal ? 'Buat karaktermu' : 'Ubah avatar'}</h1></div>
+   ${awal ? `<p class="catatan" style="padding:0 18px">Pilih baju, rambut, ekspresi, dan warna kulit. Bisa diubah lagi kapan saja.</p>` : ''}
+   <section class="sec"><div class="panggung" id="pg"></div>
+    <div class="tabs" role="tablist" id="tb"></div><div id="op"></div></section>
+   <div class="lengket ${awal ? 'tanpa-nav' : ''}"><button class="tb penuh" id="simpan">${awal ? 'Simpan & mulai' : 'Simpan'}</button></div>`;
+  let isi;
+  if (awal) { app.innerHTML = `<div class="kerangka"><main class="isi" style="padding-bottom:20px" id="isi">${html}</main></div>`; isi = $('#isi'); const t = Tema.dariTingkat(tingkatSaya()); document.documentElement.style.setProperty('--acc', Tema.WARNA[t][0]); }
+  else isi = kerangkaSiswa('karakter', html);
+  const BK = [['baju', 'Baju'], ['rambut', 'Rambut'], ['ekspresi', 'Ekspresi'], ['kulit', 'Kulit']];
+  const VB = { baju: '34 128 132 132', bawah: '34 128 132 132', rambut: '14 8 172 172', ekspresi: '38 60 124 92' };
+  const opsiAv = (k, i) => ITEM.avatar({ dasar: Object.assign({}, d, { [k]: i }), diam: 1, vb: VB[k] });
+  const grid = (list, k) => `<div class="opsi">${list.map((n, i) => `<button aria-pressed="${d[k] === i}" data-k="${k}" data-i="${i}">${opsiAv(k, i)}<span>${esc(n)}</span></button>`).join('')}</div>`;
+  const warna = (judul, list, k) => `<div class="warna"><span>${judul}</span>${list.map(([n, c], i) => `<button aria-label="${esc(n)}" title="${esc(n)}" aria-pressed="${d[k] === i}" data-k="${k}" data-i="${i}" style="background:${c}"></button>`).join('')}</div>`;
+  function gambar() {
+    $('#pg').innerHTML = ITEM.avatar({ dasar: d, label: 'Pratinjau avatar' });
+    $('#tb').innerHTML = BK.map(([k, l]) => `<button class="tab" role="tab" aria-selected="${tab === k}" data-tab="${k}">${l}</button>`).join('');
+    $('#op').innerHTML = tab === 'baju' ? grid(DS.BAJU, 'baju') + warna('Warna baju', DS.WARNA_BAJU, 'warnaBaju') + '<div class="warna"><span>Bawahan</span></div>' + grid(DS.BAWAH, 'bawah')
+      : tab === 'rambut' ? grid(DS.RAMBUT, 'rambut') + warna('Warna rambut', DS.WARNA_RAMBUT, 'warnaRambut')
+      : tab === 'ekspresi' ? grid(DS.EKSPRESI, 'ekspresi') : warna('Warna kulit', DS.KULIT, 'kulit');
+  }
+  isi.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.tab) { tab = b.dataset.tab; gambar(); }
+    else if (b.dataset.k) { d[b.dataset.k] = +b.dataset.i; gambar(); }
   });
-  $isi.innerHTML = `<h1>Rekap Absensi</h1><div class="kartu baris">
-      <div><label>Kelas</label><select id="rK">${pilihanKelas(kelas, kId)}</select></div>
-      <div><label>Bulan</label><input id="rB" type="month" value="${bln}"></div>
-      <button id="rX">Unduh Excel</button></div>
-    <p class="ket">${tanggal.length} pertemuan · geser tabel ke samping untuk melihat tanggal.</p>
-    <div class="tabel"><table><thead><tr><th>No</th><th>Nama</th>${tanggal.map(t => `<th class="c">${+t.slice(8)}</th>`).join('')}
-      <th class="c">H</th><th class="c">S</th><th class="c">I</th><th class="c">A</th><th class="c">%H</th></tr></thead><tbody>
-      ${baris.map(b => `<tr><td>${b.no}</td><td>${esc(b.s.nama)}</td>${tanggal.map(t => { const x = peta[b.s.id]?.[t] || ''; return `<td class="c b-${x}">${x || '·'}</td>`; }).join('')}
-        <td class="c">${b.c.H}</td><td class="c">${b.c.S}</td><td class="c">${b.c.I}</td><td class="c">${b.c.A}</td><td class="c">${persen(b.c.H, b.tot)}</td></tr>`).join('')
-      || `<tr><td colspan="${7 + tanggal.length}" class="ket">Tidak ada siswa.</td></tr>`}</tbody></table></div>`;
-  const ganti = () => { localStorage.setItem('kelasTerakhir', rK.value); location.hash = `rekap?k=${rK.value}&b=${rB.value}`; };
-  const rK = document.getElementById('rK'), rB = document.getElementById('rB');
-  rK.onchange = rB.onchange = ganti;
-  document.getElementById('rX').onclick = () => {
-    const [y, m] = bln.split('-');
-    unduhExcel(`absensi-${namaK.replace(/\s+/g, '_')}-${bln}.xlsx`, { [`Absensi ${namaK}`]: [
-      [`Rekap Absensi ${namaK} — ${BULAN[m - 1]} ${y}`], [],
-      ['No', 'NIS', 'Nama', ...tanggal.map(t => fmtTgl(t)), 'H', 'S', 'I', 'A', '% Hadir'],
-      ...baris.map(b => [b.no, b.s.nis, b.s.nama, ...tanggal.map(t => peta[b.s.id]?.[t] || ''), b.c.H, b.c.S, b.c.I, b.c.A,
-        b.tot ? Math.round(b.c.H / b.tot * 100) : ''])] });
+  $('#simpan').onclick = async () => {
+    const b = $('#simpan'); b.disabled = true; b.textContent = 'Menyimpan…';
+    try { SAYA.karakter = (await API.panggil('simpanKarakter', d)).karakter; toast('Avatar tersimpan'); ke('beranda'); }
+    catch (e) { toast(e.message); b.disabled = false; b.textContent = awal ? 'Simpan & mulai' : 'Simpan'; }
+  };
+  gambar();
+}
+
+/* ---------- akun ---------- */
+function halAkun() {
+  kerangkaSiswa('akun', `<div class="atas"><h1>Akun</h1></div>
+   <section class="sec"><div class="kartu" style="display:flex;gap:14px;align-items:center">
+     <div style="width:84px;flex:none">${avatarSaya({ diam: 1, vb: '14 8 172 172' })}</div>
+     <div><b style="font-size:17px">${esc(SAYA.nama)}</b><div class="catatan" style="margin:2px 0 0">${esc(SAYA.kelas.map(k => k.nama).join(' · '))}</div></div></div>
+     <p class="catatan">Lupa sandi? Minta guru menekan "Atur ulang", lalu masuk lagi dan buat sandi baru.</p></section>
+   <section class="sec"><button class="tb dua penuh" id="klr">${ik('keluar')}Keluar dari HP ini</button></section>`);
+  $('#klr').onclick = () => { if (confirm('Keluar dari akun di HP ini?')) keluar(); };
+}
+
+/* ================= guru ================= */
+function kerangkaGuru(aktif, isi) {
+  document.documentElement.style.setProperty('--acc', '#0b8fa8');
+  const N = [['g', 'rumah', 'Beranda'], ['g-akun', 'orang', 'Akun']];
+  app.innerHTML = `<div class="kerangka lebar"><main class="isi" id="isi">${isi}</main>
+   <nav class="nav" aria-label="Menu guru">${N.map(([h, i, l]) => `<a href="#${h}" ${h === aktif ? 'aria-current="page"' : ''}>${ik(i)}${l}</a>`).join('')}</nav></div>`;
+  window.scrollTo(0, 0);
+  return $('#isi');
+}
+async function halGuruBeranda() {
+  const w = Tema.waktu();
+  kerangkaGuru('g', `<div class="atas"><h1>${Tema.sapaan(w)}, Bapak/Ibu</h1></div>
+   <section class="sec"><h2>Kelas</h2><div id="kls">${muat()}</div></section>
+   <section class="sec"><div class="kartu"><b>Segera hadir</b><p class="catatan" style="margin-top:4px">Absensi, Nilai, Hadiah (misteri box), Tugas, Ujian, Jurnal, dan Rekap akan ditambahkan bertahap.</p></div></section>`);
+  try {
+    const r = await API.panggil('ringkasan');
+    $('#kls').innerHTML = `<div class="kelasgrid">${r.kelas.map(k => `<a class="kk" href="#g-kelas?id=${encodeURIComponent(k.id)}">
+      <b>${esc(k.nama)}</b><span>${k.jumlah} siswa · ${k.aktif} sudah buat sandi</span>
+      <div class="bar" style="margin-top:4px"><i style="width:${k.jumlah ? Math.round(k.aktif / k.jumlah * 100) : 0}%"></i></div>
+      <span>${k.dibuka} MPI dibuka</span></a>`).join('')}</div>`;
+  } catch (e) { $('#kls').innerHTML = `<div class="kartu kosong">${esc(e.message)}</div>`; }
+}
+
+async function halGuruKelas(p) {
+  const id = p.get('id'), tab = p.get('tab') === 'mpi' ? 'mpi' : 'siswa';
+  const k = SAYA.kelas.find(x => x.id === id);
+  if (!k) return ke('g');
+  const isi = kerangkaGuru('g', `<div class="atas"><a class="kembali" href="#g" aria-label="Kembali">${ik('kiri')}</a><h1>${esc(k.nama)}</h1></div>
+   <section class="sec"><div class="seg" role="group" aria-label="Bagian"><button data-tab="siswa" aria-pressed="${tab === 'siswa'}">Siswa</button><button data-tab="mpi" aria-pressed="${tab === 'mpi'}">MPI</button></div></section>
+   <div id="bag">${muat()}</div>`);
+  $$('[data-tab]', isi).forEach(b => b.onclick = () => ke(`g-kelas?id=${encodeURIComponent(id)}&tab=${b.dataset.tab}`));
+  return tab === 'mpi' ? guruMpi(k) : guruSiswa(k);
+}
+
+async function guruSiswa(k) {
+  const bag = $('#bag');
+  let data;
+  try { data = (await API.panggil('daftarSiswa', { kelas: k.id })).siswa; }
+  catch (e) { bag.innerHTML = `<div class="sec"><div class="kartu kosong">${esc(e.message)}</div></div>`; return; }
+  const aktif = data.filter(s => s.aktif).length;
+  bag.innerHTML = `<section class="sec"><div class="ringkas"><div class="kartu"><b>${data.length}</b><span>siswa</span></div><div class="kartu"><b>${aktif}</b><span>sudah buat sandi</span></div><div class="kartu"><b>${data.length - aktif}</b><span>belum masuk</span></div></div></section>
+   <section class="sec"><button class="tb penuh" id="tambah">${ik('tambah')}Tambah siswa</button><div id="formTambah"></div></section>
+   <section class="sec"><h2>Daftar siswa</h2>${data.length ? data.map(s => `<div class="kartu" style="padding:10px 12px;margin-top:8px" data-id="${esc(s.id)}">
+      <div style="display:flex;gap:10px;align-items:center"><span class="t" style="flex:1;font-weight:700">${esc(s.nama)}${s.kelasLain.length ? `<small style="display:block;color:var(--mute);font-weight:600;font-size:12.5px">Juga di ${esc(s.kelasLain.join(', '))}</small>` : ''}</span>
+      ${s.aktif ? `<span class="pil ok">${ik('cek')}Aktif</span>` : '<span class="pil tunggu">Belum buat sandi</span>'}
+      <button class="kembali" style="width:40px;height:40px;box-shadow:none;background:var(--soft)" data-menu aria-label="Pilihan untuk ${esc(s.nama)}">${ik('lagi')}</button></div>
+      <div class="aksi" hidden><button class="tb kecil dua" data-reset>Atur ulang sandi</button><button class="tb kecil bahaya" data-hapus>Hapus dari ${esc(k.nama)}</button></div></div>`).join('')
+      : '<div class="kartu kosong">Belum ada siswa. Tekan "Tambah siswa".</div>'}</section>`;
+  $('#tambah').onclick = () => formTambah(k);
+  bag.onclick = async e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const row = b.closest('[data-id]'); if (!row) return;
+    const s = data.find(x => x.id === row.dataset.id);
+    if (b.hasAttribute('data-menu')) { const a = $('.aksi', row); a.hidden = !a.hidden; return; }
+    if (b.hasAttribute('data-reset')) {
+      if (!confirm(`Atur ulang sandi ${s.nama}?\nSiswa akan keluar dari HP-nya dan membuat sandi baru saat masuk lagi.`)) return;
+      try { await API.panggil('aturUlang', { id: s.id }); toast('Sandi diatur ulang'); guruSiswa(k); } catch (err) { toast(err.message); }
+    }
+    if (b.hasAttribute('data-hapus')) {
+      if (!confirm(`Hapus ${s.nama} dari ${k.nama}?`)) return;
+      try { await API.panggil('hapusSiswa', { id: s.id, kelas: k.id }); toast('Siswa dihapus dari kelas'); guruSiswa(k); } catch (err) { toast(err.message); }
+    }
   };
 }
 
-async function hKelas() {
-  const p = param();
-  if (p.k) return hKelasDetail(p.k);
-  const [kelas, siswa] = await Promise.all([ambilKelas(),
-    ambilSemua(() => sb.from('profil').select('kelas_id').eq('peran', 'siswa'))]);
-  $isi.innerHTML = `<h1>Kelas & Siswa</h1>
-    <div class="kartu">${kelas.map(k => `<a class="siswa" style="color:inherit;text-decoration:none" href="#kelas?k=${k.id}">
-      <div class="nm"><b>${esc(k.nama)}</b><small>${esc(k.mapel || 'mapel belum diisi')}</small></div>
-      <span class="lencana">${siswa.filter(s => s.kelas_id === k.id).length} siswa</span> ›</a>`).join('') || '<p class="ket">Belum ada kelas.</p>'}</div>
-    <details class="kartu"><summary>+ Tambah kelas</summary>
-      <div class="baris"><div><label>Nama kelas</label><input id="kN" placeholder="X KEP"></div>
-      <div><label>Mapel</label><input id="kM" placeholder="KKA"></div><button id="kT">Tambah</button></div></details>
-    ${formImpor(kelas)}`;
-  document.getElementById('kT').onclick = async () => {
-    const nama = kN.value.trim().toUpperCase().replace(/\s+/g, ' '), mapel = kM.value.trim();
-    if (!nama) return pesan('Isi nama kelas');
-    const { error } = await sb.from('kelas').insert({ nama, mapel });
-    if (error) return pesan(error.code === '23505' ? 'Kelas sudah ada' : error.message, 4000);
-    pesan('Kelas ditambahkan'); rute();
-  };
-  const kN = document.getElementById('kN'), kM = document.getElementById('kM');
-  pasangImpor();
-}
-
-function formImpor(kelas, kunciKelas) {
-  return `<details class="kartu" ${kunciKelas ? '' : 'open'}><summary>📥 Impor siswa dari Excel</summary>
-    <p class="ket">Kolom yang dibaca: <b>NIS</b>, <b>Nama</b>, <b>JK</b> (L/P, boleh kosong), <b>Kelas</b> (boleh kosong jika memilih kelas di bawah).
-      Baris pertama berisi judul kolom. NIS yang sudah ada hanya diperbarui datanya.</p>
-    <button class="abu" id="iTemplat">Unduh templat Excel</button>
-    <label>Masukkan ke kelas</label><select id="iK">${pilihanKelas(kelas, kunciKelas, 'Ikuti kolom "Kelas" di file')}</select>
-    <label>File Excel (.xlsx / .xls / .csv)</label><input type="file" id="iF" accept=".xlsx,.xls,.csv">
-    <div id="iHasil"></div></details>`;
-}
-
-function bacaBaris(rows) {
-  const ix = rows.slice(0, 10).findIndex(r => r.some(c => /nama/i.test(String(c))));
-  if (ix < 0) throw new Error('Tidak menemukan kolom "Nama" di 10 baris pertama.');
-  const h = rows[ix].map(c => String(c).trim().toLowerCase());
-  const cari = (...re) => { for (const r of re) { const i = h.findIndex(x => r.test(x)); if (i >= 0) return i; } return -1; };
-  const c = { nis: cari(/^nis$/, /^nis\b/, /nis/), nama: cari(/^nama( siswa| lengkap)?$/, /nama/),
-    jk: cari(/^(jk|l\/p|lp)$/, /jenis kelamin|gender|kelamin/), kelas: cari(/^kelas$/, /kelas|rombel/) };
-  if (c.nis < 0) throw new Error('Tidak menemukan kolom "NIS".');
-  return rows.slice(ix + 1).map(r => {
-    const jk = String(r[c.jk] ?? '').trim().toUpperCase();
-    return { nis: normNis(r[c.nis]), nama: String(r[c.nama] ?? '').trim().replace(/\s+/g, ' '),
-      jk: /^(L|LAKI)/.test(jk) ? 'L' : /^(P|PEREMPUAN|W)/.test(jk) ? 'P' : '',
-      kelas: c.kelas >= 0 ? String(r[c.kelas] ?? '').trim() : '' };
-  }).filter(r => r.nis || r.nama);
-}
-
-function pasangImpor() {
-  document.getElementById('iTemplat').onclick = () => unduhExcel('templat-impor-siswa.xlsx',
-    { Siswa: [['NIS', 'Nama', 'JK', 'Kelas'], ['12345', 'Contoh Nama Siswa', 'P', 'X KEP']] });
-  document.getElementById('iF').onchange = async e => {
-    const f = e.target.files[0], out = document.getElementById('iHasil'); if (!f) return;
-    let data;
+function formTambah(k) {
+  const box = $('#formTambah');
+  box.innerHTML = `<div class="kartu" style="margin-top:10px"><div class="medan"><label for="tn">Nama siswa ${esc(k.nama)}</label>
+     <textarea id="tn" placeholder="Satu nama per baris. Bisa ditempel dari kolom Nama di Excel."></textarea>
+     <span class="bantu">Nama otomatis jadi huruf kapital. Siswa masuk dengan nama ini lalu membuat sandi sendiri.</span></div>
+     <div style="display:flex;gap:8px"><button class="tb" id="periksa">Periksa</button><button class="tb dua" id="batal">Batal</button></div><div id="pv" class="pratinjau"></div></div>`;
+  $('#batal').onclick = () => { box.innerHTML = ''; };
+  $('#tn').focus();
+  $('#periksa').onclick = async () => {
+    const nama = $('#tn').value.split(/\r?\n/).map(s => s.split('\t')[0].trim()).filter(Boolean);
+    if (!nama.length) return toast('Tulis minimal satu nama.');
+    $('#pv').innerHTML = muat('Memeriksa…');
     try {
-      const X = await xlsx(), wb = X.read(await f.arrayBuffer());
-      data = bacaBaris(X.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { header: 1, defval: '', raw: false }));
-    } catch (err) { out.innerHTML = `<p class="peringatan">${esc(err.message)}</p>`; return; }
-    const sel = document.getElementById('iK'), kelasPilih = sel.value ? sel.selectedOptions[0].text.split(' · ')[0] : '';
-    data.forEach(d => { if (kelasPilih) d.kelas = kelasPilih; });
-    const rusak = data.filter(d => !d.nis || !d.nama || !d.kelas);
-    out.innerHTML = `<p><b>${data.length}</b> baris terbaca${rusak.length ? `, <span class="b-A">${rusak.length} tidak lengkap (NIS/nama/kelas kosong) dan akan dilewati</span>` : ''}.</p>
-      <div class="tabel"><table><tr><th>NIS</th><th>Nama</th><th>JK</th><th>Kelas</th></tr>
-      ${data.slice(0, 8).map(d => `<tr><td>${esc(d.nis)}</td><td>${esc(d.nama)}</td><td>${d.jk}</td><td>${esc(d.kelas)}</td></tr>`).join('')}
-      ${data.length > 8 ? `<tr><td colspan="4" class="ket">… dan ${data.length - 8} lainnya</td></tr>` : ''}</table></div>
-      <p><button id="iGo">Simpan & buat akun</button></p>`;
-    document.getElementById('iGo').onclick = async ev => {
-      ev.target.disabled = true; ev.target.textContent = 'Menyimpan…';
-      const valid = data.filter(d => d.nis && d.nama && d.kelas);
-      valid.forEach(d => d.sandi = sandiAcak());
-      const lama = new Set((await ambilSemua(() => sb.from('profil').select('nis').not('nis', 'is', null))).map(x => x.nis));
-      let baru = 0, ubah = 0, gagal = [];
-      try {
-        for (let i = 0; i < valid.length; i += 40) {
-          const r = cek(await sb.rpc('simpan_siswa', { p_data: valid.slice(i, i + 40) }));
-          baru += r.baru; ubah += r.diperbarui; gagal.push(...r.gagal);
-          ev.target.textContent = `Menyimpan… ${Math.min(i + 40, valid.length)}/${valid.length}`;
-        }
-      } catch (err) { out.innerHTML += `<p class="peringatan">Berhenti karena galat: ${esc(err.message)}</p>`; }
-      const nisGagal = new Set(gagal.map(g => g.nis));
-      const akunBaru = valid.filter(d => !lama.has(d.nis) && !nisGagal.has(d.nis));
-      out.innerHTML = `<div class="peringatan"><b>Selesai.</b> Akun baru: ${baru} · diperbarui: ${ubah} · gagal: ${gagal.length}
-        ${gagal.map(g => `<br>• ${esc(g.nis)} ${esc(g.nama)}: ${esc(g.alasan)}`).join('')}</div>
-        ${akunBaru.length ? `<p><b>Penting:</b> unduh daftar sandi awal sekarang. Sandi tidak bisa dilihat lagi (bisa diatur ulang per siswa).</p>
-        <button id="iSandi">Unduh daftar akun & sandi (Excel)</button>` : ''}
-        <p><button class="abu" onclick="location.reload()">Muat ulang halaman</button></p>`;
-      const b = document.getElementById('iSandi');
-      if (b) b.onclick = () => unduhExcel(`akun-siswa-baru-${hariIni()}.xlsx`, {
-        Akun: [['NIS (untuk login)', 'Nama', 'Kelas', 'Sandi awal'], ...akunBaru.map(d => [d.nis, d.nama, d.kelas.toUpperCase(), d.sandi])] });
-    };
+      const h = (await API.panggil('cekImpor', { kelas: k.id, nama })).hasil;
+      const masuk = h.filter(x => !x.diKelas);
+      $('#pv').innerHTML = `<p class="catatan">${masuk.length} nama akan ditambahkan${h.length - masuk.length ? `, ${h.length - masuk.length} sudah ada di kelas ini` : ''}.</p>
+        ${h.map((x, i) => `<div class="baris" style="margin-top:6px"><span class="t">${esc(x.nama)}${x.diKelas ? '<small>Sudah ada di kelas ini (dilewati)</small>'
+          : x.ada.length ? `<small>Nama ini sudah ada di ${esc(x.ada.map(a => a.kelas.join(', ')).join(' / '))}</small>
+            <select data-i="${i}" aria-label="Pilihan untuk ${esc(x.nama)}"><option value="sama:${esc(x.ada[0].id)}">Siswa yang sama (ikut 2 kelas)</option><option value="baru">Siswa lain, nama kembar (diberi angka)</option></select>` : '<small>Baru</small>'}</span></div>`).join('')}
+        <button class="tb penuh" id="simpanT" style="margin-top:10px" ${masuk.length ? '' : 'disabled'}>Simpan ${masuk.length} siswa</button>`;
+      $('#simpanT') && ($('#simpanT').onclick = async () => {
+        const data = h.map((x, i) => {
+          if (x.diKelas) return null;
+          const sel = $(`select[data-i="${i}"]`, box);
+          if (sel && sel.value.startsWith('sama:')) return { mode: 'sama', id: sel.value.slice(5), nama: x.nama };
+          return { mode: 'baru', nama: x.nama };
+        }).filter(Boolean);
+        $('#simpanT').disabled = true; $('#simpanT').textContent = 'Menyimpan…';
+        try { const r = await API.panggil('imporSiswa', { kelas: k.id, data }); toast(`${r.baru} siswa baru${r.gabung ? `, ${r.gabung} ikut kelas ini` : ''}`); guruSiswa(k); }
+        catch (e) { toast(e.message); $('#simpanT').disabled = false; $('#simpanT').textContent = 'Simpan'; }
+      });
+    } catch (e) { $('#pv').innerHTML = `<p class="galat">${esc(e.message)}</p>`; }
   };
 }
 
-async function hKelasDetail(kId) {
-  const [kelas, siswa] = await Promise.all([ambilKelas(), ambilSiswa(kId)]);
-  const k = kelas.find(x => String(x.id) === String(kId));
-  if (!k) { location.hash = 'kelas'; return; }
-  $isi.innerHTML = `<p><a href="#kelas">‹ Semua kelas</a></p>
-    <h1>${esc(k.nama)} <small class="ket">${esc(k.mapel)}</small></h1>
-    <div class="kartu"><p class="ket">${siswa.length} siswa · ketuk nama untuk mengubah, atur ulang sandi, pindah kelas, atau hapus.</p>
-      ${siswa.map((s, i) => `<div class="siswa" data-id="${s.id}"><div class="nm"><b>${i + 1}. ${esc(s.nama)}</b>
-        <small>NIS ${esc(s.nis)} ${s.jk ? '· ' + s.jk : ''}</small><div class="atur"></div></div></div>`).join('') || '<p class="ket">Belum ada siswa.</p>'}
-      <p class="baris"><button class="abu" id="dX">Unduh daftar siswa</button></p></div>
-    <details class="kartu"><summary>+ Tambah satu siswa</summary>
-      <div class="baris"><div><label>NIS</label><input id="tN" inputmode="numeric"></div>
-      <div><label>Nama</label><input id="tNm"></div>
-      <div><label>JK</label><select id="tJ"><option value="">–</option><option>L</option><option>P</option></select></div>
-      <button id="tB">Tambah</button></div><div id="tHasil"></div></details>
-    ${formImpor(kelas, kId)}
-    <details class="kartu"><summary>⚙️ Pengaturan kelas</summary>
-      <div class="baris"><div><label>Nama kelas</label><input id="eN" value="${esc(k.nama)}"></div>
-      <div><label>Mapel</label><input id="eM" value="${esc(k.mapel)}"></div><button id="eS">Simpan</button></div>
-      <p><button class="merah" id="eH">Hapus kelas</button> <small class="ket">Hanya bisa jika kelas kosong.</small></p></details>`;
-  pasangImpor();
-  document.getElementById('dX').onclick = () => unduhExcel(`siswa-${k.nama.replace(/\s+/g, '_')}.xlsx`,
-    { [k.nama]: [['No', 'NIS', 'Nama', 'JK'], ...siswa.map((s, i) => [i + 1, s.nis, s.nama, s.jk || ''])] });
-  document.getElementById('tB').onclick = async () => {
-    const nis = normNis(document.getElementById('tN').value), nama = document.getElementById('tNm').value.trim();
-    if (!nis || !nama) return pesan('Isi NIS dan nama');
-    const sandi = sandiAcak();
-    try {
-      const r = cek(await sb.rpc('simpan_siswa', { p_data: [{ nis, nama, jk: document.getElementById('tJ').value, kelas: k.nama, sandi }] }));
-      document.getElementById('tHasil').innerHTML = r.gagal.length ? `<p class="peringatan">${esc(r.gagal[0].alasan)}</p>`
-        : r.baru ? `<p class="peringatan">Akun dibuat. Login: NIS <b>${esc(nis)}</b>, sandi awal <b>${sandi}</b> (catat sekarang). <button class="abu" onclick="location.reload()">Selesai</button></p>`
-        : `<p class="peringatan">NIS sudah ada — data siswa diperbarui dan dipindah ke kelas ini. <button class="abu" onclick="location.reload()">Selesai</button></p>`;
-    } catch (e) { pesan(e.message, 4000); }
-  };
-  document.getElementById('eS').onclick = async () => {
-    const { error } = await sb.from('kelas').update({ nama: eN.value.trim().toUpperCase().replace(/\s+/g, ' '), mapel: eM.value.trim() }).eq('id', kId);
-    error ? pesan(error.message, 4000) : (pesan('Tersimpan'), rute());
-  };
-  const eN = document.getElementById('eN'), eM = document.getElementById('eM');
-  document.getElementById('eH').onclick = async () => {
-    if (siswa.length) return pesan('Pindahkan/hapus siswanya dulu');
-    if (!confirm(`Hapus kelas ${k.nama} beserta riwayat absensinya?`)) return;
-    const { error } = await sb.from('kelas').delete().eq('id', kId);
-    error ? pesan(error.message, 4000) : (location.hash = 'kelas');
-  };
-  $isi.querySelectorAll('.siswa[data-id]').forEach(row => row.querySelector('b').onclick = () => {
-    const box = row.querySelector('.atur'); if (box.innerHTML) { box.innerHTML = ''; return; }
-    const s = siswa.find(x => x.id === row.dataset.id);
-    box.innerHTML = `<div class="baris"><div><label>Nama</label><input class="uN" value="${esc(s.nama)}"></div>
-      <div><label>JK</label><select class="uJ"><option value="">–</option><option ${s.jk === 'L' ? 'selected' : ''}>L</option><option ${s.jk === 'P' ? 'selected' : ''}>P</option></select></div>
-      <div><label>Kelas</label><select class="uK">${pilihanKelas(kelas, s.kelas_id)}</select></div></div>
-      <p class="baris"><button class="uS">Simpan</button><button class="abu uR">Atur ulang sandi</button><button class="merah uH">Hapus</button></p><div class="uHasil"></div>`;
-    box.querySelector('.uS').onclick = async () => {
-      const { error } = await sb.from('profil').update({ nama: box.querySelector('.uN').value.trim(),
-        jk: box.querySelector('.uJ').value || null, kelas_id: +box.querySelector('.uK').value }).eq('id', s.id);
-      error ? pesan(error.message, 4000) : (pesan('Tersimpan'), rute());
-    };
-    box.querySelector('.uR').onclick = async () => {
-      if (!confirm(`Atur ulang sandi ${s.nama}?`)) return;
-      const sandi = sandiAcak();
-      const { error } = await sb.rpc('atur_sandi_siswa', { p_siswa: s.id, p_sandi: sandi });
-      box.querySelector('.uHasil').innerHTML = error ? `<p class="peringatan">${esc(error.message)}</p>`
-        : `<p class="peringatan">Sandi baru <b>${esc(s.nama)}</b>: <b>${sandi}</b> (NIS ${esc(s.nis)}). Catat dan berikan ke siswa.</p>`;
-    };
-    box.querySelector('.uH').onclick = async () => {
-      if (!confirm(`Hapus akun ${s.nama} beserta seluruh absensinya? Tidak bisa dibatalkan.`)) return;
-      const { error } = await sb.rpc('hapus_siswa', { p_siswa: s.id });
-      error ? pesan(error.message, 4000) : (pesan('Siswa dihapus'), rute());
-    };
+async function guruMpi(k) {
+  const bag = $('#bag');
+  let r;
+  try { r = await API.panggil('daftarBuka', { kelas: k.id }); }
+  catch (e) { bag.innerHTML = `<div class="sec"><div class="kartu kosong">${esc(e.message)}</div></div>`; return; }
+  const list = (window.DAFTAR || []).filter(d => k.mapel.includes(d.dir));
+  bag.innerHTML = `<p class="catatan" style="padding:12px 18px 0">Nyalakan saklar untuk membuka MPI bagi siswa ${esc(k.nama)}. MPI yang tertutup terkunci di HP siswa.</p>` +
+    list.map(d => `<section class="sec"><h2>${esc(d.nama)}</h2>${d.items.map(it => {
+      const buka = !!r.buka[it.id], sel = r.selesai[it.id] || 0;
+      return `<div class="baris"><span class="no">${it.p}</span><span class="t">${esc(it.judul)}<small>${buka ? `Dibuka · ${sel}/${r.jumlah} siswa selesai` : esc(it.bab)}</small></span>
+        <a class="teks" href="../rancangan/mpi/mpi.html?id=${encodeURIComponent(it.id)}" target="_blank" rel="noopener" aria-label="Lihat MPI ${esc(it.judul)}">Lihat</a>
+        <button class="saklar" role="switch" aria-checked="${buka}" data-mpi="${esc(it.id)}" aria-label="Buka ${esc(it.judul)}"></button></div>`;
+    }).join('')}</section>`).join('');
+  $$('.saklar', bag).forEach(b => b.onclick = async () => {
+    const buka = b.getAttribute('aria-checked') !== 'true';
+    b.setAttribute('aria-checked', buka); b.disabled = true;
+    try { await API.panggil('bukaMpi', { kelas: k.id, mpi: b.dataset.mpi, buka }); toast(buka ? 'MPI dibuka untuk siswa' : 'MPI ditutup'); }
+    catch (e) { b.setAttribute('aria-checked', !buka); toast(e.message); }
+    b.disabled = false;
   });
 }
 
-// ================= SISWA =================
-async function hBeranda() {
-  const abs = await ambilSemua(() => sb.from('absensi').select('tanggal,status').eq('siswa_id', saya.id));
-  const c = { H: 0, S: 0, I: 0, A: 0 }; abs.forEach(a => c[a.status]++);
-  $isi.innerHTML = `<h1>Halo, ${esc(saya.nama)} 👋</h1>
-    <div class="kartu"><div class="ket">Kelas</div><b>${esc(saya.kelas?.nama || '-')}</b>
-      ${saya.kelas?.mapel ? `<div class="ket" style="margin-top:6px">Mapel</div><b>${esc(saya.kelas.mapel)}</b>` : ''}</div>
-    <h2>Kehadiran saya</h2>
-    <div class="grid">${Object.keys(c).map(x => `<div class="kartu"><div class="angka b-${x}">${c[x]}</div><div class="ket">${STATUS[x]}</div></div>`).join('')}</div>
-    <div class="kartu">Persentase hadir: <b>${persen(c.H, abs.length)}</b> dari ${abs.length} pertemuan. <a href="#kehadiran">Lihat rincian ›</a></div>
-    <p class="ket">Menu nilai, tugas, ujian, dan MPI akan menyusul.</p>`;
-}
-
-async function hKehadiran() {
-  const bln = param().b || bulanIni(), [d1, d2] = rentangBulan(bln);
-  const abs = cek(await sb.from('absensi').select('tanggal,status,keterangan').eq('siswa_id', saya.id)
-    .gte('tanggal', d1).lte('tanggal', d2).order('tanggal'));
-  $isi.innerHTML = `<h1>Kehadiran Saya</h1>
-    <div class="kartu"><label>Bulan</label><input id="kB" type="month" value="${bln}"></div>
-    <div class="kartu">${abs.map(a => `<div class="siswa"><div class="nm"><b>${fmtTgl(a.tanggal)}</b>${a.keterangan ? `<small>${esc(a.keterangan)}</small>` : ''}</div>
-      <span class="b-${a.status}">${STATUS[a.status]}</span></div>`).join('') || '<p class="ket">Belum ada catatan di bulan ini.</p>'}</div>`;
-  document.getElementById('kB').onchange = e => { location.hash = `kehadiran?b=${e.target.value}`; };
-}
-
-// ================= AKUN (guru & siswa) =================
-async function hAkun() {
-  $isi.innerHTML = `<h1>Akun</h1>
-    <div class="kartu"><div class="ket">Nama</div><b>${esc(saya.nama)}</b>
-      <div class="ket" style="margin-top:6px">${saya.peran === 'siswa' ? 'NIS' : 'Peran'}</div><b>${esc(saya.peran === 'siswa' ? saya.nis : 'Guru')}</b></div>
-    <form class="kartu" id="fSandi"><h2 style="margin-top:0">Ganti kata sandi</h2>
-      <label>Sandi baru (min. 6 karakter)</label><input type="password" id="s1" minlength="6" autocomplete="new-password" required>
-      <label>Ulangi sandi baru</label><input type="password" id="s2" minlength="6" autocomplete="new-password" required>
-      <p><button>Simpan sandi</button></p></form>`;
-  document.getElementById('fSandi').onsubmit = async e => {
-    e.preventDefault();
-    const a = document.getElementById('s1').value, b = document.getElementById('s2').value;
-    if (a !== b) return pesan('Sandi tidak sama');
-    const { error } = await sb.auth.updateUser({ password: a });
-    error ? pesan('Gagal: ' + error.message, 4000) : (pesan('Sandi diganti ✓'), e.target.reset());
-  };
+function halGuruAkun() {
+  kerangkaGuru('g-akun', `<div class="atas"><h1>Akun guru</h1></div>
+   <section class="sec"><div class="kartu"><b>Masuk sebagai guru</b><p class="catatan">Lupa sandi guru? Di Apps Script jalankan fungsi <b>lupaSandiGuru</b>, lalu pakai kode baru dari Log untuk membuat sandi lagi.</p></div></section>
+   <section class="sec"><button class="tb dua penuh" id="klr">${ik('keluar')}Keluar</button></section>`);
+  $('#klr').onclick = () => { if (confirm('Keluar dari akun guru di perangkat ini?')) keluar(); };
 }
 
 mulai();
+})();

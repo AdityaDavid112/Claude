@@ -1,7 +1,6 @@
-// Isi dari Supabase → Project Settings → API (atau Data API).
-// HANYA URL proyek dan kunci publik (anon / publishable). JANGAN kunci service_role.
+// Alamat server Apps Script: Terapkan → Kelola deployment → salin "URL aplikasi web" (berakhiran /exec).
+// Alamat ini BUKAN rahasia. JANGAN menaruh sandi atau kunci apa pun di file ini (repo publik).
 window.KONFIG = {
-  SUPABASE_URL: 'https://ISI-PROYEK-ANDA.supabase.co',
-  SUPABASE_KEY: 'ISI-KUNCI-ANON-ATAU-PUBLISHABLE',
+  API_URL: 'ISI-URL-APPS-SCRIPT',
   NAMA_SEKOLAH: 'SMKS Sentosa'
 };

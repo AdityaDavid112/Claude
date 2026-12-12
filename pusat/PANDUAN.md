@@ -1,45 +1,60 @@
-# Panduan Pasang — Pusat Pengajaran (Tahap 1)
+# Panduan Pasang — Pusat Pengajaran (Apps Script + Google Sheets)
 
-Semua langkah bisa dari HP (pakai browser Chrome, mode "Situs desktop" bila tombol terlalu kecil).
+Bagian Apps Script lebih mudah dikerjakan di laptop. Kalau memakai HP, buka Chrome dan aktifkan mode **Situs desktop**.
+Waktu yang dibutuhkan ±15 menit, cukup sekali.
 
-## 1. Buat proyek Supabase (sekali saja)
-1. Buka **supabase.com** → masuk dengan akun Google/GitHub → **New project**.
-2. Nama: `pusat-pengajaran`, Region: **Southeast Asia (Singapore)**, buat kata sandi database (simpan baik-baik) → **Create**.
+## 1. Buat tempat data (Google Sheet)
+1. Buka **sheets.new** dengan akun Google Bapak/Ibu.
+2. Beri nama, misalnya `Pusat Pengajaran – Data`.
+3. **Jangan bagikan** Sheet ini ke siapa pun, karena isinya data siswa.
 
-## 2. Pasang database
-1. Menu kiri **SQL Editor** → **New query**.
-2. Buka file `pusat/supabase/schema.sql` di GitHub → tombol **Copy raw file** → tempel ke SQL Editor → **Run**.
-3. Harus muncul "Success". (Boleh dijalankan ulang kapan saja, data tidak hilang.)
+## 2. Tempel kode server
+1. Di Sheet itu, buka menu **Ekstensi → Apps Script**.
+2. Hapus semua isi `Kode.gs` (atau `Code.gs`).
+3. Buka file `pusat/apps-script/Kode.gs` di GitHub, tekan **Copy raw file**, lalu tempel ke Apps Script.
+4. Tekan **Simpan** (ikon disket).
 
-## 3. Matikan pendaftaran bebas
-**Authentication → Sign In / Providers** (atau *Settings*) → matikan **Allow new users to sign up** → Save.
-Akun siswa dibuat guru dari web; orang luar tidak bisa mendaftar.
+## 3. Jalankan `pasang` (sekali saja)
+1. Di atas editor, pilih fungsi **`pasang`**, lalu tekan **Jalankan**.
+2. Google akan meminta izin. Pilih **Tinjau izin** → pilih akun → **Advanced/Lanjutan** → **Buka … (tidak aman)** → **Izinkan**.
+   Peringatan ini wajar untuk skrip buatan sendiri.
+3. Di **Log eksekusi** muncul `KODE PASANG GURU: XXXXXXXX`. Catat kodenya.
+4. Kembali ke Sheet. Di bawah muncul lembar baru: Kelas, Siswa, Sesi, Buka, Kemajuan.
 
-## 4. Buat akun guru
-1. **Authentication → Users → Add user → Create new user**: isi email & sandi Bapak/Ibu, centang **Auto Confirm User**.
-2. Kembali ke **SQL Editor**, jalankan (ganti email dan nama):
-   ```sql
-   select public.jadikan_guru('email-anda@gmail.com', 'Nama Bapak/Ibu');
-   ```
-   Hasil harus `OK: ... sekarang guru`.
+## 4. Terapkan sebagai aplikasi web
+1. Tekan **Terapkan → Deployment baru**, lalu tekan ikon roda gigi dan pilih **Aplikasi web**.
+2. Isi **Jalankan sebagai: Saya** dan **Yang memiliki akses: Siapa saja**.
+3. Tekan **Terapkan**, lalu salin **URL aplikasi web** (berakhiran `/exec`).
 
-## 5. Hubungkan web ke Supabase
-1. Supabase: **Project Settings → API** (atau *Data API*): salin **Project URL** dan kunci **anon public** / **publishable**.
-   ⚠️ Jangan pernah menyalin kunci **service_role / secret**.
-2. GitHub: buka `pusat/config.js` → ikon pensil (Edit) → isi `SUPABASE_URL` dan `SUPABASE_KEY` → **Commit changes**.
+URL ini **bukan rahasia** dan boleh dikirim ke Claude di chat. Tanpa sandi, orang lain tetap tidak bisa membuka data.
 
-## 6. Aktifkan GitHub Pages
-Repo → **Settings → Pages** → Source: *Deploy from a branch* → pilih branch utama, folder `/ (root)` → Save.
-Alamat web: `https://adityadavid112.github.io/Claude/pusat/` (muncul 1–2 menit setelah commit).
+## 5. Hubungkan web ke server
+Pilih salah satu:
+- **Kirim URL `/exec` ke Claude di chat**, nanti Claude yang memasukkannya. Atau
+- Buka `pusat/config.js` di GitHub → ikon pensil → isi `API_URL: 'https://script.google.com/macros/s/…/exec'` → **Commit changes**.
 
-## 7. Mulai pakai
-1. Masuk dengan email guru → menu **Kelas** → **Unduh templat Excel** (kolom NIS, Nama, JK, Kelas) → isi → impor.
-2. Setelah impor, **langsung unduh "Daftar akun & sandi"**. Sandi awal tidak bisa dilihat lagi (bisa diatur ulang per siswa).
-3. Siswa masuk dengan **NIS + sandi**, lalu boleh mengganti sandi di menu **Akun**.
-4. Absensi: menu **Absensi** → pilih kelas & tanggal → semua otomatis H, ketuk S/I/A → **Simpan**.
+## 6. Buka web (GitHub Pages)
+Halaman web ada di repo ini, di cabang yang sedang dikerjakan.
+1. Buka repo → **Settings → Pages**.
+2. Pilih Source **Deploy from a branch**, lalu pilih cabang yang berisi folder `pusat/`, folder `/ (root)`, lalu **Save**.
+   Kalau Pages sudah dipakai cabang `main` untuk presentasi, minta Claude menggabungkan cabang ke `main` lewat pull request.
+3. Alamat web: `https://adityadavid112.github.io/Claude/pusat/` (siap 1–2 menit setelah disimpan).
 
-## Catatan
-- Proyek Supabase Free **tertidur setelah 7 hari tidak dipakai** (mis. libur). Bangunkan: dashboard Supabase → proyek → **Restore/Resume**.
-- **Cadangan:** Beranda guru → **Unduh cadangan (Excel)**, rutin tiap akhir bulan. Simpan di tempat aman (data pribadi siswa).
-- Siswa lupa sandi: **Kelas** → pilih kelas → ketuk nama siswa → **Atur ulang sandi**.
-- Siswa naik kelas/pindah: ketuk nama → ganti **Kelas** → Simpan. Atau impor ulang Excel dengan kolom Kelas baru (NIS lama hanya diperbarui).
+## 7. Uji coba
+1. Buka alamat web → pilih **Guru** → **Pertama kali? Buat sandi guru** → isi kode pasang dan buat sandi (minimal 8 karakter).
+2. Tekan kartu kelas → **Tambah siswa** → tempel nama (satu per baris, bisa dari kolom Excel) → **Periksa** → **Simpan**.
+3. Pilih tab **MPI** → nyalakan saklar Pertemuan 1.
+4. **Keluar**, lalu pilih **Siswa** → ketik nama siswa → buat sandi → pilih karakter → beranda → **Belajar** → buka MPI.
+
+## Perawatan
+- **Setelah Kode.gs diubah:** Simpan → **Terapkan → Kelola deployment → Edit (pensil) → Versi: Versi baru → Terapkan**. URL tetap sama.
+- **Siswa lupa sandi:** di web guru, buka kelas → ⋯ di samping nama siswa → **Atur ulang sandi**. Siswa lalu masuk dan membuat sandi baru.
+- **Akun diambil teman** (karena login pertama tanpa kode): lakukan **Atur ulang** untuk siswa itu, lalu minta siswa yang benar segera masuk.
+- **Guru lupa sandi:** di Apps Script jalankan fungsi **`lupaSandiGuru`**. Kode baru muncul di Log, lalu buat sandi lagi lewat "Pertama kali".
+- **Cadangan data:** di Sheet, pilih **File → Buat salinan** secara berkala, misalnya tiap akhir bulan.
+
+## Untuk pengembang: uji tanpa Google
+```
+node pusat/uji/tiruan.js 8123      # tiruan server; kode pasang tercetak di konsol
+node pusat/uji/e2e.js              # uji alur lengkap dengan Playwright (guru → siswa → MPI)
+```

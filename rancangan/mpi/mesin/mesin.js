@@ -118,8 +118,8 @@ window.MPI=function(D){
  const P=D.tutup,tk=P.tiket;add(5,`${eb('Penutup')}<h2>Ingat hal-hal ini</h2><div class="card">${P.ring.map((t,i)=>`<div class="goal"><span class="n">${i+1}</span><span>${t}</span></div>`).join('')}</div>
   <h3>Tiket keluar</h3><p>${tk.q}</p><div class="exit" data-a="${tk.a}">${tk.o.map((o,i)=>`<button class="opt" data-i="${i}"><span class="k">${ABC[i]}</span>${o}</button>`).join('')}</div><div class="fb exitFb" data-e="${esc(tk.e||'')}"></div>
   <p class="note" style="margin-top:12px">${P.berikut?'Pertemuan berikutnya: '+P.berikut+'. ':''}Tutup dengan doa bersama.</p>`);
- add(5,`<div class="done"><div class="big" id="doneFace"></div><h2 style="margin-top:14px">MPI selesai!</h2><p class="lead">Kerja bagus hari ini. Box hadiahmu sudah dibuka dan itemnya tersimpan di koleksi avatar.</p><p class="note">Kemajuan tersimpan otomatis.</p></div>`);
- $('main').innerHTML=S.join('')+'<p class="sample">Contoh tampilan · jawaban tidak disimpan</p>';
+ add(5,`<div class="done"><div class="big" id="doneFace"></div><h2 style="margin-top:14px">MPI selesai!</h2>${window.DARI_PUSAT?'<p class="lead">Kerja bagus hari ini!</p><p class="note" id="simpanStatus">Menyimpan kemajuan…</p>':'<p class="lead">Kerja bagus hari ini. Box hadiahmu sudah dibuka dan itemnya tersimpan di koleksi avatar.</p><p class="note">Kemajuan tersimpan otomatis.</p>'}</div>`);
+ $('main').innerHTML=S.join('')+(window.DARI_PUSAT?'':'<p class="sample">Contoh tampilan · jawaban tidak disimpan</p>');
  pasang(D);};
 
 /* ===== Interaksi ===== */
@@ -176,7 +176,10 @@ function pasang(D){
   $('next').textContent=cur===0?'Mulai':last?'Selesaikan MPI':done?'Kembali ke Belajar':'Lanjut';
   location.hash='l'+cur;window.scrollTo({top:0,behavior:'smooth'});}
  $('prev').onclick=()=>go(cur-1);
- $('next').onclick=()=>{if(cur===scr.length-2){openBox();return;}if(cur===scr.length-1){location.href='index.html';return;}go(cur+1);};
+ $('next').onclick=()=>{if(cur===scr.length-2){if(window.DARI_PUSAT){go(cur+1);simpanPusat();return;}openBox();return;}if(cur===scr.length-1){MPI_KEMBALI();return;}go(cur+1);};
+ function simpanPusat(){const el=$('simpanStatus'),id=new URLSearchParams(location.search).get('id');if(!el)return;el.textContent='Menyimpan kemajuan…';
+  if(!window.API){el.textContent='Kemajuan tidak tersimpan (server belum terhubung).';return;}
+  API.panggil('mpiSelesai',{mpi:id}).then(()=>{el.textContent='Kemajuan tersimpan di akunmu.';}).catch(e=>{el.innerHTML='';el.append(e.message+' ');const b=document.createElement('button');b.className='chip';b.textContent='Coba lagi';b.onclick=simpanPusat;el.append(b);});}
  document.addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;if(e.key==='ArrowRight')$('next').click();if(e.key==='ArrowLeft')go(cur-1);});
  $('tayang').onclick=e=>{const on=document.body.classList.toggle('tayang');e.currentTarget.setAttribute('aria-pressed',on);toast(on?'Mode tayang: tampilkan dari HP guru ke proyektor':'Kembali ke tampilan siswa');};
  // misteri box

@@ -13,7 +13,7 @@
 <div class="app">
 <header>
  <div class="top">
-  <button class="ib" aria-label="Kembali ke Belajar" onclick="location.href='index.html'"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+  <button class="ib" aria-label="Kembali ke Belajar" onclick="MPI_KEMBALI()"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
   <div class="ttl"><small id="kecil"></small><b id="besar">Memuat…</b></div>
   <button class="tb" id="tayang" aria-pressed="false" title="Mode tayang untuk proyektor"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Tayang</button>
  </div>
@@ -59,6 +59,12 @@
 </div></div>
 </div>
 
+<script>
+/* Dibuka dari web pusat (?dari=pusat): kemajuan disimpan ke server, tombol kembali ke menu Belajar. */
+window.DARI_PUSAT=new URLSearchParams(location.search).get('dari')==='pusat';
+window.MPI_KEMBALI=function(){location.href=DARI_PUSAT?'../../pusat/#belajar':'index.html';};
+if(DARI_PUSAT)document.write('<script src="../../pusat/config.js"><\/script><script src="../../pusat/api.js"><\/script>');
+</script>
 <script src="mesin/ikon.js"></script>
 <script src="mesin/ilus.js"></script>
 <script src="mesin/mesin.js"></script>

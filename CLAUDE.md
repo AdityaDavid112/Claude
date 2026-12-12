@@ -94,11 +94,13 @@ Nilai Rapor per kelas (KKA X FAR/KEP, TI XI FAR/KEP, TI XII FAR/KEP), Rekap Nila
 **Rencana kerja:** bahas fitur semua tahap dulu → simpan keputusan di file ini → baru dibuat sekaligus di akhir setelah guru bilang "buat".
 
 - [x] Gambaran umum dan keputusan teknologi (awalnya Supabase, diganti Apps Script + Sheets; halaman di GitHub Pages)
-- [ ] Tahap 1 — DRAF kode lama berbasis **Supabase** (tidak dipakai lagi; tampilan `app.js`/`style.css` boleh dipakai ulang, bagian data & login harus ditulis ulang untuk Apps Script): login guru/siswa, kelas & siswa (impor Excel), absensi, rekap bulanan, dashboard, cadangan Excel
-  - Folder `pusat/`: `index.html`, `app.js` (SPA, rute `#hal?param`), `style.css`, `config.js` (URL + kunci publik), `supabase/schema.sql`, `PANDUAN.md`
-  - Tabel: `kelas`, `profil` (peran guru/siswa, nis, kelas_id), `absensi` (unik siswa_id+tanggal, status H/S/I/A). RPC: `simpan_siswa`, `atur_sandi_siswa`, `hapus_siswa`; `jadikan_guru` hanya dari SQL Editor
-  - Login siswa = email bayangan `nis@siswa.smkssentosa.local` (sama di `app.js` dan `email_siswa()`)
-  - [ ] Guru memasang mengikuti `pusat/PANDUAN.md` lalu uji login asli
+- [ ] **Tahap 1 — versi uji LOGIN SELESAI dibuat (Apps Script), menunggu guru memasang & mencoba:**
+  - `pusat/apps-script/Kode.gs` (server; lembar Kelas, Siswa, Sesi, Buka, Kemajuan; fungsi editor `pasang`, `lupaSandiGuru`; rahasia di Script Properties; sandi di-hash heksadesimal; batas 5× salah/5 menit; sesi 180 hari). Kelas & mapel awal ada di `KELAS_AWAL`.
+  - Web: `pusat/index.html`, `app.js` (rute: siswa `#beranda #belajar #karakter #akun`, guru `#g #g-kelas?id=&tab=siswa|mpi #g-akun`), `api.js` (POST text/plain), `config.js` (`API_URL` = URL /exec, bukan rahasia), `tema.js` (pemandangan X/XI/XII dari rancangan beranda), `style.css`.
+  - Guru login: sandi guru; pertama kali pakai **kode pasang** dari Log `pasang()`. Guru: kartu kelas → Siswa (tambah dengan tempel nama + pratinjau kembar/ikut 2 kelas, ⋯ Atur ulang/Hapus) dan MPI (saklar buka/tutup per kelas, jumlah selesai).
+  - MPI dibuka dari web dengan `mpi.html?id=..&dari=pusat`: selesai → `mpiSelesai` tersimpan; tanpa `dari` tetap mode contoh.
+  - Uji: `node pusat/uji/tiruan.js` (tiruan Apps Script+Sheets) dan `node pusat/uji/e2e.js` (alur lengkap, lulus). Absensi, nilai, hadiah, tugas, ujian belum dibuat.
+  - [ ] Guru memasang mengikuti `pusat/PANDUAN.md` (Sheet → Apps Script → pasang → Terapkan → URL ke config.js → GitHub Pages) lalu uji login asli
 - [x] Tahap 2: **rencana sistem & tampilan** — SELESAI dibahas (belum dibuat)
   - Ide 1 — **Avatar 3D siswa** (disetujui): siswa membuat avatar sendiri, tampil di beranda siswa; dapat item (tampilan, latar/bingkai, lencana, gelar) dari kehadiran, tugas tepat waktu, nilai ≥ KKTP, remedial tuntas, nilai naik, MPI, project; guru bisa memberi item manual.
   - Aturan: **tanpa item buruk** (nilai kurang = belum dapat item), tanpa papan peringkat nilai, tingkat item Perunggu/Perak/Emas (lihat misteri box), tema jurusan (KEP/FAR, PPLG), item musiman. Avatar boleh dilihat teman sekelas.
