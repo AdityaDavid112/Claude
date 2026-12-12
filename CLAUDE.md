@@ -88,6 +88,15 @@ Nilai Rapor per kelas (KKA X FAR/KEP, TI XI FAR/KEP, TI XII FAR/KEP), Rekap Nila
 - Mulai kosong di semester 2 (data nilai/kehadiran smt 1 tidak diimpor).
 - Di file: kehadiran = 20% nilai rapor (kelas selain PPLG: PSAS 50, UH 30, Kehadiran 20); Sakit/Izin/Dispen dihitung ½ hadir.
 
+## Dokumen di repo (hasil chat-chat sebelumnya)
+
+- **Cabang gabungan terbaru:** `claude/inspiring-lamport-7v3b02` (semua cabang lama sudah digabung ke sini per 12-12-2026). Sesi baru: ambil cabang ini dulu.
+- `modul-ajar/Template_Modul_Ajar_SMKS_Sentosa_Cilawu.docx`: template modul ajar sekolah (kop, tanda tangan kepala sekolah).
+- `modul-ajar/PPLG-Kelas-X/`: 36 modul ajar X PPLG (6 elemen × TP x.1–x.6), Prota, Promes, KKTP, dan workbook pengolahan nilai 2026/2027.
+- `LK_SPMI_RKT_SMKS_Sentosa_Cilawu_Perbaikan.xlsx`: LK SPMI RKT sekolah (versi perbaikan).
+- `rancangan/`: purwarupa Tahap 2 (avatar 2D, beranda siswa per tingkat).
+- `pusat/`: draf kode web Tahap 1. `presentasi/`: presentasi sekolah.
+
 ## Progres
 
 **Rencana kerja:** bahas fitur semua tahap dulu → simpan keputusan di file ini → baru dibuat sekaligus di akhir setelah guru bilang "buat".
@@ -127,3 +136,4 @@ Materi ajar:
   - Jawaban dikirim ke **Database MPI bersama (Apps Script)**; setelah kirim kuis/ulangan siswa melihat **skor + benar/salah per soal, tanpa kunci**.
   - Bentuk: **web baru terpisah** di repo publik baru yang dibuat guru (nama menunggu guru), GitHub Pages.
   - Perlu dari guru: nama repo baru + URL/format Apps Script Database MPI bersama.
+  - Gaya tampilan: tanyakan guru apakah MPI mengikuti gaya tema kelas X Tahap 2 ("Pulau Pemula", biru laut, Plus Jakarta Sans, modern-dewasa, tidak kekanak-kanakan).

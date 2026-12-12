@@ -6,7 +6,7 @@ lalu isinya diganti dari data modul (lihat isi_modul_*.py).
 
 Pakai:  python3 susun_modul.py CETAKAN.docx FOLDER_KELUARAN [nomor TP ...]
 CETAKAN = modul X PPLG yang sudah jadi, misalnya:
-  git show origin/ccr-2890fdf1-wu4vri:modul-ajar/PPLG-Kelas-X/MA_02_K3LH_TP2.6.docx > cetakan.docx
+  modul-ajar/PPLG-Kelas-X/MA_02_K3LH_TP2.6.docx
 """
 import copy
 import sys
