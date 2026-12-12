@@ -83,6 +83,7 @@ Nilai Rapor per kelas (KKA X FAR/KEP, TI XI FAR/KEP, TI XII FAR/KEP), Rekap Nila
 - Mapel: X FAR/KEP = Koding dan Kecerdasan Artifisial; X PPLG = produktif (Pemrograman Berorientasi Objek, Perkembangan Dunia Kerja PPLG, Proses Bisnis PPLG); XI & XII = Teknologi Informatika.
 - X PPLG: 3 mapel terpisah (nilai per mapel), **absensi digabung** (satu per pertemuan).
 - Absensi: status H/S/I/A (Dispen dicatat sebagai Izin). 1 pertemuan = 1 absen. Nilai kehadiran = (H + ½(S+I)) ÷ jumlah pertemuan × 100.
+- Absensi hanya diisi guru, tampilan **ceklis per siswa** tiap pertemuan: centang = hadir (ada "Centang semua"); yang tidak dicentang pilih S/I/A.
 - Hari libur: jadwal mengajar per kelas; tombol "Tidak ada pembelajaran" + alasan (libur nasional, kegiatan sekolah, guru berhalangan, lainnya); libur semua kelas sekaligus (satu tanggal/rentang). Tanggal libur/kosong tidak dihitung pertemuan.
 - Mulai kosong di semester 2 (data nilai/kehadiran smt 1 tidak diimpor).
 - Di file: kehadiran = 20% nilai rapor (kelas selain PPLG: PSAS 50, UH 30, Kehadiran 20); Sakit/Izin/Dispen dihitung ½ hadir.
