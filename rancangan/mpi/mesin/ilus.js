@@ -7,6 +7,9 @@ const LATAR={x:['#e6f6f8','#bfe4ec','#0a7f97'],xi:['#fdf0e4','#f6d2b4','#c0601e'
 const GELAP={x:['#17323d','#0b1d25','#9fe3ee'],xi:['#3a2418','#1c120c','#ffcf9e'],xii:['#241b44','#110c26','#cbb8ff']};
 const tl=(x,y,s,ik,w)=>ic(ik,w).replace('<svg ',`<svg x="${x}" y="${y}" width="${s}" height="${s}" `);
 const tw=(t,fs)=>String(t).length*fs*.56;
+const hpTeks=tx=>{tx=String(tx);if(tx.length<=21)return `<text x="22" y="12.2" font-size="7.5" font-weight="700" fill="#10212b" ${F}>${esc(tx)}</text>`;
+ const w=tx.split(' ');let a='',i=0;while(i<w.length&&(a+' '+w[i]).trim().length<=Math.ceil(tx.length/2))a=(a+' '+w[i++]).trim();if(!a)a=w[i++];const b=w.slice(i).join(' ');
+ return `<text font-size="6.3" font-weight="700" fill="#10212b" ${F}><tspan x="22" y="8">${esc(a)}</tspan><tspan x="22" y="15.2">${esc(b)}</tspan></text>`;};
 function bg(t,h,id){const c=LATAR[t]||LATAR.x;
  return `<defs><linearGradient id="${id}b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient>
  <filter id="${id}s" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="4.5" flood-color="${c[2]}" flood-opacity=".2"/></filter></defs>
@@ -101,7 +104,7 @@ uml(d,t){const id='u'+(N++),K=d.kelas,c=(LATAR[t]||LATAR.x)[2];
 hp(d,t){const id='h'+(N++),h=190,c=(LATAR[t]||LATAR.x)[2],R=d.baris||[];
  return svg(h,d.label||d.judul||'Tampilan aplikasi',bg(t,h,id)+`<g filter="url(#${id}s)" transform="translate(${d.kiri?28:116} 10)"><rect width="128" height="176" rx="20" fill="#14232b"/><rect x="6" y="6" width="116" height="164" rx="15" fill="#f6fafb"/>
  <rect x="48" y="10" width="32" height="5" rx="2.5" fill="#14232b"/><rect x="6" y="20" width="116" height="26" fill="${c}"/><text x="14" y="37" font-size="9.5" font-weight="800" fill="#fff" ${F}>${esc(d.judul||'')}</text>
- ${R.slice(0,5).map(([ik,tx,w],i)=>`<g transform="translate(12 ${54+i*22})"><rect width="104" height="18" rx="6" fill="#fff"/>${tl(3,2,14,ik,w||'teal')}<text x="22" y="12.2" font-size="7.5" font-weight="700" fill="#10212b" ${F}>${esc(tx)}</text></g>`).join('')}
+ ${R.slice(0,5).map((r,i)=>{let [ik,w,tx]=r;if(!WARNA[w]){tx=r[1];w=r[2];}return `<g transform="translate(12 ${54+i*22})"><rect width="104" height="18" rx="6" fill="#fff"/>${tl(3,2,14,ik,w||'teal')}${hpTeks(tx)}</g>`;}).join('')}
  ${d.tombol?`<rect x="18" y="${58+Math.min(R.length,5)*22}" width="92" height="18" rx="9" fill="${c}"/><text x="64" y="${70+Math.min(R.length,5)*22}" text-anchor="middle" font-size="8" font-weight="800" fill="#fff" ${F}>${esc(d.tombol)}</text>`:''}</g>`
  +(d.kiri?(d.catatan||[]).map(([ik,l,w],i)=>`<g filter="url(#${id}s)" transform="translate(180 ${20+i*52})"><rect width="164" height="42" rx="13" fill="#fff"/>${tl(7,7,28,ik,w||'amber')}<text x="42" y="25" font-size="9.5" font-weight="800" fill="#10212b" ${F}>${esc(l)}</text></g>`).join(''):''));},
 
