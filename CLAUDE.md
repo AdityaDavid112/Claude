@@ -60,6 +60,7 @@ Nilai Rapor per kelas (KKA X FAR/KEP, TI XI FAR/KEP, TI XII FAR/KEP), Rekap Nila
 
 ## Kebiasaan kerja
 
+- **Bahas fitur dulu, jangan langsung membuat.** Setiap tahap: diskusikan rincian fitur dengan guru → tunggu perintah "buat" → baru menulis kode.
 - Setelah mengubah Apps Script, guru harus: Simpan → jalankan fungsi bila perlu → **Terapkan → Kelola deployment → Edit → Versi baru → Terapkan**.
 - Uji perubahan dengan tiruan server sebelum meminta guru memasang.
 - Jangan tampilkan nilai atau kunci jawaban ke siswa kecuali diminta.
@@ -75,7 +76,7 @@ Nilai Rapor per kelas (KKA X FAR/KEP, TI XI FAR/KEP, TI XII FAR/KEP), Rekap Nila
 ## Progres
 
 - [x] Gambaran umum dan keputusan teknologi (Supabase + GitHub Pages)
-- [x] Tahap 1 (kode selesai, diuji dengan Postgres + tiruan Supabase): login guru/siswa, kelas & siswa (impor Excel), absensi, rekap bulanan, dashboard, cadangan Excel
+- [ ] Tahap 1 — DRAF kode sudah ada (dibuat sebelum fitur dibahas; perlu dibahas dulu, lalu disesuaikan): login guru/siswa, kelas & siswa (impor Excel), absensi, rekap bulanan, dashboard, cadangan Excel
   - Folder `pusat/`: `index.html`, `app.js` (SPA, rute `#hal?param`), `style.css`, `config.js` (URL + kunci publik), `supabase/schema.sql`, `PANDUAN.md`
   - Tabel: `kelas`, `profil` (peran guru/siswa, nis, kelas_id), `absensi` (unik siswa_id+tanggal, status H/S/I/A). RPC: `simpan_siswa`, `atur_sandi_siswa`, `hapus_siswa`; `jadikan_guru` hanya dari SQL Editor
   - Login siswa = email bayangan `nis@siswa.smkssentosa.local` (sama di `app.js` dan `email_siswa()`)
