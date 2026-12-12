@@ -73,7 +73,7 @@ Nilai Rapor per kelas (KKA X FAR/KEP, TI XI FAR/KEP, TI XII FAR/KEP), Rekap Nila
 - Uji secara terarah (bagian yang berubah saja). Jangan memakai subagent kecuali diminta.
 - Beri tahu guru untuk **membuka sesi baru** saat: satu tahap selesai, berpindah ke fitur lain, atau percakapan sudah panjang. Sebelumnya, perbarui Progres dan push.
 
-## Keputusan fitur Tahap 1 (sedang dibahas)
+## Keputusan fitur Tahap 1 (SELESAI dibahas, belum dibuat)
 
 - Repo ini **publik**: jangan pernah memasukkan nama/NIS/sandi siswa ke repo. Data siswa hanya masuk Supabase.
 - Guru pengguna hanya satu (pemilik repo).
@@ -89,6 +89,8 @@ Nilai Rapor per kelas (KKA X FAR/KEP, TI XI FAR/KEP, TI XII FAR/KEP), Rekap Nila
 - Di file: kehadiran = 20% nilai rapor (kelas selain PPLG: PSAS 50, UH 30, Kehadiran 20); Sakit/Izin/Dispen dihitung ½ hadir.
 
 ## Progres
+
+**Rencana kerja:** bahas fitur semua tahap dulu → simpan keputusan di file ini → baru dibuat sekaligus di akhir setelah guru bilang "buat".
 
 - [x] Gambaran umum dan keputusan teknologi (Supabase + GitHub Pages)
 - [ ] Tahap 1 — DRAF kode sudah ada (dibuat sebelum fitur dibahas; perlu dibahas dulu, lalu disesuaikan): login guru/siswa, kelas & siswa (impor Excel), absensi, rekap bulanan, dashboard, cadangan Excel
