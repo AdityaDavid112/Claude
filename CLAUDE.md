@@ -119,11 +119,16 @@ Nilai Rapor per kelas (KKA X FAR/KEP, TI XI FAR/KEP, TI XII FAR/KEP), Rekap Nila
   - **96 MPI SELESAI dibuat** (6 mapel × 16 pertemuan) di `rancangan/mpi/`: `mpi.html?id=<mapel>/pNN` (pemutar), `index.html` (daftar), `daftar.js` (dibuat ulang dengan `node rancangan/mpi/buat-daftar.js` setiap menambah isi), `mesin/` (ikon.js, ilus.js ilustrasi SVG, mesin.js, gaya.css), `isi/<mapel>/pNN.js` (satu file per pertemuan, memanggil `MPI({...})`). Folder mapel: kka-x, pplg-x-pbo, pplg-x-dunia-kerja, pplg-x-proses-bisnis, ti-xi, ti-xii. Teks panjang di ilustrasi hp/banding otomatis 2 baris.
   - **Tugas** hanya di sebagian MPI (individu / kelompok): KKA p13 / p02 p06 p09 p15; PBO p04 p06 p11 p14 / p15 p16; Dunia Kerja p07 p08 p12 / p05 p14 p16; Proses Bisnis p12 p14 / p05 p10 p16; TI XI p09 p11 / p05 p07 p15 p16; TI XII p15 p16 / p03 p10 p12. Bentuk kumpul: foto, ketik, atau tautan.
   - Berikutnya: guru memeriksa isi MPI (artifact "MPI Semester 2", slug f280e70c-b54b-439d-a554-4ab6561a23ac).
-- [ ] **Penilaian & rekap (sedang dibahas):**
+- [x] **Penilaian & rekap — SELESAI dibahas (belum dibuat):**
   - Nilai rapor = komponen **Sumatif (PSAS) + Ulangan Harian (= sumatif tiap bab di MPI) + Tugas + Kehadiran**; **bobot diatur guru** di Pengaturan, **satu bobot untuk semua mapel** (termasuk 3 mapel X PPLG, dihitung terpisah per mapel). Nilai sumatif bab = tes tertulis 40% + praktik 60%.
   - Cek pemahaman MPI (formatif) **tidak** masuk rapor (hanya umpan balik/box).
   - Remedial: guru isi nilai bebas, sistem simpan nilai asli; nilai remedial yang dipakai di rapor.
   - Tugas kelompok: satu nilai untuk semua anggota (bisa diubah per anggota). Kelompok: guru buat/acak **atau** dibuka agar siswa bergabung sendiri; guru bisa memindahkan anggota.
+  - Tugas tidak dikumpulkan sampai tenggat: **kosong**, ditandai "Belum mengumpulkan" + masuk Perlu tindakan; saat rekap guru pilih beri 0 atau susulan.
+  - Draf deskripsi rapor dari **nilai per bab** (tertinggi → "Menunjukkan penguasaan yang baik dalam …", terendah → "Perlu bantuan dalam …"), bisa diedit guru.
+  - Ekspor: **Excel siap e-Rapor** saja (No, NIS, Nama, Nilai akhir, Deskripsi capaian).
+  - Nilai akhir dibulatkan **selalu ke atas** (74,1 → 75).
   - Nilai Saya: sudah diputuskan di Tahap 2 (angka nilai yang dibuka guru + Tuntas/Belum + info remedial, tanpa peringkat).
+- [ ] **Berikutnya dibahas:** Tahap 3 — ujian (termasuk PSAS & sumatif bab), remedial otomatis
 - [ ] Tahap 3: ujian, remedial otomatis, MPI
 - [ ] Tahap 4: project, jurnal mengajar, deskripsi rapor
