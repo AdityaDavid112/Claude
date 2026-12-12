@@ -105,4 +105,7 @@ Nilai Rapor per kelas (KKA X FAR/KEP, TI XI FAR/KEP, TI XII FAR/KEP), Rekap Nila
 
 Materi ajar:
 - [x] Draf CP-TP-ATP KKA X semester 2 (`materi/kka-x/cp-tp-atp-semester-2.md`), TP 10–18
-- [ ] Modul ajar KKA X semester 2 (TP 10–18). Semester 1 tidak perlu dibuat.
+- [x] Modul ajar KKA X semester 2 TP 10–18 (`materi/kka-x/modul-ajar/`, 9 file Word, format template sekolah). Penyusun: ADITYA DAVID HERMAWAN, S.Tr.I.Kom (NUPTK dikosongkan). 2 JP/minggu; TP 3 JP dibagi 2+1 / 1+2 JP. Semester 1 tidak perlu dibuat.
+  - Semua di HP (tanpa komputer): Python di Pydroid 3/editor daring (templat isian), Google Sheets, Teachable Machine. Data fiktif konteks kesehatan/farmasi.
+  - Dibuat ulang dengan `materi/kka-x/alat/susun_modul.py` (isi di `isi_modul_ap/ad/ppka.py`; cetakan gaya = modul X PPLG, lihat docstring).
+  - [ ] Guru mengecek isi (terutama teks CP resmi dan fakta kesehatan), lalu mengisi tautan MPI
