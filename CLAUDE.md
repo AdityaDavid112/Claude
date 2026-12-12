@@ -98,6 +98,7 @@ Nilai Rapor per kelas (KKA X FAR/KEP, TI XI FAR/KEP, TI XII FAR/KEP), Rekap Nila
   - Tabel: `kelas`, `profil` (peran guru/siswa, nis, kelas_id), `absensi` (unik siswa_id+tanggal, status H/S/I/A). RPC: `simpan_siswa`, `atur_sandi_siswa`, `hapus_siswa`; `jadikan_guru` hanya dari SQL Editor
   - Login siswa = email bayangan `nis@siswa.smkssentosa.local` (sama di `app.js` dan `email_siswa()`)
   - [ ] Guru memasang mengikuti `pusat/PANDUAN.md` lalu uji login asli
-- [ ] Tahap 2: penilaian & rekap, Nilai Saya
+- [ ] Tahap 2: **rencana sistem & tampilan** (guru punya ide — dengarkan dulu, jangan langsung mengusulkan/membuat)
+- [ ] Tahap berikutnya: penilaian & rekap, Nilai Saya
 - [ ] Tahap 3: ujian, remedial otomatis, MPI
 - [ ] Tahap 4: project, jurnal mengajar, deskripsi rapor
