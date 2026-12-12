@@ -1,0 +1,54 @@
+:root{--u:#0f766e;--u2:#ccfbf1;--t:#1f2937;--a:#6b7280;--g:#e5e7eb;--bg:#f3f4f6;
+--H:#16a34a;--S:#2563eb;--I:#d97706;--A:#dc2626}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--t);background:var(--bg);font-size:16px}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:8px;
+ padding:10px 14px;background:var(--u);color:#fff}
+header .judul{display:flex;flex-direction:column;line-height:1.2}
+header small{opacity:.85;font-size:13px}
+main{max-width:900px;margin:0 auto;padding:14px 12px 96px}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:5;display:flex;background:#fff;border-top:1px solid var(--g);
+ padding-bottom:env(safe-area-inset-bottom)}
+nav a{flex:1;text-align:center;padding:9px 2px 8px;color:var(--a);text-decoration:none;font-size:12px}
+nav a span{display:block;font-size:20px;line-height:1.1}
+nav a.aktif{color:var(--u);font-weight:600}
+h1{font-size:20px;margin:4px 0 12px}h2{font-size:17px;margin:18px 0 8px}
+.kartu{background:#fff;border-radius:12px;padding:14px;margin-bottom:12px;box-shadow:0 1px 2px #0001}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.angka{font-size:26px;font-weight:700;color:var(--u)}.ket{color:var(--a);font-size:13px}
+label{display:block;font-size:14px;color:var(--a);margin:10px 0 4px}
+input,select,textarea{width:100%;font:inherit;padding:10px;border:1px solid #d1d5db;border-radius:8px;background:#fff}
+button,.tombol{font:inherit;border:0;border-radius:8px;padding:10px 14px;background:var(--u);color:#fff;cursor:pointer;
+ display:inline-block;text-decoration:none}
+button:disabled{opacity:.5}
+.tipis{background:transparent;border:1px solid currentColor;color:inherit;padding:6px 10px}
+.abu{background:#e5e7eb;color:var(--t)}.merah{background:var(--A)}
+.baris{display:flex;gap:8px;flex-wrap:wrap;align-items:end}.baris>*{flex:1;min-width:130px}
+.baris>button{flex:0 0 auto}
+.lebar{width:100%}
+.tabel{overflow-x:auto;background:#fff;border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--g);text-align:left;white-space:nowrap}
+th{background:#f9fafb;position:sticky;top:0}td.c,th.c{text-align:center}
+.siswa{display:flex;align-items:center;gap:8px;padding:10px 4px;border-bottom:1px solid var(--g)}
+.siswa .nm{flex:1;min-width:0}.siswa .nm b{display:block;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.siswa .nm small{color:var(--a)}
+.st{display:flex;gap:4px}
+.st button{width:40px;height:40px;padding:0;border-radius:8px;background:#f3f4f6;color:var(--a);font-weight:700}
+.st button.on[data-s=H]{background:var(--H);color:#fff}.st button.on[data-s=S]{background:var(--S);color:#fff}
+.st button.on[data-s=I]{background:var(--I);color:#fff}.st button.on[data-s=A]{background:var(--A);color:#fff}
+.siswa input.kt{margin-top:6px;padding:6px 8px;font-size:14px}
+.b-H{color:var(--H);font-weight:700}.b-S{color:var(--S);font-weight:700}.b-I{color:var(--I);font-weight:700}.b-A{color:var(--A);font-weight:700}
+.bawah{position:fixed;left:0;right:0;bottom:58px;z-index:4;background:#fff;border-top:1px solid var(--g);padding:8px 12px;
+ display:flex;gap:10px;align-items:center;justify-content:space-between}
+.bawah .ringkas{font-size:14px}
+.lencana{display:inline-block;padding:2px 8px;border-radius:99px;font-size:12px;background:var(--u2);color:var(--u)}
+.lencana.belum{background:#fee2e2;color:var(--A)}
+#pesan{position:fixed;left:50%;bottom:130px;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 16px;
+ border-radius:8px;font-size:14px;opacity:0;pointer-events:none;transition:.3s;z-index:9;max-width:90vw}
+#pesan.tampil{opacity:1}
+.login{max-width:380px;margin:8vh auto 0}
+.login h1{text-align:center}.login .ket{text-align:center}
+.muat{color:var(--a);text-align:center;padding:30px}
+.peringatan{background:#fef3c7;border-radius:8px;padding:10px;font-size:14px}
+details summary{cursor:pointer;color:var(--u);font-weight:600}

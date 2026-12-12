@@ -75,7 +75,11 @@ Nilai Rapor per kelas (KKA X FAR/KEP, TI XI FAR/KEP, TI XII FAR/KEP), Rekap Nila
 ## Progres
 
 - [x] Gambaran umum dan keputusan teknologi (Supabase + GitHub Pages)
-- [ ] Tahap 1: login guru/siswa, kelas & siswa (impor Excel), absensi, dashboard
+- [x] Tahap 1 (kode selesai, diuji dengan Postgres + tiruan Supabase): login guru/siswa, kelas & siswa (impor Excel), absensi, rekap bulanan, dashboard, cadangan Excel
+  - Folder `pusat/`: `index.html`, `app.js` (SPA, rute `#hal?param`), `style.css`, `config.js` (URL + kunci publik), `supabase/schema.sql`, `PANDUAN.md`
+  - Tabel: `kelas`, `profil` (peran guru/siswa, nis, kelas_id), `absensi` (unik siswa_id+tanggal, status H/S/I/A). RPC: `simpan_siswa`, `atur_sandi_siswa`, `hapus_siswa`; `jadikan_guru` hanya dari SQL Editor
+  - Login siswa = email bayangan `nis@siswa.smkssentosa.local` (sama di `app.js` dan `email_siswa()`)
+  - [ ] Guru memasang mengikuti `pusat/PANDUAN.md` lalu uji login asli
 - [ ] Tahap 2: penilaian & rekap, Nilai Saya
 - [ ] Tahap 3: ujian, remedial otomatis, MPI
 - [ ] Tahap 4: project, jurnal mengajar, deskripsi rapor
