@@ -100,8 +100,11 @@ Nilai Rapor per kelas (KKA X FAR/KEP, TI XI FAR/KEP, TI XII FAR/KEP), Rekap Nila
   - [ ] Guru memasang mengikuti `pusat/PANDUAN.md` lalu uji login asli
 - [ ] Tahap 2: **rencana sistem & tampilan** (guru punya ide — dengarkan dulu, jangan langsung mengusulkan/membuat)
   - Ide 1 — **Avatar 3D siswa** (disetujui): siswa membuat avatar sendiri, tampil di beranda siswa; dapat item (tampilan, latar/bingkai, lencana, gelar) dari kehadiran, tugas tepat waktu, nilai ≥ KKTP, remedial tuntas, nilai naik, MPI, project; guru bisa memberi item manual.
-  - Aturan: **tanpa item buruk** (nilai kurang = belum dapat item), tanpa papan peringkat nilai, tingkat item Biasa/Langka/Epik/Legenda, tema jurusan (KEP/FAR, PPLG), item musiman. Avatar boleh dilihat teman sekelas.
+  - Aturan: **tanpa item buruk** (nilai kurang = belum dapat item), tanpa papan peringkat nilai, tingkat item Perunggu/Perak/Emas (lihat misteri box), tema jurusan (KEP/FAR, PPLG), item musiman. Avatar boleh dilihat teman sekelas.
   - Gaya: **2D chibi** bergaris tebal (3D dibatalkan). Item berupa lapisan SVG: rambut, baju, penutup kepala, ekspresi. Purwarupa: `rancangan/avatar-2d/` (`avatar.js`, `index.html`, gambar `contoh.png`). Contoh item: Jas Lab (FAR), Seragam Perawat (KEP), Hoodie Programmer (PPLG), Kostum Kucing, Astronot. Tanpa hijab. Referensi guru adalah maskot merek: jangan meniru bentuknya.
+  - Buat avatar (gratis): pilih rambut, baju, ekspresi, warna kulit, aksesoris, pet.
+  - Hadiah = **misteri box**: 3 kategori (Kostum, Pet, Aksesoris) × 3 tingkat (Perunggu, Perak, Emas). Box Emas Kostum → kostum acak dari daftar kostum Emas, dst. **Tanpa persentase**: tingkat box = tingkat item. Siswa membuka box sendiri.
+  - Belum diputuskan: penentu kategori & tingkat box, item kembar, pet diam/bergerak.
 - [ ] Tahap berikutnya: penilaian & rekap, Nilai Saya
 - [ ] Tahap 3: ujian, remedial otomatis, MPI
 - [ ] Tahap 4: project, jurnal mengajar, deskripsi rapor
