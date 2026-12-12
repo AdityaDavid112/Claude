@@ -137,10 +137,73 @@ function varian(it){if(it._v)return it._v;const base=it.c||['#4f8ef7'];let res;
  return it._v=res;}
 const namaItem=(it,v=0)=>`${it.n} ${varian(it)[v].w}`;
 
+
+/* ---------- karakter dasar (gratis, dipilih saat membuat avatar) ---------- */
+const KULIT_L=[['Sangat Terang','#fde0cb'],['Terang','#f6c4a2'],['Kuning Langsat','#ecb58a'],['Sawo Matang','#cf9566'],['Cokelat','#a9714a'],['Gelap','#7a4d31']];
+const WARNA_RAMBUT=[['Hitam','#2b1d16'],['Cokelat Tua','#5a341d'],['Cokelat','#8a5530'],['Karamel','#b9783d'],['Pirang','#dcae5a'],['Merah','#a8402c'],['Biru','#3b5bb5'],['Ungu','#7046a8']];
+const WARNA_BAJU=[['Kuning','#f6c445'],['Merah','#e2574c'],['Oranye','#f08a3c'],['Hijau','#3fae6a'],['Toska','#1fb3a6'],['Biru','#3f7ee8'],['Ungu','#8b5cf6'],['Merah Muda','#ec6fa8'],['Putih','#f4f4f1'],['Hitam','#33363d']];
+/* rambut: d = depan (di atas wajah), b = belakang (di balik badan), a = volume atas (disembunyikan saat memakai topi) */
+const DUA=(d)=>[d,cermin(d)];
+const RAMBUT_L=[
+ {n:'Jabrik',d:['M40 104 Q34 44 100 40 Q166 44 160 104 L152 98 L148 82 L138 92 L130 74 L118 88 L106 70 L94 86 L82 72 L72 90 L62 80 L56 98 Z']},
+ {n:'Belah Samping',d:['M40 106 Q34 42 100 40 Q166 42 160 106 Q157 84 148 72 Q112 94 66 70 Q52 82 46 106 Z']},
+ {n:'Belah Tengah',d:['M40 112 Q34 42 100 40 Q166 42 160 112 Q154 84 130 72 Q112 70 100 84 Q88 70 70 72 Q46 84 40 112 Z']},
+ {n:'Cepak',d:['M45 98 Q42 50 100 47 Q158 50 155 98 Q150 76 128 70 Q100 64 72 70 Q50 76 45 98 Z'],tipis:1},
+ {n:'Jambul',d:['M40 104 Q34 46 100 42 Q166 46 160 104 Q154 82 140 74 Q104 82 72 72 Q54 80 46 104 Z'],a:['M60 64 Q58 24 104 22 Q146 24 150 52 Q130 36 104 42 Q84 46 74 66 Z']},
+ {n:'Keriting',d:['M40 106 Q34 46 100 42 Q166 46 160 106 Q150 80 100 74 Q50 80 40 106 Z',...[[42,92,12],[50,74,13],[158,92,12],[150,74,13],[70,70,11],[90,66,11],[110,66,11],[130,70,11]].map(([x,y,r])=>`M${x-r} ${y} a${r} ${r} 0 1 0 ${2*r} 0 a${r} ${r} 0 1 0 ${-2*r} 0`)],
+  a:[[62,48,15],[84,38,16],[108,36,16],[132,44,15],[148,58,13],[52,60,13]].map(([x,y,r])=>`M${x-r} ${y} a${r} ${r} 0 1 0 ${2*r} 0 a${r} ${r} 0 1 0 ${-2*r} 0`)},
+ {n:'Poni Bob',d:['M37 134 Q28 42 100 40 Q172 42 163 134 Q156 138 150 134 Q153 104 148 86 L52 86 Q47 104 50 134 Q44 138 37 134 Z']},
+ {n:'Panjang Lurus',d:['M39 152 Q28 42 100 40 Q172 42 161 152 L149 150 Q151 100 142 82 Q122 70 100 76 Q78 70 58 82 Q49 100 51 150 Z'],b:['M33 176 Q22 36 100 34 Q178 36 167 176 Q100 188 33 176 Z']},
+ {n:'Ikal Panjang',d:['M39 150 Q28 42 100 40 Q172 42 161 150 Q154 156 148 148 Q154 120 146 98 Q138 80 118 76 Q100 92 74 76 Q56 86 54 104 Q46 124 52 148 Q46 156 39 150 Z'],b:['M30 178 Q20 120 28 80 Q40 32 100 32 Q160 32 172 80 Q180 120 170 178 Q162 188 152 180 Q140 190 128 182 Q114 192 100 184 Q86 192 72 182 Q60 190 48 180 Q38 188 30 178 Z']},
+ {n:'Kuncir Kuda',d:['M40 106 Q34 42 100 40 Q166 42 160 106 Q157 84 148 72 Q112 94 66 70 Q52 82 46 106 Z'],b:['M146 60 Q196 64 192 130 Q190 170 172 176 Q180 140 168 108 Q160 90 146 84 Z'],ikat:[160,70]},
+ {n:'Dua Kuncir',d:['M40 106 Q34 42 100 40 Q166 42 160 106 Q154 84 146 80 L54 80 Q46 84 40 106 Z'],b:DUA('M44 84 Q14 96 14 140 Q16 168 30 172 Q26 140 36 118 Q42 106 52 100 Z'),ikat2:1},
+ {n:'Cepol',d:['M40 108 Q34 42 100 40 Q166 42 160 108 Q154 86 136 76 Q104 86 68 74 Q50 84 40 108 Z'],a:['M80 36 a20 18 0 1 0 40 0 a20 18 0 1 0 -40 0']}
+];
+const EKSPRESI_L=['Senyum','Ceria','Tertawa','Kedip','Kalem','Kaget','Semangat','Malu'];
+const BAJU_L=['Kaos Garis','Kaos Polos','Kaos Lengan Panjang','Kemeja','Polo','Kaos Saku'];
+const BAWAH_L=[['Celana Jin','celana','#5577aa'],['Celana Abu','celana','#7b8594'],['Celana Hitam','celana','#3a3f4a'],['Celana Pendek','pendek','#5577aa'],['Rok Abu','rok','#7b8594'],['Rok Biru Tua','rok','#33457a']];
+const DASAR0={kulit:1,rambut:0,warnaRambut:1,ekspresi:0,baju:0,warnaBaju:0,bawah:0};
+function bajuDasar(k,d){const c=WARNA_BAJU[d.warnaBaju]?.[1]||'#f6c445',pt=hsl(c)[2]>.85,gl=terang(c,pt?-.18:.3),j=d.baju;let badan=k.badan(c),lengan;
+ if(j===0)badan+=`<path d="M66 170 H134 M64 186 H136" stroke="${pt?'#9fb4cc':'#fff7e0'}" stroke-width="6" opacity=".7"/>`;
+ if(j===1||j===5)badan+=k.kerah('bulat',terang(c,-.12));
+ if(j===5)badan+=k.saku(terang(c,-.08),108,166,16,13);
+ if(j===2)badan+=k.kerah('bulat',terang(c,-.12));
+ if(j===3)badan+=k.kerah('kemeja',terang(c,pt?-.04:.06))+`<path d="M100 166 V208" stroke="#000" stroke-opacity=".12" stroke-width="1.6"/>`+k.kancing(terang(c,-.2),[176,188,200]);
+ if(j===4)badan+=k.kerah('kemeja',terang(c,-.1))+`<path d="M100 160 V178" stroke="#000" stroke-opacity=".15" stroke-width="1.6"/>`+k.kancing(terang(c,-.25),[168,176],100,2.2);
+ lengan=k.lengan(c,j===2||j===3?'panjang':'pendek',j===3?{manset:k.f(terang(c,-.06))}:j===4?{manset:k.f(terang(c,-.12))}:{});
+ return {badan,lengan,gl};}
+function bawahDasar(k,d){const [,j,c]=BAWAH_L[d.bawah]||BAWAH_L[0];
+ if(j==='rok'){const r='M63 194 H137 L147 228 Q100 236 53 228 Z';return `<path d="${r}" fill="${k.f(c)}"/>${[78,90,100,110,122].map(x=>`<path d="M${x} 200 L${x+(x-100)*.28} 230" stroke="#000" stroke-opacity=".13" stroke-width="2"/>`).join('')}<path d="${r}" fill="${k.cyl()}"/>`;}
+ return k.celana(c,j==='pendek'?'pendek':'panjang');}
+function rambutDasar(k,d,adaTopi){const st=RAMBUT_L[d.rambut]||RAMBUT_L[0],c=WARNA_RAMBUT[d.warnaRambut]?.[1]||'#5a341d',f=k.r(c),kl=terang(c,.22);
+ const ikat=st.ikat?`<ellipse cx="${st.ikat[0]}" cy="${st.ikat[1]}" rx="6" ry="8" fill="${k.f('#e2574c')}"/>`:st.ikat2?[[44,96],[156,96]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="6.5" fill="${k.f('#e2574c')}"/>`).join(''):'';
+ const blk=(st.b||[]).map(p=>`<path d="${p}" fill="${f}"/><path d="${p}" fill="#000" opacity=".12"/>`).join('');
+ const atas=adaTopi?'':(st.a||[]).map(p=>`<path d="${p}" fill="${f}"/>`).join('');
+ const dp=st.d.map(p=>`<path d="${p}" fill="${f}"${st.tipis?' opacity=".92"':''}/>`).join('');
+ const kilap=st.tipis?'':`<path d="M62 62 Q90 48 128 55" fill="none" stroke="${kl}" stroke-width="5" stroke-linecap="round" opacity=".45"/>`;
+ return {belakang:blk,depan:atas+dp+kilap+ikat};}
+function wajahDasar(k,d,kulit){const e=d.ekspresi||0,gelap='#22140a',bibir='#8a3b2c',alis=terang(WARNA_RAMBUT[d.warnaRambut]?.[1]||'#5a341d',-.08);
+ const mataB=(rx=9,ry=11)=>`<g class="fx-kedip"><ellipse cx="78" cy="108" rx="${rx}" ry="${ry}" fill="${gelap}"/><ellipse cx="122" cy="108" rx="${rx}" ry="${ry}" fill="${gelap}"/><circle cx="81.5" cy="${108-ry*.41}" r="3.4" fill="#fff"/><circle cx="125.5" cy="${108-ry*.41}" r="3.4" fill="#fff"/><circle cx="75" cy="${108+ry*.45}" r="1.6" fill="#fff" opacity=".8"/><circle cx="119" cy="${108+ry*.45}" r="1.6" fill="#fff" opacity=".8"/></g>`;
+ const busur=(x,naik=1)=>`<path d="M${x-9} ${naik?111:105} Q${x} ${naik?99:115} ${x+9} ${naik?111:105}" fill="none" stroke="${gelap}" stroke-width="3.6" stroke-linecap="round"/>`;
+ const alisP=(dl,dr)=>`<path d="${dl}" fill="none" stroke="${alis}" stroke-width="3.4" stroke-linecap="round"/><path d="${dr}" fill="none" stroke="${alis}" stroke-width="3.4" stroke-linecap="round"/>`;
+ const pipi=(o=.3)=>`<ellipse cx="66" cy="126" rx="12" ry="7" fill="#ff8a8a" opacity="${o}"/><ellipse cx="134" cy="126" rx="12" ry="7" fill="#ff8a8a" opacity="${o}"/>`;
+ const mulutBuka=(w=10,h=12)=>`<path d="M${100-w} 126 Q100 ${126+h*1.5} ${100+w} 126 Z" fill="${bibir}"/><path d="M${100-w*.5} ${126+h*.75} Q100 ${126+h*.45} ${100+w*.5} ${126+h*.75} Q100 ${126+h*1.1} ${100-w*.5} ${126+h*.75} Z" fill="#ef7f7f"/>`;
+ const senyum=`<path d="M93 128 Q100 135 107 128" fill="none" stroke="${bibir}" stroke-width="3.2" stroke-linecap="round"/>`;
+ switch(e){
+  case 1:return mataB()+pipi()+mulutBuka(9,9);
+  case 2:return busur(78)+busur(122)+pipi(.42)+mulutBuka(12,13);
+  case 3:return `<g class="fx-kedip"><ellipse cx="78" cy="108" rx="9" ry="11" fill="${gelap}"/><circle cx="81.5" cy="103.5" r="3.4" fill="#fff"/><circle cx="75" cy="113" r="1.6" fill="#fff" opacity=".8"/></g>`+busur(122)+pipi()+`<path d="M92 128 Q102 136 110 126" fill="none" stroke="${bibir}" stroke-width="3.2" stroke-linecap="round"/>`;
+  case 4:return mataB(8.5,9)+`<path d="M68 101 Q78 97 88 101 L88 104 L68 104 Z M112 101 Q122 97 132 101 L132 104 L112 104 Z" fill="${k.f(kulit)}"/>`+pipi(.22)+`<path d="M95 129 Q100 132 105 129" fill="none" stroke="${bibir}" stroke-width="3" stroke-linecap="round"/>`;
+  case 5:return mataB(10,12.5)+'@@'+alisP('M68 88 Q78 82 88 87','M112 87 Q122 82 132 88')+'@@'+pipi(.22)+`<ellipse cx="100" cy="131" rx="5" ry="6.5" fill="${bibir}"/>`;
+  case 6:return mataB()+'@@'+alisP('M68 90 L88 95','M112 95 L132 90')+'@@'+pipi()+`<path d="M88 125 Q100 142 112 125 Z" fill="${bibir}"/><path d="M89 125.5 H111 L110 129 Q100 131 90 129 Z" fill="#fff"/>`;
+  case 7:return `<g class="fx-kedip"><ellipse cx="78" cy="110" rx="8" ry="9.5" fill="${gelap}"/><ellipse cx="122" cy="110" rx="8" ry="9.5" fill="${gelap}"/><circle cx="79" cy="113" r="3" fill="#fff"/><circle cx="123" cy="113" r="3" fill="#fff"/></g>`+pipi(.55)+[60,66,72,128,134,140].map(x=>`<path d="M${x} 122 l-3 7" stroke="#e86a6a" stroke-width="2" stroke-linecap="round" opacity=".6"/>`).join('')+`<path d="M94 130 Q97 127 100 130 Q103 133 106 130" fill="none" stroke="${bibir}" stroke-width="2.8" stroke-linecap="round"/>`;
+  default:return mataB()+pipi()+senyum;}}
+
 /* ---------- avatar ---------- */
 const URUT=['belakang','kaki','sepatu','lengan','badan','leher','kepala','wajah','tangan','depan'];
 function avatar(o={}){
- const k=Kit(),L={};URUT.forEach(x=>L[x]='');let rambut=true,kepalaK='',adaSepatu=false,adaKaki=false,adaLengan=false,adaBadan=false;
+ const d=Object.assign({},DASAR0,o.dasar||{}),kulitHex=(KULIT_L[d.kulit]||KULIT_L[1])[1];
+ const k=Kit(),L={};k.kulit=kulitHex;URUT.forEach(x=>L[x]='');let rambut=true,kepalaK='',adaSepatu=false,adaKaki=false,adaLengan=false,adaBadan=false;
  const ks=o.kostum?BY[o.kostum[0]]:null;
  if(ks){const pal=varian(ks)[o.kostum[1]||0].pal;const out=ks.f(k,pal)||{};
   for(const x of URUT){if(x==='kepala')kepalaK=out[x]||'';else L[x]+=out[x]||'';}
@@ -148,27 +211,27 @@ function avatar(o={}){
   const bentuk=out.bentuk||'torso';
   if(ks.t==='S')L.badan+=`<g clip-path="${k.clip(P[bentuk])}"><rect class="fx-sheen" x="40" y="140" width="16" height="110" fill="#fff" opacity=".3"/></g>`;
   if(ks.t==='E'){L.belakang=k.aura(pal[0])+L.belakang;L.depan+=k.kilau(6);}}
- let aksKepala=false;
+ let aksKepala=false,aksTopi=false;
  for(const [id,v] of (o.aks||[])){const it=BY[id];if(!it)continue;const pal=varian(it)[v||0].pal;const out=it.f(k,pal)||{};
-  if(out.kepala)aksKepala=true;if(out.rambut===false)rambut=false;if(out.sepatu)adaSepatu=true;
+  if(out.kepala)aksKepala=true;if(it.topi)aksTopi=true;if(out.rambut===false)rambut=false;if(out.sepatu)adaSepatu=true;
   for(const x of URUT){if(x==='sepatu'&&out.sepatu)L.sepatu=out.sepatu;else L[x]+=out[x]||'';}
   if(it.t==='E')L.depan+=k.kilau(4,'#fff3b0',[[30,40],[172,60],[24,200],[180,210]]);}
  if(!aksKepala)L.kepala=kepalaK+L.kepala;else if(o.aksDulu===false)L.kepala=kepalaK+L.kepala;
- const KULIT=k.r('#f6c4a2');
- if(!adaBadan)L.badan=k.badan('#f6c445')+`<path d="M66 170 H134 M64 186 H136" stroke="#fff7e0" stroke-width="6" opacity=".7"/>`;
- if(!adaLengan)L.lengan=k.lengan('#f6c445','pendek');
- if(!adaKaki)L.kaki=k.celana('#5577aa');
+ const KULIT=k.r(kulitHex);
+ const bj=bajuDasar(k,d);
+ if(!adaBadan)L.badan=bj.badan;
+ if(!adaLengan)L.lengan=bj.lengan;
+ if(!adaKaki)L.kaki=bawahDasar(k,d);
  if(!adaSepatu)L.sepatu=k.sepatu('#c7713c');
+ const adaTopi=aksTopi||(!!kepalaK&&!aksKepala);const rb=rambut?rambutDasar(k,d,adaTopi):{belakang:'',depan:''};
+ const wj=wajahDasar(k,d,kulitHex).split('@@');
  const kepala=`<circle cx="42" cy="112" r="11" fill="${KULIT}"/><circle cx="158" cy="112" r="11" fill="${KULIT}"/>
  <ellipse cx="100" cy="104" rx="60" ry="54" fill="${KULIT}"/>
  <path d="M50 96 Q100 70 150 96 Q150 120 100 112 Q50 120 50 96 Z" fill="#7a3d22" opacity=".2" filter="${k.blur(3)}"/>
- <g class="fx-kedip"><ellipse cx="78" cy="108" rx="9" ry="11" fill="#22140a"/><ellipse cx="122" cy="108" rx="9" ry="11" fill="#22140a"/>
- <circle cx="81.5" cy="103.5" r="3.4" fill="#fff"/><circle cx="125.5" cy="103.5" r="3.4" fill="#fff"/><circle cx="75" cy="113" r="1.6" fill="#fff" opacity=".8"/><circle cx="119" cy="113" r="1.6" fill="#fff" opacity=".8"/></g>
- <ellipse cx="66" cy="126" rx="12" ry="7" fill="#ff8a8a" opacity=".3"/><ellipse cx="134" cy="126" rx="12" ry="7" fill="#ff8a8a" opacity=".3"/>
- <ellipse cx="100" cy="119" rx="3.5" ry="2.5" fill="#d98d6b" opacity=".6"/>
- <path d="M93 128 Q100 135 107 128" fill="none" stroke="#8a3b2c" stroke-width="3.2" stroke-linecap="round"/>
- ${rambut?`<path d="M40 104 Q34 44 100 40 Q166 44 160 104 L152 98 L148 82 L138 92 L130 74 L118 88 L106 70 L94 86 L82 72 L72 90 L62 80 L56 98 Z" fill="${k.r('#5a341d')}"/><path d="M62 62 Q90 46 128 54" fill="none" stroke="#c88a5e" stroke-width="5" stroke-linecap="round" opacity=".45"/>`:''}`;
- const isi=`${L.belakang}<ellipse cx="100" cy="246" rx="58" ry="7" fill="#000" opacity=".2" filter="${k.blur(3)}"/>
+ ${wj[0]}${wj[2]||''}
+ <ellipse cx="100" cy="119" rx="3.5" ry="2.5" fill="${terang(kulitHex,-.16)}" opacity=".6"/>
+ ${rb.depan}${wj[1]||''}`;
+ const isi=`${L.belakang}${rb.belakang}<ellipse cx="100" cy="246" rx="58" ry="7" fill="#000" opacity=".2" filter="${k.blur(3)}"/>
  ${[74,104].map(x=>`<rect x="${x}" y="200" width="22" height="34" rx="8" fill="${KULIT}"/>`).join('')}${L.kaki}${L.sepatu}
  ${[P.lengan,cermin(P.lengan)].map(p=>`<path d="${p}" fill="${KULIT}"/>`).join('')}${L.lengan}
  <circle cx="52" cy="198" r="9" fill="${KULIT}"/><circle cx="148" cy="198" r="9" fill="${KULIT}"/>
@@ -207,5 +270,5 @@ const CSS=`.av-bob{animation:avBob 3.2s ease-in-out infinite}@keyframes avBob{50
 @media (prefers-reduced-motion:reduce){[class*=fx-],.av-bob{animation:none!important}}`;
 function pasangCSS(){if(typeof document==='undefined'||document.getElementById('itemCSS'))return;const s=document.createElement('style');s.id='itemCSS';s.textContent=CSS;document.head.appendChild(s);}
 
-G.ITEM={DATA,BY,TINGKAT,tambah,varian,namaItem,avatar,pet,pasangCSS,Kit,util:{hsl,terang,putar,namaWarna,cermin,bintangD,kilauD}};
+G.ITEM={DASAR:{KULIT:KULIT_L,WARNA_RAMBUT,WARNA_BAJU,RAMBUT:RAMBUT_L.map(r=>r.n),EKSPRESI:EKSPRESI_L,BAJU:BAJU_L,BAWAH:BAWAH_L.map(b=>b[0]),awal:DASAR0},DATA,BY,TINGKAT,tambah,varian,namaItem,avatar,pet,pasangCSS,Kit,util:{hsl,terang,putar,namaWarna,cermin,bintangD,kilauD}};
 })(typeof window!=='undefined'?window:globalThis);
