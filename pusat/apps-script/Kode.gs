@@ -27,25 +27,34 @@ const BATAS_KARAKTER = { kulit: 5, rambut: 11, warnaRambut: 7, ekspresi: 7, baju
 
 /** Jalankan SEKALI setelah menempel kode: membuat lembar, kelas, dan kode pasang guru (lihat Log eksekusi). */
 function pasang() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const p = PropertiesService.getScriptProperties();
+  let ss = null;
+  try { ss = buku(); } catch (e) { ss = null; }
+  if (!ss) {
+    // Proyek Apps Script berdiri sendiri: buat Google Sheet data baru di Drive guru.
+    ss = SpreadsheetApp.create('Pusat Pengajaran - Data');
+    p.setProperty('SHEET_ID', ss.getId());
+    ss.getSheets()[0].setName(Object.keys(LEMBAR)[0]);
+    Logger.log('Google Sheet data dibuat: ' + ss.getUrl() + '  (JANGAN dibagikan ke siapa pun)');
+  }
+  _buku = ss;
   Object.keys(LEMBAR).forEach(function (n) {
     let sh = ss.getSheetByName(n);
-    if (!sh) {
-      sh = ss.insertSheet(n);
+    if (!sh || sh.getLastRow() === 0) {
+      if (!sh) sh = ss.insertSheet(n);
       sh.getRange(1, 1, 1, LEMBAR[n].length).setValues([LEMBAR[n]]);
       sh.setFrozenRows(1);
     }
   });
   const kl = ss.getSheetByName('Kelas');
   if (kl.getLastRow() < 2) kl.getRange(2, 1, KELAS_AWAL.length, 4).setValues(KELAS_AWAL);
-  const p = PropertiesService.getScriptProperties();
   if (!p.getProperty('RAHASIA')) p.setProperty('RAHASIA', acak(48));
   if (!p.getProperty('GURU_HASH')) {
     const kode = acakKode(8);
     p.setProperty('KODE_PASANG', kode);
     Logger.log('KODE PASANG GURU: ' + kode + '  → pakai sekali di web (Masuk sebagai Guru → Pertama kali) untuk membuat sandi guru.');
   } else {
-    Logger.log('Sudah terpasang. Sandi guru sudah ada.');
+    Logger.log('Sudah terpasang. Sandi guru sudah ada. Sheet data: ' + ss.getUrl());
   }
 }
 
@@ -338,8 +347,18 @@ const AKSI = {
 
 function galat(pesan, kode) { const e = new Error(pesan); e.pengguna = true; e.kode = kode || ''; return e; }
 
+let _buku = null;
+/** Sheet data: dari SHEET_ID (proyek berdiri sendiri) atau Sheet tempat skrip ditempel (Ekstensi). */
+function buku() {
+  if (_buku) return _buku;
+  const id = PropertiesService.getScriptProperties().getProperty('SHEET_ID');
+  _buku = id ? SpreadsheetApp.openById(id) : SpreadsheetApp.getActiveSpreadsheet();
+  return _buku;
+}
 function lembar(n) {
-  const sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(n);
+  const ss = buku();
+  if (!ss) throw galat('Data belum dipasang. Jalankan fungsi pasang() di Apps Script.');
+  const sh = ss.getSheetByName(n);
   if (!sh) throw galat('Lembar "' + n + '" belum ada. Jalankan fungsi pasang() di Apps Script.');
   return sh;
 }

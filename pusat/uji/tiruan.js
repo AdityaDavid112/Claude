@@ -20,15 +20,21 @@ function Lembar(nama) {
     appendRow: r => { data.push(r.map(cekNilai)); },
     deleteRow: r => { if (r < 2 || r > data.length) throw new Error('deleteRow di luar data: ' + r); data.splice(r - 1, 1); },
     getLastRow: () => data.length,
-    setFrozenRows: () => {}
+    setFrozenRows: () => {},
+    setName: n => { delete SHEETS[sh.nama]; sh.nama = n; SHEETS[n] = sh; return sh; }
   };
   return sh;
 }
 const SHEETS = {};
-const ss = { getSheetByName: n => SHEETS[n] || null, insertSheet: n => (SHEETS[n] = Lembar(n)) };
+const ss = { getSheetByName: n => SHEETS[n] || null, insertSheet: n => (SHEETS[n] = Lembar(n)),
+  getId: () => 'tiruan-id', getUrl: () => 'https://sheet-tiruan',
+  getSheets: () => { if (!Object.keys(SHEETS).length) SHEETS.Lembar1 = Lembar('Lembar1'); return Object.values(SHEETS); } };
+let ssDibuat = false;
 const PROPS = {}, CACHE = {};
 const g = {
-  SpreadsheetApp: { getActiveSpreadsheet: () => ss },
+  // Meniru proyek Apps Script berdiri sendiri (tanpa Sheet aktif).
+  SpreadsheetApp: { getActiveSpreadsheet: () => null, create: () => { ssDibuat = true; return ss; },
+    openById: id => { if (id !== 'tiruan-id' || !ssDibuat) throw new Error('openById gagal'); return ss; } },
   PropertiesService: { getScriptProperties: () => ({ getProperty: k => PROPS[k] ?? null, setProperty: (k, v) => { PROPS[k] = String(v); }, deleteProperty: k => { delete PROPS[k]; } }) },
   CacheService: { getScriptCache: () => ({
     get: k => { const e = CACHE[k]; if (!e || e.t < Date.now()) return null; return e.v; },
@@ -48,6 +54,8 @@ const g = {
 vm.createContext(g);
 vm.runInContext(fs.readFileSync(path.join(AKAR, 'pusat/apps-script/Kode.gs'), 'utf8') + '\n;globalThis.__api={pasang,doPost,lupaSandiGuru,SHEETS:null};', g);
 g.__api.pasang();
+vm.runInContext('_buku = null;', g); // permintaan berikutnya membuka Sheet lewat SHEET_ID (openById)
+if (Object.keys(SHEETS).join() !== 'Kelas,Siswa,Sesi,Buka,Kemajuan') throw new Error('Lembar salah: ' + Object.keys(SHEETS));
 global.TIRUAN = { SHEETS, PROPS, CACHE, api: g.__api };
 
 /* ---- server web ---- */
