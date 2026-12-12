@@ -79,8 +79,11 @@ Nilai Rapor per kelas (KKA X FAR/KEP, TI XI FAR/KEP, TI XII FAR/KEP), Rekap Nila
 - Guru pengguna hanya satu (pemilik repo).
 - Daftar siswa dari 7 file "Nilai Rapor" 2026/2027 smt 1 (dikirim guru di chat, bukan di repo): X FAR 20, X KEP 30, X PPLG 8, XI FAR 11, XI KEP 25 (2 tanpa NIS), XII FAR 27, XII KEP 15 = 136 siswa.
 - 2 siswa X FAR juga anggota X PPLG (satu akun, dua kelas → perlu tabel anggota kelas).
-- Login siswa memakai **nama** dari daftar + sandi yang dibuatkan per siswa.
+- Login siswa: **pilih kelas → pilih nama dari daftar** + sandi huruf-angka acak (dibuatkan per siswa, dibagikan lewat Excel/kertas).
 - Mapel: X FAR/KEP = Koding dan Kecerdasan Artifisial; X PPLG = produktif (Pemrograman Berorientasi Objek, Perkembangan Dunia Kerja PPLG, Proses Bisnis PPLG); XI & XII = Teknologi Informatika.
+- X PPLG: 3 mapel terpisah (nilai per mapel), **absensi digabung** (satu per pertemuan).
+- Absensi: status H/S/I/A (Dispen dicatat sebagai Izin). 1 pertemuan = 1 absen. Nilai kehadiran = (H + ½(S+I)) ÷ jumlah pertemuan × 100.
+- Mulai kosong di semester 2 (data nilai/kehadiran smt 1 tidak diimpor).
 - Di file: kehadiran = 20% nilai rapor (kelas selain PPLG: PSAS 50, UH 30, Kehadiran 20); Sakit/Izin/Dispen dihitung ½ hadir.
 
 ## Progres
