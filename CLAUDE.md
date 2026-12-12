@@ -79,3 +79,7 @@ Nilai Rapor per kelas (KKA X FAR/KEP, TI XI FAR/KEP, TI XII FAR/KEP), Rekap Nila
 - [ ] Tahap 2: penilaian & rekap, Nilai Saya
 - [ ] Tahap 3: ujian, remedial otomatis, MPI
 - [ ] Tahap 4: project, jurnal mengajar, deskripsi rapor
+
+Materi ajar:
+- [x] Draf CP-TP-ATP KKA X semester 2 (`materi/kka-x/cp-tp-atp-semester-2.md`), TP 10–18
+- [ ] CP-TP-ATP KKA X semester 1 (TP 1–9), lalu modul ajar
