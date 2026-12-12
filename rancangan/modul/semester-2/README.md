@@ -1,0 +1,64 @@
+# Modul Ajar & RPP Semester 2 (Genap) 2026/2027
+
+Acuan materi untuk **MPI baru**: 1 pertemuan = 1 MPI (pemaparan materi). Isi bagian "Materi (acuan MPI)" di tiap pertemuan menjadi isi MPI.
+
+## Daftar file
+
+| File | Kelas | Mapel | Pertemuan |
+|---|---|---|---|
+| [kka-x.md](kka-x.md) | X FAR, X KEP | Koding dan Kecerdasan Artifisial (KKA) | 16 |
+| [pplg-x-pbo.md](pplg-x-pbo.md) | X PPLG | Pemrograman Berorientasi Objek | 16 |
+| [pplg-x-dunia-kerja.md](pplg-x-dunia-kerja.md) | X PPLG | Perkembangan Dunia Kerja PPLG | 16 |
+| [pplg-x-proses-bisnis.md](pplg-x-proses-bisnis.md) | X PPLG | Proses Bisnis PPLG | 16 |
+| [ti-xi.md](ti-xi.md) | XI FAR, XI KEP | Teknologi Informatika | 16 |
+| [ti-xii.md](ti-xii.md) | XII FAR, XII KEP | Teknologi Informatika | 16 |
+
+Total **96 pertemuan = 96 MPI**.
+
+## Asumsi (bisa diubah)
+
+- Semester 2: Januari–Juni 2027, **16 pertemuan materi**, ditambah minggu PSAT/asesmen sekolah (tidak dihitung di sini).
+- **2 JP per pertemuan** (2 × 45 menit = 90 menit) untuk semua mapel.
+- Materi semester 1 dianggap sudah selesai sesuai urutan umum CP. Semester 2 melanjutkan elemen yang tersisa.
+- KKA X: bab **Analisis Data didahulukan** (permintaan guru).
+- **Kelas XII:** semester 2 biasanya terpotong ujian sekolah. Pertemuan 1–12 adalah inti; pertemuan 13–16 boleh dipadatkan bila waktunya kurang.
+- Sumatif lingkup materi dilakukan di **pertemuan terakhir tiap bab** (±30 menit), setelah pemaparan materi singkat. Dengan begitu, setiap pertemuan tetap punya MPI.
+
+## Acuan kurikulum
+
+- **Capaian Pembelajaran (CP):** Keputusan Kepala BSKAP No. 046/H/KR/2025, yang mencabut Keputusan 032/H/KR/2024.
+- **Pendekatan:** Pembelajaran Mendalam (berkesadaran, bermakna, menggembirakan). Pengalaman belajar: **memahami → mengaplikasi → merefleksi**.
+- **Format RPP:** Perencanaan Pembelajaran Mendalam, terdiri dari:
+  1. **Identifikasi:** peserta didik, materi, dan Dimensi Profil Lulusan (DPL)
+  2. **Desain Pembelajaran:** CP, lintas disiplin, TP, praktik pedagogis, kemitraan, lingkungan, dan pemanfaatan digital
+  3. **Pengalaman Belajar:** awal, inti (memahami, mengaplikasi, merefleksi), dan penutup
+  4. **Asesmen:** awal, proses, dan akhir
+- **8 Dimensi Profil Lulusan:** Keimanan & Ketakwaan, Kewargaan, Penalaran Kritis, Kreativitas, Kolaborasi, Kemandirian, Kesehatan, Komunikasi.
+
+> **Catatan keakuratan:**
+> - Teks CP **Dasar-dasar PPLG** dikutip dari dokumen ATP di perangkat ajar belajar.id.
+> - Teks CP **KKA** dan **Informatika Fase F** disusun dari ringkasan beberapa sumber, karena situs resmi kurikulum.kemdikbud.go.id tidak bisa dibuka dari server.
+> - Sebelum dicetak atau diunggah, cocokkan redaksi CP dengan dokumen resmi.
+
+## Kegiatan rutin (berlaku di semua RPP)
+
+Agar RPP per pertemuan tetap ringkas, kegiatan rutin ini tidak ditulis ulang di setiap pertemuan:
+
+**Awal (10 menit)**
+1. Salam, doa bersama, dan cek kesiapan belajar.
+2. Absensi di web pusat (ceklis).
+3. Pertanyaan pemantik dan apersepsi (tertulis di tiap pertemuan).
+4. Guru menyampaikan tujuan pembelajaran dan kegiatan hari itu.
+
+**Penutup (10 menit)**
+1. Siswa menyimpulkan materi (1–2 siswa).
+2. Refleksi singkat: "Apa yang saya pahami? Apa yang masih membingungkan?"
+3. Info pertemuan berikutnya, lalu doa penutup.
+
+## Struktur MPI per pertemuan (saran)
+
+1. **Pembuka:** pertanyaan pemantik atau cerita kasus.
+2. **Materi:** 3–6 layar pendek, sesuai poin "Materi (acuan MPI)".
+3. **Cek pemahaman:** 3–5 soal interaktif (pilihan ganda, seret-lepas, atau isian singkat).
+4. **Aktivitas:** latihan atau praktik sesuai kegiatan "Mengaplikasi".
+5. **Refleksi:** isian singkat. Siswa yang selesai dapat tanda MPI selesai di web pusat.
