@@ -104,7 +104,8 @@ Nilai Rapor per kelas (KKA X FAR/KEP, TI XI FAR/KEP, TI XII FAR/KEP), Rekap Nila
   - Gaya: **2D chibi** bergaris tebal (3D dibatalkan). Item berupa lapisan SVG: rambut, baju, penutup kepala, ekspresi. Purwarupa: `rancangan/avatar-2d/` (`avatar.js`, `index.html`, gambar `contoh.png`). Contoh item: Jas Lab (FAR), Seragam Perawat (KEP), Hoodie Programmer (PPLG), Kostum Kucing, Astronot. Tanpa hijab. Referensi guru adalah maskot merek: jangan meniru bentuknya.
   - Buat avatar (gratis): pilih rambut, baju, ekspresi, warna kulit, aksesoris, pet.
   - Hadiah = **misteri box**: 3 kategori (Kostum, Pet, Aksesoris) × 3 tingkat (Perunggu, Perak, Emas). Box Emas Kostum → kostum acak dari daftar kostum Emas, dst. **Tanpa persentase**: tingkat box = tingkat item. Siswa membuka box sendiri.
-  - Belum diputuskan: penentu kategori & tingkat box, item kembar, pet diam/bergerak.
+  - Kategori box dipilih guru saat memberi hadiah. Patokan tingkat box (nilai → Emas/Perak/Perunggu) dibahas nanti.
+  - Box hanya memberi item yang **belum dimiliki**. Avatar dan pet **bergerak** (animasi ringan).
 - [ ] Tahap berikutnya: penilaian & rekap, Nilai Saya
 - [ ] Tahap 3: ujian, remedial otomatis, MPI
 - [ ] Tahap 4: project, jurnal mengajar, deskripsi rapor
