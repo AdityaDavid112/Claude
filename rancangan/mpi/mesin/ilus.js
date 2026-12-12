@@ -7,9 +7,14 @@ const LATAR={x:['#e6f6f8','#bfe4ec','#0a7f97'],xi:['#fdf0e4','#f6d2b4','#c0601e'
 const GELAP={x:['#17323d','#0b1d25','#9fe3ee'],xi:['#3a2418','#1c120c','#ffcf9e'],xii:['#241b44','#110c26','#cbb8ff']};
 const tl=(x,y,s,ik,w)=>ic(ik,w).replace('<svg ',`<svg x="${x}" y="${y}" width="${s}" height="${s}" `);
 const tw=(t,fs)=>String(t).length*fs*.56;
+const bdTeks=(j,s)=>{const J=`<text x="74" y="${'Y'}" text-anchor="middle" font-size="12" font-weight="800" fill="#10212b" ${F}>${esc(j)}</text>`;s=String(s||'');
+ const T=(y,fs,tx)=>`<text x="74" y="${y}" text-anchor="middle" font-size="${fs}" font-weight="600" fill="#5d707a" ${F}>${esc(tx)}</text>`;
+ if(!s)return J.replace('Y',110);if(tw(s,9)<=134)return J.replace('Y',110)+T(125,9,s);
+ const w=s.split(' ');let best=[s,''],m=1e9;for(let i=1;i<w.length;i++){const a=w.slice(0,i).join(' '),b=w.slice(i).join(' '),l=Math.max(tw(a,9),tw(b,9));if(l<m){m=l;best=[a,b];}}
+ const fs=Math.min(9,9*134/m).toFixed(2);return J.replace('Y',105)+T(119,fs,best[0])+T(130,fs,best[1]);};
 const hpTeks=tx=>{tx=String(tx);if(tx.length<=21)return `<text x="22" y="12.2" font-size="7.5" font-weight="700" fill="#10212b" ${F}>${esc(tx)}</text>`;
- const w=tx.split(' ');let a='',i=0;while(i<w.length&&(a+' '+w[i]).trim().length<=Math.ceil(tx.length/2))a=(a+' '+w[i++]).trim();if(!a)a=w[i++];const b=w.slice(i).join(' ');
- return `<text font-size="6.3" font-weight="700" fill="#10212b" ${F}><tspan x="22" y="8">${esc(a)}</tspan><tspan x="22" y="15.2">${esc(b)}</tspan></text>`;};
+ const w=tx.split(' ');let best=[tx,''],m=1e9;for(let k=1;k<w.length;k++){const a=w.slice(0,k).join(' '),b=w.slice(k).join(' '),x=Math.max(a.length,b.length);if(x<m){m=x;best=[a,b];}}
+ const fs=Math.min(6.3,6.3*24/m);return `<text font-size="${fs.toFixed(2)}" font-weight="700" fill="#10212b" ${F}><tspan x="22" y="8">${esc(best[0])}</tspan><tspan x="22" y="15.2">${esc(best[1])}</tspan></text>`;};
 function bg(t,h,id){const c=LATAR[t]||LATAR.x;
  return `<defs><linearGradient id="${id}b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c[0]}"/><stop offset="1" stop-color="${c[1]}"/></linearGradient>
  <filter id="${id}s" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="4" stdDeviation="4.5" flood-color="${c[2]}" flood-opacity=".2"/></filter></defs>
@@ -41,7 +46,7 @@ alur(d,t){const id='l'+(N++),n=d.n.length,h=150,gap=12,W=(360-20-gap*(n-1))/n;
 /* banding: kiri (masalah/lama) vs kanan (solusi/baru) */
 banding(d,t){const id='b'+(N++),h=176;
  const pan=(x,[ik,j,s],w,lbl,col)=>`<g filter="url(#${id}s)" transform="translate(${x} 16)"><rect width="148" height="140" rx="18" fill="#fff"/><rect x="10" y="10" width="${tw(lbl,8.5)+18}" height="18" rx="9" fill="${col}" opacity=".14"/><text x="19" y="22.5" font-size="8.5" font-weight="800" fill="${col}" ${F}>${esc(lbl)}</text>${tl(48,36,52,ik,w)}
- <text x="74" y="110" text-anchor="middle" font-size="12" font-weight="800" fill="#10212b" ${F}>${esc(j)}</text>${s?`<text x="74" y="125" text-anchor="middle" font-size="9" font-weight="600" fill="#5d707a" ${F}>${esc(s)}</text>`:''}</g>`;
+ ${bdTeks(j,s)}</g>`;
  return svg(h,d.label||'Perbandingan',bg(t,h,id)+pan(14,d.kiri,d.wk||'coral',d.lk||'Sebelum','#c0503c')+pan(198,d.kanan,d.wn||'mint',d.ln||'Sesudah','#1f8a5d')
  +`<circle cx="180" cy="86" r="17" fill="#fff" filter="url(#${id}s)"/><text x="180" y="90.5" text-anchor="middle" font-size="12" font-weight="800" fill="#10212b" ${F}>${esc(d.tengah||'vs')}</text>`);},
 
