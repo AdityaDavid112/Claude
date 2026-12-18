@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pilihan palet</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eceeec;font-family:'Plus Jakarta Sans',sans-serif;color:#18201b;padding:20px}
+h1{font-size:22px;margin:0 0 4px}.sub{color:#5d665f;font-size:13.5px;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.p{background:#fff;border-radius:20px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.p h2{font-size:16px;margin:0}.p .ket{font-size:12.5px;color:#5d665f;margin:3px 0 12px}
+.isi{display:grid;grid-template-columns:1fr 1.05fr;gap:14px}
+.sw{display:grid;gap:6px}
+.s{display:flex;align-items:center;gap:10px;font-size:12px}.s i{width:44px;height:30px;border-radius:9px;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.s b{display:block;font-size:12px}.s span{color:#6a726c;font-family:ui-monospace,monospace;font-size:11px}
+.prev{border-radius:16px;padding:14px;position:relative;overflow:hidden}
+.card{background:#fff;border-radius:16px;padding:16px 14px 14px;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.10)}
+.card .bar{width:44px;height:4px;border-radius:9px;margin:0 auto 10px}
+.card img{width:46px;height:46px}
+.card .al{font-size:8.5px;font-weight:800;letter-spacing:1.6px;margin-top:4px}
+.card h3{margin:3px 0 4px;font-size:19px;letter-spacing:-.4px}
+.card p{margin:0 0 10px;font-size:10px;line-height:1.5}
+.card .in{height:34px;border-radius:10px;border:1.5px solid;text-align:left;padding:0 10px;font-size:11.5px;font-weight:700;display:flex;align-items:center;margin-bottom:8px}
+.card .tb{height:36px;border-radius:10px;color:#fff;font-weight:800;font-size:12px;display:grid;place-items:center}
+.card .lk{font-size:10px;margin-top:8px}
+.st{display:flex;gap:5px;justify-content:center;align-items:center;margin-top:10px}.st span{width:22px;height:22px;border-radius:7px;color:#fff;font-size:10.5px;font-weight:800;display:grid;place-items:center}.st em{font-size:9.5px;font-style:normal;margin-left:4px}
+.grid{grid-template-columns:repeat(3,1fr)!important}.isi{grid-template-columns:1fr!important}
+.status{margin-top:18px;background:#fff;border-radius:20px;padding:16px}
+.status h2{font-size:16px;margin:0 0 4px}.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.chip{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;font-size:12.5px;font-weight:700}
+.chip i{width:10px;height:10px;border-radius:50%}
+</style></head><body>
+<h1>Rekomendasi palet warna — Pusat Pembelajaran</h1>
+<p class="sub">Prinsip dari sistem warna aplikasi belajar besar (Khan Academy, Duolingo): <b>satu warna utama</b>, abu netral untuk teks &amp; garis, aksen dipakai hemat, dan <b>warna status berbeda jelas</b> dari warna utama. Semua warna berasal dari logo. Contoh status absensi H/S/I/A ditampilkan di tiap kartu untuk menguji agar tidak tertukar.</p>
+<div class="grid" id="g"></div>
+<div class="status" style="display:none"><h2>Warna status (sama untuk semua palet)</h2><span class="sub" style="font-size:12.5px">Dipakai untuk absensi, nilai tuntas/belum, peringatan. Biru dan oranye diambil dari logo.</span>
+<div class="chips">
+<div class="chip" style="background:#e7f4ec;color:#166534"><i style="background:#16a34a"></i>Hadir / Tuntas · #16A34A</div>
+<div class="chip" style="background:#e6f2fb;color:#0c5a8a"><i style="background:#1e88c8"></i>Info / Izin · #1E88C8</div>
+<div class="chip" style="background:#fdf0e3;color:#9a4a10"><i style="background:#e07b24"></i>Peringatan / Sakit · #E07B24</div>
+<div class="chip" style="background:#fbe9e7;color:#9f2a1d"><i style="background:#c2412d"></i>Alpa / Belum tuntas · #C2412D</div>
+</div></div>
+<script>
+const P=[
+ {n:'1 · Petrol & Emas  ★ rekomendasi',k:'Hijau-biru tua: perpaduan lingkaran hijau dan orang biru di logo. Modern, tenang, tidak bentrok dengan hijau “Hadir” maupun biru “Izin”. Emas dari belah ketupat logo untuk aksen.',c:{utama:'#0F5F5C',utama2:'#14807A',aksen:'#C9971C',latar:'#F6F9F8',teks:'#0F1C1B',redup:'#55656A',garis:'#DDE7E5'},tb:['#0F5F5C','#14807A','#fff'],al:'#0F5F5C'},
+ {n:'2 · Biru Tinta & Oranye',k:'Biru adalah warna paling umum di aplikasi belajar (fokus, tepercaya). Oranye buku logo untuk aksen. Hijau dipakai hanya untuk status.',c:{utama:'#1E3A8A',utama2:'#2563EB',aksen:'#EA6A1F',latar:'#F7F9FC',teks:'#0F172A',redup:'#5B6475',garis:'#E2E8F0'},tb:['#1E3A8A','#2563EB','#fff'],al:'#1E3A8A'},
+ {n:'3 · Hijau Sentosa & Emas',k:'Paling setia pada logo (hijau tua + emas). Kekurangan: warna utama mirip hijau “Hadir/Tuntas”, jadi status hijau perlu dibuat lebih terang.',c:{utama:'#14532D',utama2:'#166534',aksen:'#C9971C',latar:'#F5F8F4',teks:'#0F1F16',redup:'#5B6B61',garis:'#DCE5DE'},tb:['#14532D','#1F7A3D','#fff'],al:'#14532D'}
+];
+const NM={utama:'Utama',utama2:'Utama terang',aksen:'Aksen',latar:'Latar',teks:'Teks',redup:'Teks redup',garis:'Garis'};
+g.innerHTML=P.map(p=>{const c=p.c;return `<div class="p"><h2>${p.n}</h2><div class="ket">${p.k}</div><div class="isi">
+<div class="sw">${Object.entries(c).map(([k,v])=>`<div class="s"><i style="background:${v}"></i><div><b>${NM[k]}</b><span>${v}</span></div></div>`).join('')}</div>
+<div class="prev" style="background:radial-gradient(circle at 15% 15%,${c.utama2}22,transparent 40%),radial-gradient(circle at 90% 85%,${c.aksen}33,transparent 40%),${c.latar}">
+<div class="card"><div class="bar" style="background:linear-gradient(90deg,${c.utama},${c.aksen})"></div><img src="logo-tr.png" alt="">
+<div class="al" style="color:${p.al}">PUSAT PEMBELAJARAN</div><h3 style="color:${c.teks}">Selamat Datang</h3><p style="color:${c.redup}">Masukkan nama lengkapmu untuk membuka MPI, tugas, ujian, dan nilai.</p>
+<div class="in" style="border-color:${c.utama};box-shadow:0 0 0 3px ${c.utama}22;color:${c.teks}">ANDI SAPUTRA</div>
+<div class="tb" style="background:linear-gradient(135deg,${p.tb[0]},${p.tb[1]});color:${p.tb[2]}">Lanjut →</div>
+<div class="lk" style="color:${c.redup}">Guru? <b style="color:${c.utama2}">Masuk sebagai guru</b></div><div class="st">${[['H','#16A34A'],['I','#1E88C8'],['S','#E07B24'],['A','#C2412D']].map(([a,w])=>`<span style="background:${w}">${a}</span>`).join('')}<em style="color:${c.redup}">status absensi</em></div></div></div></div></div>`;}).join('');
+</script></body></html>
