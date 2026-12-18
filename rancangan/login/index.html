@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contoh login 7</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--p:#1f8a46;--p2:#3fb56a;--emas:#d9b24a;--teks:#15201a;--redup:#66736b;--garis:#dfe7e2;--bg:#f6faf7}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;color:var(--teks);-webkit-font-smoothing:antialiased}
+.layar{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;padding:16px;overflow:hidden;isolation:isolate;
+ background:radial-gradient(circle at 12% 18%,rgba(31,138,70,.14),transparent 30%),radial-gradient(circle at 88% 78%,rgba(217,178,74,.14),transparent 32%),linear-gradient(135deg,#f7fbf8 0%,#ecf7ef 52%,#fbfaf3 100%)}
+/* titik & garis diagonal yang bergeser pelan */
+.layar::before{content:"";position:absolute;inset:-20%;z-index:-2;pointer-events:none;
+ background:radial-gradient(circle at 18% 28%,rgba(31,138,70,.24) 0 2px,transparent 3px),radial-gradient(circle at 74% 20%,rgba(217,178,74,.30) 0 2px,transparent 3px),radial-gradient(circle at 82% 76%,rgba(31,138,70,.18) 0 2px,transparent 3px),
+ linear-gradient(115deg,transparent 0 42%,rgba(31,138,70,.08) 42.2% 42.35%,transparent 42.55% 100%),linear-gradient(72deg,transparent 0 61%,rgba(217,178,74,.10) 61.15% 61.3%,transparent 61.5% 100%);
+ background-size:170px 170px,230px 230px,260px 260px,100% 100%,100% 100%;animation:drift 18s ease-in-out infinite alternate}
+/* cincin besar berputar (dari belah ketupat logo: lingkaran hijau) */
+.layar::after{content:"";position:absolute;width:min(720px,90vw);height:min(720px,90vw);right:-24%;bottom:-40%;z-index:-1;pointer-events:none;border-radius:50%;
+ border:1px solid rgba(31,138,70,.12);box-shadow:0 0 0 70px rgba(31,138,70,.03),0 0 0 140px rgba(31,138,70,.02);animation:orbit 16s linear infinite}
+@keyframes drift{0%{transform:translate3d(-1%,0,0) scale(1)}50%{transform:translate3d(1%,1%,0) scale(1.015)}100%{transform:translate3d(-.5%,2%,0) scale(1.02)}}
+@keyframes orbit{to{transform:rotate(360deg)}}
+.amb,.amb *{pointer-events:none}.amb{position:absolute;inset:0;z-index:-1;overflow:hidden}
+.orb{position:absolute;border-radius:50%;opacity:.3;animation:orbF 9s ease-in-out infinite}
+.orb.a{width:220px;height:220px;left:-70px;top:10%;background:radial-gradient(circle,rgba(63,181,106,.4),transparent 68%);animation-delay:-2s}
+.orb.b{width:300px;height:300px;right:-100px;bottom:4%;background:radial-gradient(circle,rgba(217,178,74,.32),transparent 70%);animation-delay:-5s}
+.gr{position:absolute;height:1px;width:52vw;min-width:300px;background:linear-gradient(90deg,transparent,rgba(31,138,70,.45),transparent);opacity:.65;animation:grs 7s ease-in-out infinite}
+.gr.a{top:24%;left:-8%;transform:rotate(-13deg)}.gr.b{top:67%;right:-12%;transform:rotate(-17deg);animation-delay:-3.2s;background:linear-gradient(90deg,transparent,rgba(217,178,74,.55),transparent)}.gr.c{top:43%;left:25%;width:38vw;transform:rotate(28deg);opacity:.35;animation-delay:-5s}
+.tt{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--p2);box-shadow:0 0 14px rgba(63,181,106,.75);opacity:.65;animation:tF 5.5s ease-in-out infinite}
+.tt.a{left:18%;top:22%}.tt.b{left:76%;top:29%;animation-delay:-1.4s;background:var(--emas);box-shadow:0 0 14px rgba(217,178,74,.8)}.tt.c{left:31%;top:78%;animation-delay:-3s}.tt.d{left:84%;top:72%;animation-delay:-4.2s;background:var(--emas);box-shadow:0 0 14px rgba(217,178,74,.8)}
+@keyframes orbF{0%,100%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(24px,-18px,0) scale(1.06)}}
+@keyframes grs{0%,100%{translate:0 0;opacity:.28}50%{translate:55px -12px;opacity:.68}}
+@keyframes tF{0%,100%{transform:translate3d(0,0,0);opacity:.35}50%{transform:translate3d(18px,-24px,0);opacity:.85}}
+@media(prefers-reduced-motion:reduce){.layar::before,.layar::after,.amb *{animation:none!important}}
+/* kartu */
+.kartu{position:relative;z-index:2;width:min(460px,100%);max-height:calc(100dvh - 32px);overflow:auto;padding:38px 38px 30px;border-radius:28px;background:rgba(255,255,255,.97);border:1px solid rgba(255,255,255,.9);
+ box-shadow:0 28px 80px rgba(20,70,40,.16),0 8px 24px rgba(20,70,40,.07);text-align:center;backdrop-filter:blur(10px)}
+.kartu::before{content:"";display:block;width:70px;height:5px;border-radius:99px;margin:0 auto 22px;background:linear-gradient(90deg,var(--p),var(--emas))}
+.logo{width:84px;height:84px;display:block;margin:0 auto 14px;filter:drop-shadow(0 10px 16px rgba(20,70,40,.16))}
+.alis{display:inline-block;margin-bottom:8px;font-size:11px;font-weight:800;letter-spacing:2px;color:var(--p)}
+h1{margin:0 0 10px;font-size:clamp(30px,6vw,38px);line-height:1.12;letter-spacing:-.7px}
+.desk{max-width:380px;margin:0 auto 24px;color:var(--redup);font-size:14.5px;line-height:1.65}
+label{display:block;text-align:left;font-size:13px;font-weight:800;margin:0 0 8px}
+.isi{position:relative;margin-bottom:14px}
+input{width:100%;height:54px;padding:0 17px;border:1.5px solid var(--garis);border-radius:14px;background:#fff;color:var(--teks);font:600 16px 'Plus Jakarta Sans',sans-serif;outline:none;transition:border-color .18s,box-shadow .18s}
+input::placeholder{color:#9aa69e;font-weight:500}
+input:focus,input.fokus{border-color:var(--p);box-shadow:0 0 0 4px rgba(31,138,70,.12)}
+input.kapital{text-transform:uppercase;letter-spacing:.02em}
+.mata{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;background:none;display:grid;place-items:center;color:var(--redup)}
+.mata svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8}
+.tb{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;border:0;border-radius:14px;font:800 15px 'Plus Jakarta Sans',sans-serif;color:#fff;
+ background:linear-gradient(135deg,#1b7a3e,#3fb56a);box-shadow:0 12px 24px rgba(31,138,70,.26);cursor:pointer;transition:transform .18s,box-shadow .18s}
+.tb:hover{transform:translateY(-1px);box-shadow:0 15px 28px rgba(31,138,70,.3)}
+.catatan{max-width:380px;margin:15px auto 0;font-size:12px;line-height:1.6;color:var(--redup)}
+.catatan a,.kecil a{color:var(--p);font-weight:800;text-decoration:none}
+.kecil{margin:12px 0 0;font-size:12.5px;color:var(--redup)}
+.profil{display:flex;align-items:center;gap:12px;text-align:left;background:#f1f8f3;border:1px solid #dcefe2;border-radius:16px;padding:10px 12px;margin:0 0 18px}
+.av{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#1b7a3e,#3fb56a);color:#fff;font-weight:800;display:grid;place-items:center}
+.profil b{display:block;font-size:14px}.profil span{font-size:12px;color:var(--redup)}
+.kuat{display:flex;gap:5px;margin:-6px 2px 14px}.kuat i{height:4px;flex:1;border-radius:4px;background:#e3e9e5}.kuat i.on{background:linear-gradient(90deg,#3fb56a,#1f8a46)}
+.sekolah{margin:16px 0 0;font-size:10.5px;color:var(--redup);letter-spacing:.02em}.sekolah b{color:var(--teks)}
+.l2{display:none}body.dua .l1{display:none}body.dua .l2{display:block}
+@media(max-width:600px){.kartu{padding:30px 22px 24px;border-radius:22px}.logo{width:72px;height:72px}h1{font-size:30px}.desk{font-size:14px;margin-bottom:20px}}
+</style></head>
+<body>
+<div class="layar">
+ <div class="amb"><i class="orb a"></i><i class="orb b"></i><i class="gr a"></i><i class="gr b"></i><i class="gr c"></i><i class="tt a"></i><i class="tt b"></i><i class="tt c"></i><i class="tt d"></i></div>
+
+ <div class="kartu l1">
+  <img class="logo" src="logo-tr.png" alt="Logo SMKS Sentosa">
+  <span class="alis">PUSAT PEMBELAJARAN</span>
+  <h1>Selamat Datang</h1>
+  <p class="desk">Masukkan nama lengkapmu untuk membuka MPI, tugas, ujian, dan nilai di kelasmu.</p>
+  <label for="nama">Nama lengkap</label>
+  <div class="isi"><input id="nama" class="kapital fokus" placeholder="Ketik nama lengkap" value="Andi Saputra" autocomplete="username"></div>
+  <button class="tb">Lanjut →</button>
+  <p class="catatan">Pertama kali masuk? Ketik namamu seperti di daftar kelas, lalu buat sandi sendiri.</p>
+  <p class="kecil">Bapak/Ibu guru? <a href="#">Masuk sebagai guru</a></p>
+  <p class="sekolah"><b>SMKS Sentosa</b> · Cilawu, Garut</p>
+ </div>
+
+ <div class="kartu l2">
+  <img class="logo" src="logo-tr.png" alt="Logo SMKS Sentosa">
+  <span class="alis">LOGIN PERTAMA</span>
+  <h1>Buat Sandimu</h1>
+  <p class="desk">Hanya kamu yang tahu. Minimal 6 huruf, jangan diberitahukan ke teman.</p>
+  <div class="profil"><div class="av">AS</div><div><b>ANDI SAPUTRA</b><span>X Farmasi</span></div></div>
+  <label for="s1">Sandi baru</label>
+  <div class="isi"><input id="s1" type="password" class="fokus" value="rahasia1"><button class="mata" aria-label="Lihat sandi"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button></div>
+  <div class="kuat"><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+  <label for="s2">Ulangi sandi</label>
+  <div class="isi"><input id="s2" type="password" placeholder="Ketik sekali lagi"></div>
+  <button class="tb">Simpan &amp; Masuk →</button>
+  <p class="kecil">Bukan kamu? <a href="#">Kembali</a></p>
+  <p class="sekolah"><b>SMKS Sentosa</b> · Cilawu, Garut</p>
+ </div>
+</div>
+<script>if(location.search.includes('dua'))document.body.classList.add('dua');</script>
+</body></html>
