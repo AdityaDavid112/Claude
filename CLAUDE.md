@@ -58,6 +58,16 @@ Database MPI bersama (Apps Script) sudah mengenali MPI: Matematika, Bahasa Indon
 
 Nilai Rapor per kelas (KKA X FAR/KEP, TI XI FAR/KEP, TI XII FAR/KEP), Rekap Nilai Sumatif Akhir XI/XII, Rekap Ujian HTML X PPLG, Kunci Jawaban Sumatif (KKA X, TI XI, TI XII), KKTP KKA X, Gambaran web remedial.
 
+## Aturan kualitas visual (WAJIB, dari guru 2026-12-18)
+
+- **SVG buatan tangan bukan solusi bawaan.** Pakai sistem campuran: **GLB/GLTF** (objek detail, lingkungan, adegan belajar imersif) · **Three.js / React Three Fiber** (visualisasi & simulasi 3D interaktif) · **ilustrasi raster berkualitas tinggi** (visual statis yang rumit) · **SVG hanya** untuk diagram, alur, ikon, grafik vektor pendidikan · **Rive/Lottie** untuk animasi antarmuka · **Chart.js / Apache ECharts** untuk data.
+- Dilarang: ilustrasi rumit dari lingkaran/kotak/poligon dasar; bentuk geometris generik sebagai pengganti benda pendidikan nyata (termasuk primitif three.js seperti kotak/silinder); 3D palsu dari lapisan SVG + gradasi; kartu dasbor generik berulang sebagai bahasa desain utama.
+- Setiap visual utama punya tujuan pendidikan yang jelas dan sesuai topik materi; pakai tekstur, material, cahaya, kedalaman, bayangan, geometri detail.
+- **Alur aset dulu:** (1) tentukan subjek & tujuan pendidikan → (2) pilih jenis: model 3D / raster / diagram SVG / animasi → (3) cari aset yang ada atau buat aset khusus dengan alur pembuatan visual yang sesuai → (4) cek kualitas, lisensi, resolusi, kecocokan → (5) optimalkan sebelum dipasang. **Jangan diam-diam mengganti aset yang tidak ada dengan SVG primitif.**
+- **Berdasarkan referensi:** analisis gambar referensi dulu; tiru komposisi, proporsi, cahaya, kualitas material, kedalaman, hierarki visual (bukan sekadar warna). Bahasa visual konsisten di seluruh aplikasi.
+- **Kinerja:** optimalkan GLB & tekstur, pakai ulang aset, muat malas (lazy-load) komponen berat, gambar diam sebagai cadangan di HP lemah/tidak mendukung, hindari animasi & render WebGL berlebihan.
+- **Cek mutu sebelum disetujui:** tampak dirancang profesional? cukup detail? mewakili materi dengan tepat? setara kualitas referensi? beda dari template generik? jalan di laptop & HP? Bila kurang: perbaiki aset atau cara pembuatannya, **jangan menambah bentuk SVG dasar**.
+
 ## Kebiasaan kerja
 
 - **Bahas fitur dulu, jangan langsung membuat.** Setiap tahap: diskusikan rincian fitur dengan guru → tunggu perintah "buat" → baru menulis kode.
@@ -91,7 +101,7 @@ Nilai Rapor per kelas (KKA X FAR/KEP, TI XI FAR/KEP, TI XII FAR/KEP), Rekap Nila
 
 ## Progres
 
-**KEPUTUSAN 2026-12-18 (guru): TIDAK ADA AVATAR DAN HADIAH.** Batal semua: avatar/Buat karakter, misteri box, item (540 + HD), Koleksi, menu Hadiah guru, box dari MPI/absensi/nilai, latar pilihan, pet. Alasan: terlalu rumit dan boros kredit. Catatan di bawah tentang avatar/hadiah/latar/detail hanya arsip. **Beranda: satu tema untuk semua kelas** (tema Pulau/Kota/Angkasa batal); variasi tampilan ada di **MPI**, sesuai bab & materi. Sedang dibahas: tampilan halaman login. Belum diputuskan: kapan kode Hadiah/Koleksi/karakter dihapus dari web PUSAT-PEMBELAJARAN (tunggu "buat").
+**KEPUTUSAN 2026-12-18 (guru): TIDAK ADA AVATAR DAN HADIAH.** Batal semua: avatar/Buat karakter, misteri box, item (540 + HD), Koleksi, menu Hadiah guru, box dari MPI/absensi/nilai, latar pilihan, pet. Alasan: terlalu rumit dan boros kredit. Catatan di bawah tentang avatar/hadiah/latar/detail hanya arsip. **Beranda: satu tema untuk semua kelas** (tema Pulau/Kota/Angkasa batal); variasi tampilan ada di **MPI**, sesuai bab & materi. Sedang dibahas: tampilan halaman login (contoh v1–v5 di scratchpad sesi 2026-12-18; v4 SVG & v5 primitif three.js TIDAK memenuhi aturan kualitas visual; ilustrasi login harus aset raster/GLB berkualitas, latar bergerak lembut disukai guru, logo transparan tanpa kotak putih, gaya 3D bersih modern + unsur pendidikan). Belum diputuskan: kapan kode Hadiah/Koleksi/karakter dihapus dari web PUSAT-PEMBELAJARAN (tunggu "buat").
 
 **Rencana kerja:** bahas fitur semua tahap dulu → simpan keputusan di file ini → baru dibuat sekaligus di akhir setelah guru bilang "buat".
 
