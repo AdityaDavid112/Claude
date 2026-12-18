@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pilihan palet</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eceeec;font-family:'Plus Jakarta Sans',sans-serif;color:#18201b;padding:20px}
+h1{font-size:22px;margin:0 0 4px}.sub{color:#5d665f;font-size:13.5px;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.p{background:#fff;border-radius:20px;padding:16px;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.p h2{font-size:16px;margin:0}.p .ket{font-size:12.5px;color:#5d665f;margin:3px 0 12px}
+.isi{display:grid;grid-template-columns:1fr 1.05fr;gap:14px}
+.sw{display:grid;gap:6px}
+.s{display:flex;align-items:center;gap:10px;font-size:12px}.s i{width:44px;height:30px;border-radius:9px;flex:none;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.s b{display:block;font-size:12px}.s span{color:#6a726c;font-family:ui-monospace,monospace;font-size:11px}
+.prev{border-radius:16px;padding:14px;position:relative;overflow:hidden}
+.card{background:#fff;border-radius:16px;padding:16px 14px 14px;text-align:center;box-shadow:0 12px 30px rgba(0,0,0,.10)}
+.card .bar{width:44px;height:4px;border-radius:9px;margin:0 auto 10px}
+.card img{width:46px;height:46px}
+.card .al{font-size:8.5px;font-weight:800;letter-spacing:1.6px;margin-top:4px}
+.card h3{margin:3px 0 4px;font-size:19px;letter-spacing:-.4px}
+.card p{margin:0 0 10px;font-size:10px;line-height:1.5}
+.card .in{height:34px;border-radius:10px;border:1.5px solid;text-align:left;padding:0 10px;font-size:11.5px;font-weight:700;display:flex;align-items:center;margin-bottom:8px}
+.card .tb{height:36px;border-radius:10px;color:#fff;font-weight:800;font-size:12px;display:grid;place-items:center}
+.card .lk{font-size:10px;margin-top:8px}
+.status{margin-top:18px;background:#fff;border-radius:20px;padding:16px}
+.status h2{font-size:16px;margin:0 0 4px}.chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.chip{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;font-size:12.5px;font-weight:700}
+.chip i{width:10px;height:10px;border-radius:50%}
+</style></head><body>
+<h1>Pilihan palet warna — Pusat Pembelajaran SMKS Sentosa</h1>
+<p class="sub">Semua diambil dari logo (hijau tua, emas, biru, oranye). Warna utama hijau tua, aksen emas. Teks putih di atas tombol sudah dicek kontrasnya (lolos standar WCAG AA).</p>
+<div class="grid" id="g"></div>
+<div class="status"><h2>Warna status (sama untuk semua palet)</h2><span class="sub" style="font-size:12.5px">Dipakai untuk absensi, nilai tuntas/belum, peringatan. Biru dan oranye diambil dari logo.</span>
+<div class="chips">
+<div class="chip" style="background:#e7f4ec;color:#166534"><i style="background:#16a34a"></i>Hadir / Tuntas · #16A34A</div>
+<div class="chip" style="background:#e6f2fb;color:#0c5a8a"><i style="background:#1e88c8"></i>Info / Izin · #1E88C8</div>
+<div class="chip" style="background:#fdf0e3;color:#9a4a10"><i style="background:#e07b24"></i>Peringatan / Sakit · #E07B24</div>
+<div class="chip" style="background:#fbe9e7;color:#9f2a1d"><i style="background:#c2412d"></i>Alpa / Belum tuntas · #C2412D</div>
+</div></div>
+<script>
+const P=[
+ {n:'A · Hutan & Emas',k:'Hijau tua pekat + emas logo. Tegas, resmi, paling dekat dengan logo.',c:{utama:'#14532D',utama2:'#1F7A3D',aksen:'#C99A2E',latar:'#F4F7F3',teks:'#0F1F16',redup:'#5B6B61',garis:'#DCE5DE'}},
+ {n:'B · Zamrud Tua',k:'Hijau kebiruan yang dalam + emas hangat. Modern dan segar.',c:{utama:'#064E3B',utama2:'#047857',aksen:'#D4A72C',latar:'#F2F7F5',teks:'#0B1F19',redup:'#55685F',garis:'#D8E6E0'}},
+ {n:'C · Hijau Botol & Krem',k:'Hijau tua lembut + latar krem + emas pucat. Hangat, terasa seperti buku.',c:{utama:'#1B4332',utama2:'#2D6A4F',aksen:'#D9B44A',latar:'#FBF8EF',teks:'#18211C',redup:'#646B63',garis:'#E8E2D2'}},
+ {n:'D · Hijau Daun Tua',k:'Hijau tua cerah (lebih hidup) + emas. Ramah untuk siswa.',c:{utama:'#166534',utama2:'#15803D',aksen:'#CA9A2C',latar:'#F3F8F2',teks:'#122016',redup:'#5A6A5E',garis:'#DAE6DB'}}
+];
+const NM={utama:'Utama (hijau tua)',utama2:'Utama terang',aksen:'Aksen (emas)',latar:'Latar',teks:'Teks',redup:'Teks redup',garis:'Garis'};
+g.innerHTML=P.map(p=>{const c=p.c;return `<div class="p"><h2>${p.n}</h2><div class="ket">${p.k}</div><div class="isi">
+<div class="sw">${Object.entries(c).map(([k,v])=>`<div class="s"><i style="background:${v}"></i><div><b>${NM[k]}</b><span>${v}</span></div></div>`).join('')}</div>
+<div class="prev" style="background:radial-gradient(circle at 15% 15%,${c.utama2}22,transparent 40%),radial-gradient(circle at 90% 85%,${c.aksen}33,transparent 40%),${c.latar}">
+<div class="card"><div class="bar" style="background:linear-gradient(90deg,${c.utama},${c.aksen})"></div><img src="logo-tr.png" alt="">
+<div class="al" style="color:${c.utama2}">PUSAT PEMBELAJARAN</div><h3 style="color:${c.teks}">Selamat Datang</h3><p style="color:${c.redup}">Masukkan nama lengkapmu untuk membuka MPI, tugas, ujian, dan nilai.</p>
+<div class="in" style="border-color:${c.utama};box-shadow:0 0 0 3px ${c.utama}22;color:${c.teks}">ANDI SAPUTRA</div>
+<div class="tb" style="background:linear-gradient(135deg,${c.utama},${c.utama2})">Lanjut →</div>
+<div class="lk" style="color:${c.redup}">Guru? <b style="color:${c.utama2}">Masuk sebagai guru</b></div></div></div></div></div>`;}).join('');
+</script></body></html>
