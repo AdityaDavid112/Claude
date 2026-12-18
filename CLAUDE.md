@@ -91,7 +91,7 @@ Nilai Rapor per kelas (KKA X FAR/KEP, TI XI FAR/KEP, TI XII FAR/KEP), Rekap Nila
 
 ## Progres
 
-**KEPUTUSAN 2026-12-18 (guru): TIDAK ADA AVATAR DAN HADIAH.** Batal semua: avatar/Buat karakter, misteri box, item (540 + HD), Koleksi, menu Hadiah guru, box dari MPI/absensi/nilai, latar pilihan, pet. Alasan: terlalu rumit dan boros kredit. Catatan di bawah tentang avatar/hadiah/latar/detail hanya arsip. Belum diputuskan: tema beranda per tingkat (Pulau/Kota/Angkasa) tetap atau satu tampilan; kapan kode Hadiah/Koleksi/karakter dihapus dari web PUSAT-PEMBELAJARAN (tunggu "buat").
+**KEPUTUSAN 2026-12-18 (guru): TIDAK ADA AVATAR DAN HADIAH.** Batal semua: avatar/Buat karakter, misteri box, item (540 + HD), Koleksi, menu Hadiah guru, box dari MPI/absensi/nilai, latar pilihan, pet. Alasan: terlalu rumit dan boros kredit. Catatan di bawah tentang avatar/hadiah/latar/detail hanya arsip. **Beranda: satu tema untuk semua kelas** (tema Pulau/Kota/Angkasa batal); variasi tampilan ada di **MPI**, sesuai bab & materi. Sedang dibahas: tampilan halaman login. Belum diputuskan: kapan kode Hadiah/Koleksi/karakter dihapus dari web PUSAT-PEMBELAJARAN (tunggu "buat").
 
 **Rencana kerja:** bahas fitur semua tahap dulu → simpan keputusan di file ini → baru dibuat sekaligus di akhir setelah guru bilang "buat".
 
