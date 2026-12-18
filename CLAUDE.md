@@ -91,6 +91,8 @@ Nilai Rapor per kelas (KKA X FAR/KEP, TI XI FAR/KEP, TI XII FAR/KEP), Rekap Nila
 
 ## Progres
 
+**KEPUTUSAN 2026-12-18 (guru): TIDAK ADA AVATAR DAN HADIAH.** Batal semua: avatar/Buat karakter, misteri box, item (540 + HD), Koleksi, menu Hadiah guru, box dari MPI/absensi/nilai, latar pilihan, pet. Alasan: terlalu rumit dan boros kredit. Catatan di bawah tentang avatar/hadiah/latar/detail hanya arsip. Belum diputuskan: tema beranda per tingkat (Pulau/Kota/Angkasa) tetap atau satu tampilan; kapan kode Hadiah/Koleksi/karakter dihapus dari web PUSAT-PEMBELAJARAN (tunggu "buat").
+
 **Rencana kerja:** bahas fitur semua tahap dulu → simpan keputusan di file ini → baru dibuat sekaligus di akhir setelah guru bilang "buat".
 
 - [x] Gambaran umum dan keputusan teknologi (awalnya Supabase, diganti Apps Script + Sheets; halaman di GitHub Pages)
@@ -135,7 +137,7 @@ Nilai Rapor per kelas (KKA X FAR/KEP, TI XI FAR/KEP, TI XII FAR/KEP), Rekap Nila
   - Ekspor: **Excel siap e-Rapor** saja (No, NIS, Nama, Nilai akhir, Deskripsi capaian).
   - Nilai akhir dibulatkan **selalu ke atas** (74,1 → 75).
   - Nilai Saya: sudah diputuskan di Tahap 2 (angka nilai yang dibuka guru + Tuntas/Belum + info remedial, tanpa peringkat).
-- [ ] **Latar pilihan & detail avatar (dibahas, menunggu "buat"):**
+- [x] ~~**Latar pilihan & detail avatar**~~ **DIBATALKAN** (lihat keputusan 2026-12-18; arsip):
   - Siswa **memilih latar beranda sendiri**. Daftar 20 latar: yang sudah ada (Pantai/Pulau Pemula, Kota senja, Angkasa) + Sawah terasering, Hutan pinus berkabut, Taman bunga sakura, Bawah laut, Kamar belajar, Lab farmasi, Ruang perawat, Studio game & koding + Sekolah, Lapangan bola, Rumah sakit, Menara Eiffel (Paris), Mesir (piramida), Jepang, China, Amerika, Kerajaan (istana fantasi, jangan meniru istana merek/film). Semua latar ikut jam (pagi/siang/sore/malam; ruang dalam lewat jendela).
   - Usulan (guru belum menjawab, pakai bawaan ini kecuali diubah): latar sesuai tingkat **gratis**, latar lain dari misteri box **kategori baru "Latar"** (dibagi ke tingkat Perunggu/Perak/Emas); pilih latar di menu Koleksi.
   - **Detail lebih tinggi — tahap 1/3 (contoh) SELESAI & DISETUJUI guru (revisi 9, 2026-12-18); berikutnya tahap 2/3 di sesi baru:** di PUSAT-PEMBELAJARAN `item/`: `dasar.js` dapat opsi `{hd:1}` (`ITEM.avatar({...,hd:1})`, `ITEM.pet(id,v,{hd:1})`; item memakai `it.hd` bila ada, selain itu `it.f`; tanpa `hd` keluaran 636 gambar lama terbukti identik). `detail.js` (`ITEM.HD`): karakter dasar HD (rambut berhelai otomatis untuk 12 gaya + kilap + anak rambut + bayangan poni di dahi, mata berlapis iris/pupil/kilau, pipi, hidung, 8 ekspresi, baju berlipat & berjahitan, tangan berjempol, celana/rok berjahitan, sepatu bertali) + contoh item: Jas Lab (kostum Perak), Syal (aksesoris Perunggu), Kucing Kampung (P), Rubah (S), Naga Kecil (E). Pratinjau lama vs baru: `item/contoh-detail.html` (artifact "Contoh Detail Avatar — Lama vs Baru", slug 624a97ee-5504-4c8d-a3d9-6bb8913df963). Catatan teknis: jalur yang dicerminkan (`cermin`/`PD`) wajib koordinat mutlak (perintah huruf kecil l/h/v/q ikut tercermin salah).
