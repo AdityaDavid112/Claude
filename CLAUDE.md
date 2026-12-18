@@ -135,6 +135,11 @@ Nilai Rapor per kelas (KKA X FAR/KEP, TI XI FAR/KEP, TI XII FAR/KEP), Rekap Nila
   - Ekspor: **Excel siap e-Rapor** saja (No, NIS, Nama, Nilai akhir, Deskripsi capaian).
   - Nilai akhir dibulatkan **selalu ke atas** (74,1 → 75).
   - Nilai Saya: sudah diputuskan di Tahap 2 (angka nilai yang dibuka guru + Tuntas/Belum + info remedial, tanpa peringkat).
+- [ ] **Latar pilihan & detail avatar (dibahas, menunggu "buat"):**
+  - Siswa **memilih latar beranda sendiri**. Daftar 20 latar: yang sudah ada (Pantai/Pulau Pemula, Kota senja, Angkasa) + Sawah terasering, Hutan pinus berkabut, Taman bunga sakura, Bawah laut, Kamar belajar, Lab farmasi, Ruang perawat, Studio game & koding + Sekolah, Lapangan bola, Rumah sakit, Menara Eiffel (Paris), Mesir (piramida), Jepang, China, Amerika, Kerajaan (istana fantasi, jangan meniru istana merek/film). Semua latar ikut jam (pagi/siang/sore/malam; ruang dalam lewat jendela).
+  - Usulan (guru belum menjawab, pakai bawaan ini kecuali diubah): latar sesuai tingkat **gratis**, latar lain dari misteri box **kategori baru "Latar"** (dibagi ke tingkat Perunggu/Perak/Emas); pilih latar di menu Koleksi.
+  - **Detail lebih tinggi** untuk karakter dasar, rambut (helai), baju (lipatan), item, pet: buat **contoh dulu** (2 karakter, 3 item, 2 pet) → guru setujui → terapkan ke semua 540 item bertahap.
+  - Urutan kerja usulan: (1) contoh detail, (2) sistem pilih latar + kategori Latar di server, (3) gambar 17 latar baru bertahap (4–6 per sesi).
 - [ ] **Berikutnya dibahas:** Tahap 3 — ujian (termasuk PSAS & sumatif bab), remedial otomatis
 - [ ] Tahap 3: ujian, remedial otomatis, MPI
 - [x] **Tahap 4 — SELESAI dibahas (belum dibuat):**
